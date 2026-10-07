@@ -44,7 +44,7 @@ The interpreter always returns code, tests, and a short report of its **Decision
 - [`examples/lowered/`](examples/lowered): each example lowered to real code, with tests and a report. `wc` (Go) and `shortener` (TypeScript) were lowered blind, by a model given only `INTERPRETER.md` and the `.ess` file. `slugify.lifted.ess` is a blind lift of the Python back into Ess.
 - [`tools/ess.py`](tools/ess.py): a command-line interpreter that runs `lower`, `lift` and `check` through the Claude API.
 - [`site/index.html`](site/index.html): the Ess landing page, with live line-by-line lowering demos.
-- [`site/examples.html`](site/examples.html): every example with its full lowered files. Rebuild it with `python3 ess/site/build_examples.py` after changing anything in `examples/`.
+- [`site/examples.html`](site/examples.html): every example with its full lowered files. Rebuild it with `python3 ess/site/build.py` after changing anything in `examples/`.
 - [`FINDINGS.md`](FINDINGS.md): what the blind runs got right, where they had to guess, and what changed in the language as a result.
 
 ## Using it
