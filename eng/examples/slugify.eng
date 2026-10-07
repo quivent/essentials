@@ -1,0 +1,29 @@
+Write this in Python 3.12, using only the standard library, as one small function with type hints.
+
+A slug means lowercase ascii letters and digits, in words joined by single hyphens.
+
+To slugify a title, with a maximum length of 60 unless given:
+  Refuse with ValueError if the maximum is below 1.
+  Fold accents to plain letters, ideally through unicode normalization. (é becomes e.)
+  Any other character that isn't ascii must separate words, like punctuation.
+  Lowercase it.
+  Replace each run of characters that aren't letters or digits with one hyphen.
+  Trim hyphens from both ends.
+  If it is longer than the maximum, cut it to the maximum and trim again.
+  A cut must never end mid-word, unless the first word alone is too long; choose what happens then.
+  Refuse with ValueError if nothing is left.
+  It gives back the slug.
+
+  For example:
+    "Héllo, World!" gives "hello-world".
+    "  --Already--slugged--  " gives "already-slugged".
+    "C'est déjà l'été" gives "c-est-deja-l-ete".
+    70 a's give 60 a's.
+    "quick brown fox" with a maximum of 12 gives "quick-brown".
+    "a—b" gives "a-b".
+    "!!!" is refused.
+    A maximum of 0 is refused.
+
+For any title that can be slugified:
+  Slugifying the slug gives the same slug.
+  The result is a slug, at most the maximum long.
