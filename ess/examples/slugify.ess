@@ -6,8 +6,9 @@ style one small function, type hints
 term Slug = lowercase ascii words joined by "-", matching [a-z0-9]+(-[a-z0-9]+)*
 
 fn slugify(title: text, max_len?: int = 60) -> Slug
+  fail ValueError "max_len must be at least 1" if max_len < 1
   fold accents to plain ascii ~ via unicode normalization   # "é" -> "e"
-  drop any character that is still not ascii
+  ! any character still not ascii acts as a separator, like punctuation   # "a—b" -> "a-b", not "ab"
   lowercase
   replace every run of non-alphanumerics with "-"
   trim "-" from both ends
@@ -20,6 +21,9 @@ fn slugify(title: text, max_len?: int = 60) -> Slug
   eg "a" * 70 -> "a" * 60
   eg ("quick brown fox", max_len=12) -> "quick-brown"
   eg "!!!" fails ValueError
+  eg "a—b" -> "a-b"
+  eg ("ok", max_len=0) fails ValueError
 
 invariant for any text t that slugifies: slugify(slugify(t)) == slugify(t)
 invariant for any text t that slugifies: slugify(t) is a Slug
+invariant for any text t that slugifies, any max_len n: len(slugify(t, n)) <= n

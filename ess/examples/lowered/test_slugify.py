@@ -14,6 +14,10 @@ class Examples(unittest.TestCase):
         self.assertEqual(slugify("quick brown fox", max_len=12), "quick-brown")
         with self.assertRaises(ValueError):
             slugify("!!!")
+        self.assertEqual(slugify("a—b"), "a-b")
+        self.assertEqual(slugify("İstanbul"), "istanbul")
+        with self.assertRaises(ValueError):
+            slugify("ok", max_len=0)
 
 
 class Invariants(unittest.TestCase):
@@ -32,6 +36,11 @@ class Invariants(unittest.TestCase):
                 continue
             self.assertEqual(slugify(s), s, t)
             self.assertIsNotNone(SLUG.fullmatch(s), t)
+            for n in (1, 5, 13):
+                try:
+                    self.assertLessEqual(len(slugify(t, n)), n, t)
+                except ValueError:
+                    pass
 
 
 if __name__ == "__main__":
