@@ -1,0 +1,19 @@
+ess 0.1
+target go 1.23
+use stdlib only
+
+on cli `wc [-l] [-w] [-c] [file…]`
+  # with no flags, show all three counts; with no files, read stdin
+  each file (or stdin)
+    count lines, words, bytes in one streaming pass ! constant memory
+    print the selected counts right-aligned, then the filename
+  if more than one file: print a "total" line
+  ! exit 1 if any file could not be read, but still count the rest
+  ...   # usage text, flag parsing
+
+fn count(r: reader) -> (lines: int, words: int, bytes: int)
+  ! a word is a maximal run of non-whitespace
+  ! a line is a "\n"; a final line without "\n" is not counted   # matches POSIX wc
+  eg "" -> (0, 0, 0)
+  eg "one two\nthree\n" -> (2, 3, 14)
+  eg "no newline" -> (0, 2, 10)

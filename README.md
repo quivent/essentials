@@ -35,6 +35,10 @@ This repository will collect the pieces that make the protocol work in practice:
 - **Cartography**: techniques and tools for mapping a codebase before and after each pass.
 - **Criteria**: how to decide what is essential, and when a reduction is finished.
 
+## Ess
+
+[`ess/`](ess) holds **Ess**, a pseudo-code language for LLMs to turn into real code. Every line is marked with how certain it is (`!` must, `~` roughly, `?` open), so the model knows what it can choose and what it must report. Lifting code into Ess is the *map* step of the protocol; lowering reduced Ess back into code is the *reduce* step.
+
 ## Status
 
 Early. The rest will come on its own.

@@ -1,0 +1,25 @@
+ess 0.1
+target python 3.12
+use stdlib only
+style one small function, type hints
+
+term Slug = lowercase ascii words joined by "-", matching [a-z0-9]+(-[a-z0-9]+)*
+
+fn slugify(title: text, max_len?: int = 60) -> Slug
+  fold accents to plain ascii ~ via unicode normalization   # "é" -> "e"
+  drop any character that is still not ascii
+  lowercase
+  replace every run of non-alphanumerics with "-"
+  trim "-" from both ends
+  if longer than max_len: cut at max_len, then trim "-" again ! never cut inside a word ? unless the first word alone is too long
+  fail ValueError "nothing to slugify" if the result is empty
+
+  eg "Héllo, World!" -> "hello-world"
+  eg "  --Already--slugged--  " -> "already-slugged"
+  eg "C'est déjà l'été" -> "c-est-deja-l-ete"
+  eg "a" * 70 -> "a" * 60
+  eg ("quick brown fox", max_len=12) -> "quick-brown"
+  eg "!!!" fails ValueError
+
+invariant for any text t that slugifies: slugify(slugify(t)) == slugify(t)
+invariant for any text t that slugifies: slugify(t) is a Slug
