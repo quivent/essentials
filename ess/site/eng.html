@@ -276,10 +276,12 @@ body { margin: 0; }
 .runner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid var(--line); font-size: var(--step--1); }
 .runner input { font: 400 13px/1.3 var(--mono); padding: 7px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 140px; }
 .runner output { font: 600 13px/1.3 var(--mono); }
-.badges { display: flex; gap: 6px; flex-wrap: wrap; }
-.badge { font: 500 11px/1 var(--mono); padding: 5px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
-.badge.ok { color: var(--ok); border-color: currentColor; }
-.badge.bad { color: var(--bad); border-color: currentColor; }
+.lang .mark { margin-right: 4px; color: var(--ok); }
+.lang .mark.bad { color: var(--bad); }
+.row-langs { flex-wrap: wrap; gap: 6px; }
+.row-langs .lang { border: 1px solid var(--line); padding: 8px 11px; font-size: 13px; }
+.row-langs .lang[aria-selected="true"] { border-color: var(--ink); background: var(--surface); box-shadow: none; }
+.gen-pane .note { border-top: 1px solid var(--line); }
 .code .ln.on { background: var(--hl-strong); box-shadow: inset 3px 0 0 var(--must); }
 
 /* stats */
@@ -319,7 +321,7 @@ body { margin: 0; }
 .phr { display: flex; gap: 6px; flex-wrap: wrap; }
 .phr button { font: 400 13px/1.35 var(--prose); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; text-align: left; max-width: 100%; }
 .phr button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); background: var(--surface); }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 .verdict { font-size: var(--step--1); color: var(--muted); margin: 0; }
 .verdict b { color: var(--ok); font-weight: 600; }
 .verdict b.bad { color: var(--bad); }
@@ -2167,6 +2169,26 @@ return { esc, essLine, engLine, codeLine, render };
     return [ok, `sentences verified in ${n}`];
   })).map(([b, s]) => `<div class="fact"><b>${b}</b><span>${s}</span></div>`).join("");
 
+  /* ---------- code for one sentence in one language (used by the table) ---------- */
+  let rowLang = "python";
+  function codeFor(english, which) {
+    const r = Eng.compile(english);
+    if (!r.ok) return { none: r.error };
+    if (!r.ir) return { none: "" };
+    const g = EngTargets.generate(r.ir, which);
+    return g.ok ? (which === "wasm" ? { wasm: g.out } : { code: g.out, hl: HL[which] }) : { none: "" };
+  }
+  function paintCode(pre, note, c, status) {
+    pre.classList.toggle("wasm", !!c.wasm);
+    if (c.py !== undefined) render(pre, (c.py || "").replace(/\n$/, ""), l => codeLine(l, "py"));
+    else if (c.code) render(pre, c.code.replace(/\n$/, ""), l => codeLine(l, c.hl));
+    else if (c.wasm) {
+      pre.innerHTML = c.wasm.listing.map(l => `<span class="ln"><span class="hex">${esc(l.hex)}</span><span>${esc(l.text)}</span></span>`).join("");
+      status += ` ${c.wasm.bytes.length} bytes; opcode bytes on the left.`;
+    } else pre.innerHTML = "";
+    note.textContent = status;
+  }
+
   /* ---------- table ---------- */
   const kinds = [...new Set(TABLE.map(f => f.kind))];
   let kind = null;
@@ -2202,23 +2224,31 @@ return { esc, essLine, engLine, codeLine, render };
     d.dataset.ready = "1";
     d.innerHTML = `<div class="phr" role="group" aria-label="Phrasings">${f.phrasings.map((p, j) => `<button type="button" data-j="${j}" aria-pressed="${j === 0}">${esc(p.english)}</button>`).join("")}</div>
       <p class="verdict"></p>
-      <div class="badges"></div>
+      <div class="langs row-langs" role="tablist" aria-label="Show the code in"></div>
       <div class="pair">
-        <div class="pane"><div class="pane-head"><span>generated from English</span><a class="open-in" href="#play">Edit in the interpreter</a></div><pre class="code gen"></pre></div>
+        <div class="pane gen-pane"><div class="pane-head"><span class="gen-name">generated from English</span><a class="open-in" href="#play">Open in the interpreter</a></div><pre class="code gen"></pre><div class="note gen-note"></div></div>
         <div class="pane"><div class="pane-head"><span>reference</span><span>written by hand</span></div><pre class="code ref"></pre></div>
       </div>`;
     render(d.querySelector(".ref"), f.reference.replace(/\n$/, ""), l => codeLine(l, "py"));
     const pick = j => {
       const p = f.phrasings[j];
       d.querySelectorAll(".phr button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.j === j)));
-      render(d.querySelector(".gen"), (p.code || "# " + p.detail).replace(/\n$/, ""), l => codeLine(l, "py"));
       d.querySelector(".verdict").innerHTML = `<b class="${p.ok ? "" : "bad"}">${p.ok ? "Verified" : "Failed"}</b> · ${esc(p.detail)}`;
-      const T = p.targets || {};
-      d.querySelector(".badges").innerHTML = [["python", "Python"], ["js", "JavaScript"], ["c", "C"], ["rust", "Rust"], ["go", "Go"], ["x86", "x86-64"], ["wasm", "WebAssembly"]].map(([k, n]) => {
+      const T = p.targets || {}, tabs = d.querySelector(".row-langs");
+      tabs.innerHTML = LANGS.map(([k, n]) => {
         const st = k === "python" ? (p.ok ? "ok" : "failed") : T[k] || "not available";
-        return `<span class="badge ${st === "ok" ? "ok" : /^(wrong|error)/.test(st) ? "bad" : ""}" title="${esc(st)}">${st === "ok" ? "✓ " : ""}${n}</span>`;
+        const mark = st === "ok" ? `<span class="mark">✓</span>` : /^(wrong|error)/.test(st) ? `<span class="mark bad">✗</span>` : "";
+        return `<button class="lang" role="tab" type="button" data-l="${k}" data-off="${st === "ok" ? 0 : 1}" title="${esc(k === "python" ? p.detail : st)}">${mark}${n}</button>`;
       }).join("");
-      d.querySelector(".open-in").onclick = e => { box.value = p.english; compileNow(); };
+      const paint = () => {
+        tabs.querySelectorAll(".lang").forEach(x => x.setAttribute("aria-selected", String(x.dataset.l === rowLang)));
+        d.querySelector(".gen-name").textContent = `${LANGS.find(l => l[0] === rowLang)[1]}, generated from the English`;
+        const st = rowLang === "python" ? (p.ok ? "Verified against the reference." : p.detail) : T[rowLang] === "ok" ? "Built, run and matched the reference on the test inputs." : (T[rowLang] || "").replace(/^unsupported: /, "Not available yet: ").replace(/^no neutral form: /, "Python only so far: this sentence uses ");
+        paintCode(d.querySelector(".gen"), d.querySelector(".gen-note"), rowLang === "python" ? { py: p.code } : codeFor(p.english, rowLang), st);
+      };
+      tabs.querySelectorAll(".lang").forEach(x => x.addEventListener("click", () => { rowLang = x.dataset.l; paint(); }));
+      paint();
+      d.querySelector(".open-in").onclick = () => { box.value = p.english; lang = rowLang; compileNow(); };
     };
     d.querySelectorAll(".phr button").forEach(x => x.addEventListener("click", () => pick(+x.dataset.j)));
     pick(0);
