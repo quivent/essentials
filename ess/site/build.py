@@ -6,6 +6,9 @@ stylesheets from Google Fonts. examples.html also embeds every file in ess/examp
 always shows what the repo holds.
 
     python3 ess/site/build.py
+
+Writes each page twice: next to its template (for the claude.ai artifact) and into public/
+as a standalone document (for Vercel or any static host).
 """
 import json
 from pathlib import Path
@@ -14,6 +17,23 @@ SITE = Path(__file__).resolve().parent
 EXAMPLES = SITE.parent / "examples"
 LOWERED = EXAMPLES / "lowered"
 ENG = SITE.parent.parent / "eng" / "examples"
+PUBLIC = SITE.parent.parent / "public"  # what Vercel (or any static host) serves
+
+STANDALONE_HEAD = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html { color-scheme: light; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+"""
 
 LANG = {".go": "go", ".ts": "ts", ".py": "py", ".json": "json", ".rs": "rs", ".ess": "ess", ".md": "txt", ".mod": "txt"}
 
@@ -63,11 +83,19 @@ def build() -> None:
                   for f in sorted((ENG / "lowered" / name).iterdir(), key=lambda f: (f.suffix == ".md", "test" in f.name, f.name))
                   if f.is_file()],
     } for name in ("slugify", "wc")]
+    PUBLIC.mkdir(exist_ok=True)
     for page in ("index", "examples", "eng"):
         html = inline((SITE / f"{page}.template.html").read_text())
         html = html.replace("/*DATA*/[]", embed(data)).replace("/*ENG*/[]", embed(eng))
         (SITE / f"{page}.html").write_text(html)
-        print(f"wrote {SITE / page}.html")
+        # The claude.ai host wraps index.html in a document skeleton; a plain web host does not.
+        if html.lstrip().startswith("<!doctype"):
+            standalone = html
+        else:
+            split = html.index('<div class="wrap">')  # title, fonts and styles go in <head>, the rest in <body>
+            standalone = STANDALONE_HEAD.replace("</head>", html[:split] + "</head>") + html[split:] + "\n</body>\n</html>\n"
+        (PUBLIC / f"{page}.html").write_text(standalone)
+        print(f"wrote {page}.html and public/{page}.html")
 
 
 def embed(value) -> str:
