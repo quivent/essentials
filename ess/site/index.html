@@ -1,0 +1,853 @@
+<title>Ess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single reading column (~68ch) that widens to a two-pane bench for the code demos; certainty marks are the only ornament. */
+:root {
+  --bg: #F1F2F4;
+  --surface: #FFFFFF;
+  --code-bg: #F8F9FB;
+  --ink: #15171C;
+  --muted: #5B6170;
+  --line: #D8DBE2;
+  --must: #1D4ED8;
+  --rough: #A86A12;
+  --open: #7C3AED;
+  --str: #0F766E;
+  --hl: rgba(29, 78, 216, .09);
+  --hl-strong: rgba(29, 78, 216, .16);
+
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --step--1: .875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2rem, 4vw, 2.75rem);
+  --step-4: clamp(2.75rem, 8.5vw, 6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1014; --surface: #151920; --code-bg: #11141A; --ink: #E6E8ED; --muted: #99A0AD; --line: #282D37;
+    --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
+    --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1014; --surface: #151920; --code-bg: #11141A; --ink: #E6E8ED; --muted: #99A0AD; --line: #282D37;
+  --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
+  --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--step-0)/1.6 var(--body);
+  padding-inline: 20px;
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1120px; margin-inline: auto; }
+.col { max-width: 68ch; }
+a { color: var(--must); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--must); outline-offset: 2px; border-radius: 3px; }
+code, pre, kbd { font-family: var(--mono); }
+p code, li code, td code { font-size: .9em; background: var(--code-bg); border: 1px solid var(--line); padding: 0 .3em; border-radius: 4px; }
+
+/* marks */
+.m-must { text-decoration: underline solid var(--must) 2px; text-underline-offset: 4px; }
+.m-rough { text-decoration: underline wavy var(--rough) 1.5px; text-underline-offset: 4px; }
+.m-open { text-decoration: underline dashed var(--open) 2px; text-underline-offset: 4px; }
+.m-note { color: var(--muted); font-style: italic; }
+.mk { font-weight: 600; }
+.mk.must { color: var(--must); } .mk.rough { color: var(--rough); } .mk.open { color: var(--open); } .mk.note { color: var(--muted); }
+
+/* top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { font: 700 var(--step-1)/1 var(--display); letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.brand span { color: var(--must); }
+.bar nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: var(--step--1); }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 72px 56px; }
+.eyebrow { font: 500 var(--step--1)/1.2 var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 20px; }
+h1 { font: 700 var(--step-4)/.98 var(--display); font-variation-settings: "wdth" 82; letter-spacing: -.035em; margin: 0 0 28px; text-wrap: balance; }
+.sure { display: inline-block; white-space: nowrap; }
+.sure .glyph { display: inline-block; width: .55em; text-align: center; color: var(--must); transition: color .4s; }
+.sure .word { text-decoration: underline solid var(--must) .07em; text-underline-offset: .12em; transition: text-decoration-color .4s; }
+.sure[data-m="rough"] .glyph { color: var(--rough); }
+.sure[data-m="rough"] .word { text-decoration: underline wavy var(--rough) .05em; }
+.sure[data-m="open"] .glyph { color: var(--open); }
+.sure[data-m="open"] .word { text-decoration: underline dashed var(--open) .06em; }
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
+.lede strong { color: var(--ink); font-weight: 500; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--step--1)/1 var(--body); padding: 12px 18px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:hover { border-color: var(--muted); }
+
+/* code panes */
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--muted); flex-wrap: wrap; }
+.code { margin: 0; padding: 14px 0; overflow-x: auto; background: var(--code-bg); font: 400 13px/1.7 var(--mono); tab-size: 4; }
+.code .ln { display: block; padding-inline: 16px; white-space: pre; min-height: 1.7em; transition: background .15s, opacity .2s; }
+.code .ln.hl { background: var(--hl-strong); box-shadow: inset 3px 0 0 var(--must); }
+.code .ln.src { background: var(--hl); }
+.code .ln[data-map] { cursor: pointer; }
+.kw { font-weight: 600; }
+.str { color: var(--str); }
+.cm { color: var(--muted); font-style: italic; }
+.num { color: var(--rough); }
+
+/* lens */
+.lens { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.chip b { font-weight: 700; margin-right: 4px; }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.chip.must b { color: var(--must); } .chip.rough b { color: var(--rough); } .chip.open b { color: var(--open); } .chip.note b { color: var(--muted); }
+[data-lens] .seg { transition: opacity .2s; }
+[data-lens="must"] .seg:not(.s-must),
+[data-lens="step"] .seg:not(.s-step),
+[data-lens="rough"] .seg:not(.s-rough),
+[data-lens="open"] .seg:not(.s-open),
+[data-lens="note"] .seg:not(.s-note) { opacity: .22; }
+
+/* sections */
+section { padding-block: 72px; border-top: 1px solid var(--line); }
+h2 { font: 700 var(--step-3)/1.05 var(--display); font-variation-settings: "wdth" 88; letter-spacing: -.025em; margin: 0 0 16px; text-wrap: balance; }
+h3 { font: 600 var(--step-1)/1.25 var(--display); margin: 0 0 8px; }
+.sub { color: var(--muted); font-size: var(--step-1); line-height: 1.5; margin: 0 0 40px; max-width: 60ch; }
+
+/* spectrum */
+.spectrum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .8fr); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.spec { padding: 22px 20px 24px; border-right: 1px solid var(--line); min-width: 0; }
+.spec:last-child { border-right: 0; background: var(--code-bg); }
+.spec .sym { font: 600 2.75rem/1 var(--mono); margin-bottom: 14px; height: 2.75rem; }
+.spec .sym.step { color: var(--muted); font-size: 1rem; display: flex; align-items: center; letter-spacing: .1em; }
+.spec h3 { margin-bottom: 6px; }
+.spec p { margin: 0 0 12px; font-size: var(--step--1); color: var(--muted); }
+.spec .eg { font: 400 12.5px/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.scale { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font: 500 12px/1.3 var(--mono); color: var(--muted); max-width: calc(100% * 4 / 4.8); }
+.scale span:nth-child(2) { flex: 1; border-top: 1px dashed var(--line); margin-top: .65em; }
+.prec { margin-top: 28px; font-size: var(--step--1); color: var(--muted); }
+.prec code { font-size: 13px; }
+
+/* anatomy */
+.anatomy { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 36px 28px 28px; overflow-x: auto; }
+.anat-line { font: 400 clamp(15px, 2.2vw, 22px)/1.4 var(--mono); white-space: nowrap; display: flex; gap: 0; }
+.anat-line > span { display: inline-flex; flex-direction: column; gap: 14px; }
+.anat-line .t { white-space: pre; padding-bottom: 6px; }
+.anat-line .lab { font: 500 12px/1.35 var(--body); color: var(--muted); white-space: normal; max-width: 22ch; padding-right: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
+.anat-line .lab b { display: block; color: var(--ink); font-weight: 600; }
+.rule { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.rule p { margin: 0; color: var(--muted); font-size: var(--step--1); }
+.rule p strong { color: var(--ink); font-weight: 600; }
+
+/* bench */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; flex-wrap: wrap; }
+.tab { font: 500 var(--step--1)/1 var(--body); padding: 12px 14px; border: 0; background: none; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tab small { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.hint { font-size: var(--step--1); color: var(--muted); margin: 12px 0 0; min-height: 1.6em; }
+.hint .testtag { color: var(--str); font-weight: 500; }
+.report { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rep { border-top: 2px solid var(--ink); padding-top: 12px; min-width: 0; }
+.rep h4 { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px; color: var(--muted); }
+.rep ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: var(--step--1); }
+.rep li code { white-space: normal; }
+
+/* altitude */
+.alt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
+.alt-ctl label { display: block; font: 500 var(--step--1)/1.3 var(--body); margin-bottom: 10px; }
+.alt-ctl input[type=range] { width: 100%; accent-color: var(--ink); }
+.ticks { display: flex; justify-content: space-between; font: 500 12px/1 var(--mono); color: var(--muted); margin-top: 6px; }
+.meter { margin-top: 28px; }
+.meter .row { display: grid; grid-template-columns: 9ch minmax(0, 1fr) 4ch; gap: 10px; align-items: center; font: 500 12px/1 var(--mono); color: var(--muted); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.meter .track { height: 8px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.meter .fill { height: 100%; background: var(--ink); transition: width .35s ease; }
+.alt-ctl p { color: var(--muted); font-size: var(--step--1); margin: 20px 0 0; }
+
+/* evidence */
+.ev { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.ev-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.ev th, .ev td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ev th { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ev tr:last-child td { border-bottom: 0; }
+.ev td:nth-child(3) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font: 600 11px/1 var(--mono); padding: 4px 7px; border-radius: 99px; border: 1px solid currentColor; color: var(--str); }
+.loop { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.stage { padding: 20px 24px 20px 0; position: relative; min-width: 0; }
+.stage + .stage { padding-left: 24px; border-left: 1px solid var(--line); }
+.stage .verb { font: 600 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+.stage p { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.stage p strong { color: var(--ink); font-weight: 600; }
+.fixed { margin-top: 24px; font: 500 var(--step-1)/1.4 var(--display); max-width: 48ch; }
+
+/* run */
+.run { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.cmd { position: relative; }
+.cmd .btn { position: absolute; top: 8px; right: 8px; padding: 7px 10px; font-size: 12px; }
+.ref { font: 400 13px/1.9 var(--mono); }
+.ref-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 18px; }
+.ref-grid dt { font-weight: 600; }
+.ref-grid dd { margin: 0; color: var(--muted); font-family: var(--body); font-size: var(--step--1); line-height: 1.9; }
+
+footer { border-top: 1px solid var(--line); padding-top: 28px; color: var(--muted); font-size: var(--step--1); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero, .bench, .alt, .run { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 48px 40px; gap: 36px; }
+  .spectrum { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .spec { border-bottom: 1px solid var(--line); }
+  .spec:nth-child(2n) { border-right: 0; }
+  .spec:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .scale { display: none; }
+  .report, .loop { grid-template-columns: minmax(0, 1fr); }
+  .stage + .stage { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  section { padding-block: 56px; }
+}
+@media (max-width: 520px) {
+  body { padding-inline: 16px; }
+  .spectrum { grid-template-columns: minmax(0, 1fr); }
+  .spec { border-right: 0; }
+  .bar nav { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top">Ess<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#marks">Marks</a>
+      <a href="#lowering">Lowering</a>
+      <a href="#altitude">Altitude</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#run">Run it</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <p class="eyebrow">Ess 0.2 · pseudo-code for LLM interpreters</p>
+      <h1>Pseudo-code that says <span class="sure" id="sure" data-m="must"><span class="glyph" id="glyph">!</span><span class="word">how sure</span></span> it&nbsp;is.</h1>
+      <p class="lede">Write it like notes. Every line carries a mark for <strong>what must hold</strong>, <strong>what's only a hint</strong>, and <strong>what's still open</strong>. A model can then turn it into real code without guessing, and tell you what it decided.</p>
+      <div class="cta">
+        <a class="btn primary" href="#lowering">See it lowered</a>
+        <a class="btn" href="#run">Run it yourself</a>
+      </div>
+    </div>
+    <div class="pane" id="hero-pane">
+      <div class="pane-head">
+        <span>slugify.ess</span>
+        <div class="lens" role="group" aria-label="Show only one kind of line">
+          <button class="chip must" data-lens="must" aria-pressed="false"><b>!</b>must</button>
+          <button class="chip" data-lens="step" aria-pressed="false"><b>·</b>step</button>
+          <button class="chip rough" data-lens="rough" aria-pressed="false"><b>~</b>roughly</button>
+          <button class="chip open" data-lens="open" aria-pressed="false"><b>?</b>open</button>
+          <button class="chip note" data-lens="note" aria-pressed="false"><b>#</b>note</button>
+        </div>
+      </div>
+      <pre class="code" id="hero-code"></pre>
+    </div>
+  </div>
+
+  <section id="marks">
+    <div class="col">
+      <h2>Five marks, one scale of freedom</h2>
+      <p class="sub">Ordinary pseudo-code never says how firm it is. "Sort the users" could be a strict rule or a placeholder, so an interpreter guesses, and guesses drift. Ess puts the firmness on the page.</p>
+    </div>
+    <div class="spectrum">
+      <div class="spec">
+        <div class="sym mk must">!</div>
+        <h3>must</h3>
+        <p>Satisfy exactly. Turn it into a check or a test. Never trade it for anything.</p>
+        <div class="eg"><span class="mk must">!</span> <span class="m-must">timeout after 5s</span></div>
+      </div>
+      <div class="spec">
+        <div class="sym step">no mark</div>
+        <h3>step</h3>
+        <p>Do what the line says. The interpreter picks the mechanism.</p>
+        <div class="eg">lowercase the title</div>
+      </div>
+      <div class="spec">
+        <div class="sym mk rough">~</div>
+        <h3>roughly</h3>
+        <p>A hint. It can be improved on, and any change in behavior gets reported.</p>
+        <div class="eg"><span class="mk rough">~</span> <span class="m-rough">3 times with backoff</span></div>
+      </div>
+      <div class="spec">
+        <div class="sym mk open">?</div>
+        <h3>open</h3>
+        <p>Not decided yet. The interpreter chooses, implements it, and says what it chose.</p>
+        <div class="eg"><span class="mk open">?</span> <span class="m-open">in memory | on disk</span></div>
+      </div>
+      <div class="spec">
+        <div class="sym mk note">#</div>
+        <h3>note</h3>
+        <p>Context for people. Never a requirement.</p>
+        <div class="eg"><span class="m-note"># é becomes e</span></div>
+      </div>
+    </div>
+    <div class="scale" aria-hidden="true"><span>no freedom</span><span></span><span>full freedom</span></div>
+    <p class="prec">When two lines disagree, the stronger one wins and the conflict is reported: <code>!</code> › <code>eg</code> › step › <code>~</code> › <code>style</code>.</p>
+  </section>
+
+  <section id="reading">
+    <div class="col">
+      <h2>One rule for reading a line</h2>
+      <p class="sub">A mark governs the text after it, up to the next mark or <code>#</code>. Whatever comes before the first mark is a plain step. The same rule holds in terms, fields and parameters.</p>
+    </div>
+    <div class="anatomy" tabindex="0" aria-label="Annotated example line">
+      <div class="anat-line">
+        <span><span class="t">call the payments API </span><span class="lab"><b>step</b>Do it; choose how.</span></span>
+        <span><span class="t"><span class="mk must">!</span> <span class="m-must">timeout after 5s</span> </span><span class="lab"><b>must</b>Exactly 5 seconds, and tested.</span></span>
+        <span><span class="t"><span class="mk rough">~</span> <span class="m-rough">retry once</span> </span><span class="lab"><b>roughly</b>A sensible default; may change, with a note.</span></span>
+        <span><span class="t"><span class="m-note"># upstream is flaky</span></span><span class="lab"><b>note</b>Why, for the reader.</span></span>
+      </div>
+    </div>
+    <div class="rule">
+      <p><strong>Examples are tests.</strong> Every <code>eg</code>, <code>test</code> and <code>invariant</code> line becomes an executable check in the generated code.</p>
+      <p><strong>Terms fix vocabulary.</strong> <code>term Slug = …</code> means every later "Slug" is exactly that, so the rest of the file can stay short.</p>
+      <p><strong>Decisions are reported.</strong> The interpreter returns code, tests, and a report of its decisions, deviations, conflicts and coverage.</p>
+    </div>
+  </section>
+
+  <section id="lowering">
+    <div class="col">
+      <h2>Lowering, line by line</h2>
+      <p class="sub">Real output from the repository. <code>wc</code> and <code>shortener</code> were lowered blind, by a model that saw only the interpreter prompt and the <code>.ess</code> file. Point at a line on either side to see where it went.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Examples">
+      <button class="tab" role="tab" id="tab-slugify" data-ex="slugify" aria-selected="true">slugify <small>→ Python</small></button>
+      <button class="tab" role="tab" id="tab-wc" data-ex="wc" aria-selected="false">wc <small>→ Go</small></button>
+      <button class="tab" role="tab" id="tab-shortener" data-ex="shortener" aria-selected="false">shortener <small>→ TypeScript</small></button>
+    </div>
+    <div class="bench" role="tabpanel" aria-labelledby="tab-slugify" id="bench">
+      <div class="pane"><div class="pane-head"><span id="ess-name">slugify.ess</span><span>Ess</span></div><pre class="code" id="ess-code"></pre></div>
+      <div class="pane"><div class="pane-head"><span id="out-name">slugify.py</span><span id="out-lang">Python</span></div><pre class="code" id="out-code"></pre></div>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Point at a line to trace it.</p>
+    <div class="report" id="report"></div>
+  </section>
+
+  <section id="altitude">
+    <div class="col">
+      <h2>Write at any altitude</h2>
+      <p class="sub">One line can stand for a whole function. Twenty lines can pin down every step. It's the same language either way: more detail just means less freedom. Write at the highest level that still pins down what matters.</p>
+    </div>
+    <div class="alt">
+      <div class="alt-ctl">
+        <label for="alt-range">Detail</label>
+        <input type="range" id="alt-range" min="1" max="3" step="1" value="2">
+        <div class="ticks"><span>one line</span><span>contract</span><span>every step</span></div>
+        <div class="meter" aria-live="polite">
+          <div class="row"><span>freedom</span><div class="track"><div class="fill" id="m-free"></div></div><span id="m-free-n"></span></div>
+          <div class="row"><span>musts</span><div class="track"><div class="fill" id="m-must"></div></div><span id="m-must-n"></span></div>
+          <div class="row"><span>tests</span><div class="track"><div class="fill" id="m-test"></div></div><span id="m-test-n"></span></div>
+        </div>
+        <p id="alt-note"></p>
+      </div>
+      <div class="pane"><div class="pane-head"><span>dedupe.ess</span><span id="alt-label"></span></div><pre class="code" id="alt-code"></pre></div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="col">
+      <h2>Tested blind, then tightened</h2>
+      <p class="sub">To check that Ess can be interpreted from its prompt alone, three separate runs each got the prompt and one input, and nothing else. Their guesses became version 0.2.</p>
+    </div>
+    <div class="ev-wrap">
+      <table class="ev">
+        <thead><tr><th>Run</th><th>Output</th><th>Tests</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Lower <code>wc.ess</code></td><td>Go command-line tool</td><td>11 <span class="pill">pass</span></td><td>Same output as GNU <code>wc</code> on files, totals, flags, a missing file and input with no final newline.</td></tr>
+          <tr><td>Lower <code>shortener.ess</code></td><td>TypeScript + Hono service</td><td>22 <span class="pill">pass</span></td><td>Includes 50 concurrent hits. Create, redirect, stats, 404 and 400 checked by hand with curl.</td></tr>
+          <tr><td>Lift <code>slugify.py</code></td><td>Ess, from code</td><td>–</td><td>Recovered every example and both invariants, and flagged two real bugs as <code>?</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="loop">
+      <div class="stage">
+        <div class="verb">Lift · code → Ess</div>
+        <p>The blind lift marked as accidental that <strong>"a—b" became "ab"</strong>, and that <strong><code>max_len</code> was never checked</strong>.</p>
+      </div>
+      <div class="stage">
+        <div class="verb">Reduce · edit the Ess</div>
+        <p>Both became <span class="mk must">!</span> lines and <code>eg</code> lines in <code>slugify.ess</code>. Nearly 40 guesses across all three runs reshaped the spec.</p>
+      </div>
+      <div class="stage">
+        <div class="verb">Lower · Ess → code</div>
+        <p>The reference was regenerated against the tighter source. All tests pass, now including <strong>"a—b" → "a-b"</strong>.</p>
+      </div>
+    </div>
+    <p class="fixed">When lifting the lowered code gives back the same Ess, you've reached a fixed point: the source is down to its essentials.</p>
+  </section>
+
+  <section id="run">
+    <div class="run">
+      <div>
+        <h2>Run it</h2>
+        <p class="sub" style="margin-bottom:24px">Give any LLM <code>INTERPRETER.md</code> as its instructions, or use the bundled command-line tool, which calls Claude and writes the files out.</p>
+        <div class="pane cmd">
+          <div class="pane-head"><span>shell</span></div>
+          <button class="btn" id="copy" type="button">Copy</button>
+          <pre class="code" id="cmds"></pre>
+        </div>
+        <p class="hint">Read the report first. Every decision you want to keep becomes a <span class="mk must">!</span> or an <code>eg</code>; then lower again.</p>
+      </div>
+      <div>
+        <h3>Quick reference</h3>
+        <div class="ref">
+          <dl class="ref-grid">
+            <dt>ess 0.2</dt><dd>version, always first</dd>
+            <dt>target · use · style</dt><dd>language, allowed dependencies, preferences</dd>
+            <dt>term W = …</dt><dd>fixed vocabulary</dd>
+            <dt>shape S</dt><dd>data, with <code>field?: type = default</code></dd>
+            <dt>fn f(a: T) -&gt; U</dt><dd>behavior; <code>fail</code> makes it fallible</dd>
+            <dt>on &lt;trigger&gt;</dt><dd>http routes, cli, schedules, queues</dd>
+            <dt>eg a -&gt; b</dt><dd>an example that becomes a test</dd>
+            <dt>test · invariant</dt><dd>scenarios and properties</dd>
+            <dt>let each if give</dt><dd>structure, where prose would be ambiguous</dd>
+            <dt>`code` · ...</dt><dd>verbatim escape hatch · "the obvious rest"</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Ess is part of <strong>essentials</strong>, a protocol for recursive source reduction.</span>
+    <span>Spec, prompt and examples live in <code>ess/</code></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const BT = "`";
+  const tick = s => s.replaceAll("ˋ", BT);
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  /* ---------- Ess highlighter: splits each line into marked segments ---------- */
+  const ESS_KW = new Set("ess target use style term shape fn on module test invariant eg let each if else when is give fail try recover".split(" "));
+  function essTokens(text, atStart) {
+    let out = "";
+    const re = /"[^"]*"|`[^`]*`|[A-Za-z_]+|[^"`A-Za-z_]+/g;
+    let m, first = atStart;
+    while ((m = re.exec(text))) {
+      const t = m[0];
+      if (t[0] === '"' || t[0] === "`") out += `<span class="str">${esc(t)}</span>`;
+      else if (/^[A-Za-z_]+$/.test(t) && first && ESS_KW.has(t)) out += `<span class="kw">${t}</span>`;
+      else out += esc(t);
+      if (/\S/.test(t)) first = false;
+    }
+    return out;
+  }
+  function essLine(line) {
+    const indent = line.match(/^\s*/)[0];
+    let body = line.slice(indent.length);
+    // split off the note (# outside strings)
+    let note = "";
+    let inStr = false, q = "";
+    for (let i = 0; i < body.length; i++) {
+      const c = body[i];
+      if (inStr) { if (c === q) inStr = false; continue; }
+      if (c === '"' || c === "`") { inStr = true; q = c; continue; }
+      if (c === "#" && (i === 0 || body[i - 1] === " ")) { note = body.slice(i); body = body.slice(0, i); break; }
+    }
+    // split on standalone markers
+    const parts = [];
+    let kind = "step", buf = "", start = true;
+    inStr = false;
+    for (let i = 0; i < body.length; i++) {
+      const c = body[i];
+      if (inStr) { buf += c; if (c === q) inStr = false; continue; }
+      if (c === '"' || c === "`") { inStr = true; q = c; buf += c; continue; }
+      const standalone = (i === 0 || body[i - 1] === " ") && (i + 1 === body.length || body[i + 1] === " ");
+      if (standalone && (c === "!" || c === "~" || c === "?")) {
+        if (buf) parts.push([kind, buf]);
+        kind = c === "!" ? "must" : c === "~" ? "rough" : "open";
+        parts.push([kind, null, c]);
+        buf = "";
+        continue;
+      }
+      buf += c;
+    }
+    if (buf) parts.push([kind, buf]);
+    let html = esc(indent), firstText = true;
+    for (const [k, t, mark] of parts) {
+      if (mark) { html += `<span class="seg s-${k}"><span class="mk ${k}">${mark}</span></span>`; continue; }
+      const lead = t.match(/^\s*/)[0], trail = t.match(/\s*$/)[0];
+      const core = t.slice(lead.length, t.length - trail.length || undefined);
+      const cls = k === "step" ? "" : ` m-${k}`;
+      html += esc(lead) + (core ? `<span class="seg s-${k}${cls}">${essTokens(core, firstText && k === "step")}</span>` : "") + esc(trail);
+      if (core) firstText = false;
+    }
+    if (note) html += `<span class="seg s-note m-note">${esc(note)}</span>`;
+    return html;
+  }
+
+  /* ---------- target-language highlighter ---------- */
+  const KW = {
+    py: "def return if not and or in import from raise for while class None True False with as".split(" "),
+    go: "func return if else for range switch case var const type package import nil true false".split(" "),
+    ts: "function const let return if throw new for continue export import type interface undefined true false".split(" "),
+    sh: "pip python".split(" "),
+  };
+  function codeLine(line, lang) {
+    const kw = new Set(KW[lang]);
+    const cm = lang === "py" || lang === "sh" ? "#" : "//";
+    const re = new RegExp(`(${cm === "#" ? "#" : "\\/\\/"}.*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b(\\d[\\d_*]*)\\b|\\b([A-Za-z_]+)\\b`, "g");
+    let out = "", last = 0, m;
+    while ((m = re.exec(line))) {
+      out += esc(line.slice(last, m.index));
+      if (m[1]) out += `<span class="cm">${esc(m[1])}</span>`;
+      else if (m[2]) out += `<span class="str">${esc(m[2])}</span>`;
+      else if (m[3]) out += `<span class="num">${esc(m[3])}</span>`;
+      else out += kw.has(m[4]) ? `<span class="kw">${m[4]}</span>` : esc(m[4]);
+      last = re.lastIndex;
+    }
+    return out + esc(line.slice(last));
+  }
+
+  function render(pre, src, fn) {
+    pre.innerHTML = src.split("\n").map((l, i) => `<span class="ln" data-i="${i}">${fn(l)}</span>`).join("");
+  }
+
+  /* ---------- sources (from the repository) ---------- */
+  const SLUG_ESS = String.raw`ess 0.2
+target python 3.12
+use stdlib only
+style one small function, type hints
+
+term Slug = lowercase ascii words joined by "-", matching [a-z0-9]+(-[a-z0-9]+)*
+
+fn slugify(title: text, max_len?: int = 60) -> Slug
+  fail ValueError "max_len must be at least 1" if max_len < 1
+  fold accents to plain ascii ~ via unicode normalization   # "é" -> "e"
+  ! any character still not ascii acts as a separator, like punctuation   # "a—b" -> "a-b", not "ab"
+  lowercase
+  replace every run of non-alphanumerics with "-"
+  trim "-" from both ends
+  if longer than max_len: cut at max_len, then trim "-" again ! never cut inside a word ? unless the first word alone is too long
+  fail ValueError "nothing to slugify" if the result is empty
+
+  eg "Héllo, World!" -> "hello-world"
+  eg "  --Already--slugged--  " -> "already-slugged"
+  eg "C'est déjà l'été" -> "c-est-deja-l-ete"
+  eg "a" * 70 -> "a" * 60
+  eg ("quick brown fox", max_len=12) -> "quick-brown"
+  eg "!!!" fails ValueError
+  eg "a—b" -> "a-b"
+  eg ("ok", max_len=0) fails ValueError
+
+invariant for any text t that slugifies: slugify(slugify(t)) == slugify(t)
+invariant for any text t that slugifies: slugify(t) is a Slug
+invariant for any text t that slugifies, any max_len n: len(slugify(t, n)) <= n`;
+
+  const SLUG_PY = String.raw`# Lowered from ../slugify.ess by an Ess interpreter, as a reference of the expected output.
+import re
+import unicodedata
+
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+
+
+def slugify(title: str, max_len: int = 60) -> str:
+    if max_len < 1:
+        raise ValueError("max_len must be at least 1")
+    folded = "".join(c for c in unicodedata.normalize("NFKD", title.lower()) if not unicodedata.combining(c))
+    slug = re.sub(r"[^a-z0-9]+", "-", folded).strip("-")
+    if len(slug) > max_len:
+        cut = slug[:max_len]
+        if slug[max_len] != "-" and "-" in cut:
+            cut = cut[: cut.rindex("-")]
+        slug = cut.strip("-")
+    if not slug:
+        raise ValueError("nothing to slugify")
+    return slug`;
+
+  const WC_ESS = tick(String.raw`term whitespace = space, \t, \n, \v, \f, \r   # C locale; no unicode spaces
+term word = a maximal run of bytes that are not whitespace
+
+on cli ˋwc [-l] [-w] [-c] [file…]ˋ
+  …
+  count lines, words, bytes in one streaming pass ! constant memory
+  …
+
+fn count(r: reader) -> (lines: int, words: int, bytes: int)
+  fail ReadError if reading fails   # a directory opens fine and fails on read
+  ! a line is a "\n"; a final line without "\n" is not counted   # POSIX wc does the same, on this point only
+  eg "" -> (0, 0, 0)
+  eg "one two\nthree\n" -> (2, 3, 14)
+  eg "no newline" -> (0, 2, 10)
+  eg "a\tb\vc" -> (0, 3, 5)`);
+
+  const WC_GO = String.raw`func count(r io.Reader) (lines, words, bytes int, err error) {
+    buf := make([]byte, 64*1024)
+    inWord := false
+    for {
+        n, rerr := r.Read(buf)
+        bytes += n
+        for _, b := range buf[:n] {
+            if b == '\n' {
+                lines++
+            }
+            if isSpace(b) {
+                inWord = false
+            } else if !inWord {
+                inWord = true
+                words++
+            }
+        }
+        if rerr == io.EOF {
+            return lines, words, bytes, nil
+        }
+        if rerr != nil {
+            return lines, words, bytes, rerr
+        }
+    }
+}
+
+// isSpace reports whether b is whitespace in the POSIX "C" locale.
+func isSpace(b byte) bool {
+    switch b {
+    case ' ', '\t', '\n', '\v', '\f', '\r':
+        return true
+    }
+    return false
+}`;
+
+  const SH_ESS = String.raw`term code = 7 characters from [A-Za-z0-9] ! unguessable ~ crypto random
+term expired = expires is set and is strictly before now
+
+fn shorten(url: text, ttl?: duration) -> Link
+  fail BadRequest "invalid url" if url is not a valid http(s) url
+  let code = a new code
+  ~ on collision, try up to 5 codes in total, then fail Conflict
+  save Link(code, url, expires = now + ttl if ttl given)
+  give the link
+
+fn resolve(code: code) -> text
+  find the Link with this code
+  fail NotFound if missing or expired
+  ! increment hits atomically, so two concurrent hits both count
+  give its url`;
+
+  const SH_TS = String.raw`function findLive(code: Code): Link {
+  const link = links.get(code);
+  if (!link || isExpired(link, clock())) throw new NotFound("not found");
+  return link;
+}
+
+shorten(url, ttlMs) {
+  if (!isHttpUrl(url)) throw new BadRequest("invalid url");
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const code = makeCode();
+    if (links.has(code)) continue; // code !unique
+    const created = clock();
+    const link: Link = { code, url, created, hits: 0 };
+    if (ttlMs !== undefined) link.expires = new Date(created.getTime() + ttlMs);
+    links.set(code, link);
+    return link;
+  }
+  throw new Conflict("could not allocate a unique code");
+},
+
+resolve(code) {
+  const link = findLive(code);
+  link.hits += 1; // atomic: no await between read and write
+  return link.url;
+},`;
+
+  const T = "test";
+  const EX = {
+    slugify: {
+      essName: "slugify.ess", outName: "lowered/slugify.py", lang: "py", langName: "Python",
+      ess: SLUG_ESS, out: SLUG_PY,
+      map: { 2: [1, 2], 5: [4], 7: [7, 19], 8: [8, 9], 9: [10], 10: [11], 11: [10], 12: [11], 13: [11], 14: [12, 13, 14, 15, 16], 15: [17, 18],
+             17: T, 18: T, 19: T, 20: T, 21: T, 22: T, 23: T, 24: T, 26: T, 27: T, 28: T },
+      testFile: "test_slugify.py",
+      report: {
+        Decisions: ["<code>? unless the first word alone is too long</code>: yes. One over-long word is cut hard at <code>max_len</code>, as the <code>\"a\" * 70</code> example requires.",
+                    "Lowercase before decomposing, so <code>İ</code> folds to <code>i</code> instead of leaving a stray mark."],
+        Deviations: ["<code>~ via unicode normalization</code>: NFKD, then drop combining marks rather than encode to ascii, so leftovers survive to become separators."],
+        Coverage: ["8 <code>eg</code> lines in <code>test_examples</code>.", "3 invariants over 2,000 seeded random strings (stdlib only, so no Hypothesis)."],
+      },
+    },
+    wc: {
+      essName: "wc.ess (excerpt)", outName: "lowered/wc/main.go (excerpt)", lang: "go", langName: "Go",
+      ess: WC_ESS, out: WC_GO,
+      map: { 0: [26, 27, 28, 29, 30, 31, 32, 33], 1: [2, 10, 11, 12, 13, 14, 15], 5: [1, 3, 4, 5, 6], 8: [0, 24], 9: [20, 21], 10: [7, 8, 9],
+             11: T, 12: T, 13: T, 14: T },
+      testFile: "wc_test.go",
+      report: {
+        Decisions: ["<code>? combined flags</code>: rejected. <code>-lw</code> prints the usage line and exits 2.",
+                    "Read errors surface from <code>count</code> as an error return, because the body contains <code>fail</code>."],
+        Deviations: ["None from the source. Against GNU <code>wc</code>, error reasons are lowercase, and piped stdin isn't padded to width 7."],
+        Coverage: ["<code>! constant memory</code>: counts 256 MiB and asserts under 1 MiB allocated.", "Word counting is also tested across 64 KiB read boundaries."],
+      },
+    },
+    shortener: {
+      essName: "shortener.ess (excerpt)", outName: "lowered/shortener/src/shortener.ts (excerpt)", lang: "ts", langName: "TypeScript",
+      ess: SH_ESS, out: SH_TS,
+      map: { 0: [9], 1: [2], 3: [6, 18], 4: [7], 5: [9], 6: [8, 10, 16, 17], 7: [11, 12, 13, 14], 8: [15], 10: [20, 24], 11: [21, 0, 1, 3, 4], 12: [2], 13: [22], 14: [23] },
+      testFile: "shortener.test.ts",
+      report: {
+        Decisions: ["<code>? storage</code>: in-memory map. It stays inside <code>use hono, zod</code>, and Node's single thread makes <code>hits += 1</code> atomic.",
+                    "<code>node --test</code> runs the TypeScript directly; no extra test runner."],
+        Deviations: ["The v0.1 wording \"retry up to 5 times\" was read as 5 attempts in total. v0.2 now says so."],
+        Coverage: ["<code>! atomically</code>: 50 concurrent GETs all counted; also guaranteed by construction (no <code>await</code> between read and write).", "Both <code>test</code> blocks, with an injected clock instead of sleeping."],
+      },
+    },
+  };
+
+  /* ---------- hero ---------- */
+  render(document.getElementById("hero-code"), SLUG_ESS.split("\n").slice(5, 16).join("\n"), essLine);
+  const heroPane = document.getElementById("hero-pane");
+  heroPane.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const on = chip.getAttribute("aria-pressed") !== "true";
+      heroPane.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+      chip.setAttribute("aria-pressed", String(on));
+      if (on) heroPane.dataset.lens = chip.dataset.lens; else delete heroPane.dataset.lens;
+    });
+  });
+
+  // the headline's mark cycles through must, roughly, open
+  const sure = document.getElementById("sure"), glyph = document.getElementById("glyph");
+  const cycle = [["must", "!"], ["rough", "~"], ["open", "?"]];
+  let ci = 0;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => { ci = (ci + 1) % cycle.length; sure.dataset.m = cycle[ci][0]; glyph.textContent = cycle[ci][1]; }, 2600);
+  }
+
+  /* ---------- bench ---------- */
+  const essPre = document.getElementById("ess-code"), outPre = document.getElementById("out-code");
+  const hint = document.getElementById("hint"), report = document.getElementById("report");
+  let cur;
+  function clear() {
+    document.querySelectorAll("#bench .ln.hl, #bench .ln.src").forEach(n => n.classList.remove("hl", "src"));
+  }
+  function show(ex) {
+    cur = EX[ex];
+    document.getElementById("ess-name").textContent = cur.essName;
+    document.getElementById("out-name").textContent = cur.outName;
+    document.getElementById("out-lang").textContent = cur.langName;
+    render(essPre, cur.ess, essLine);
+    render(outPre, cur.out, l => codeLine(l, cur.lang));
+    const rev = {};
+    for (const [k, v] of Object.entries(cur.map)) {
+      essPre.children[k].dataset.map = "1";
+      essPre.children[k].tabIndex = 0;
+      if (Array.isArray(v)) v.forEach(o => (rev[o] = rev[o] || []).push(+k));
+    }
+    for (const [o, ks] of Object.entries(rev)) { outPre.children[o].dataset.map = "1"; outPre.children[o].dataset.rev = ks.join(","); }
+    report.innerHTML = Object.entries(cur.report).map(([h, items]) =>
+      `<div class="rep"><h4>${h}</h4><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+    hint.textContent = "Point at a line to trace it.";
+    document.getElementById("bench").setAttribute("aria-labelledby", "tab-" + ex);
+  }
+  function traceEss(i) {
+    clear();
+    const v = cur.map[i];
+    if (!v) { hint.textContent = "Header and blank lines shape the whole file rather than one place in it."; return; }
+    essPre.children[i].classList.add("src");
+    if (v === T) { hint.innerHTML = `<span class="testtag">Becomes a test</span> in <code>${cur.testFile}</code>.`; return; }
+    v.forEach(o => outPre.children[o] && outPre.children[o].classList.add("hl"));
+    hint.textContent = `Lowered into ${v.length} line${v.length > 1 ? "s" : ""} of ${cur.langName}.`;
+    const first = outPre.children[v[0]];
+    if (first && outPre.scrollWidth > outPre.clientWidth) first.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  function traceOut(o) {
+    clear();
+    const ks = outPre.children[o].dataset.rev;
+    if (!ks) { hint.textContent = "Glue the interpreter added: imports, braces, plumbing."; return; }
+    outPre.children[o].classList.add("hl");
+    ks.split(",").forEach(k => essPre.children[k].classList.add("src"));
+    hint.textContent = "Comes from the highlighted Ess.";
+  }
+  essPre.addEventListener("mouseover", e => { const l = e.target.closest(".ln"); if (l) traceEss(+l.dataset.i); });
+  essPre.addEventListener("focusin", e => { const l = e.target.closest(".ln"); if (l) traceEss(+l.dataset.i); });
+  essPre.addEventListener("click", e => { const l = e.target.closest(".ln"); if (l) traceEss(+l.dataset.i); });
+  outPre.addEventListener("mouseover", e => { const l = e.target.closest(".ln"); if (l) traceOut(+l.dataset.i); });
+  outPre.addEventListener("click", e => { const l = e.target.closest(".ln"); if (l) traceOut(+l.dataset.i); });
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x === t)));
+    show(t.dataset.ex);
+    try { localStorage.setItem("ess-tab", t.dataset.ex); } catch (e) {}
+  }));
+  let saved = "slugify";
+  try { saved = localStorage.getItem("ess-tab") || "slugify"; } catch (e) {}
+  if (!EX[saved]) saved = "slugify";
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x.dataset.ex === saved)));
+  show(saved);
+  traceEss(saved === "slugify" ? 14 : saved === "wc" ? 10 : 6);
+
+  /* ---------- altitude ---------- */
+  const ALT = [
+    { label: "one line", free: 85, must: 0, test: 0,
+      note: "Enough when the name and one note leave no real doubt. The interpreter fills in everything else and reports it.",
+      src: `fn dedupe(xs) # keep first occurrence of each item, preserve order` },
+    { label: "contract", free: 50, must: 1, test: 1,
+      note: "The usual sweet spot: pin the behavior callers rely on and give one example. The mechanism stays free.",
+      src: `fn dedupe(xs: list of T) -> list of T
+  ! preserves order of first occurrence
+  eg [3, 1, 3, 2, 1] -> [3, 1, 2]` },
+    { label: "every step", free: 15, must: 2, test: 2,
+      note: "Drop this low only where an interpreter would otherwise get it wrong, such as a complexity bound or a tricky edge case.",
+      src: `fn dedupe(xs: list of T) -> list of T
+  ! preserves order of first occurrence
+  ! O(n) ~ assuming T is hashable
+  let seen = empty set
+  each x in xs
+    if x not in seen: keep x, add x to seen
+  give the kept items
+  eg [3, 1, 3, 2, 1] -> [3, 1, 2]
+  eg [] -> []` },
+  ];
+  const range = document.getElementById("alt-range");
+  function alt() {
+    const a = ALT[range.value - 1];
+    render(document.getElementById("alt-code"), a.src, essLine);
+    document.getElementById("alt-label").textContent = a.label;
+    document.getElementById("alt-note").textContent = a.note;
+    document.getElementById("m-free").style.width = a.free + "%";
+    document.getElementById("m-must").style.width = (a.must / 2 * 100) + "%";
+    document.getElementById("m-test").style.width = (a.test / 2 * 100) + "%";
+    document.getElementById("m-free-n").textContent = a.free >= 70 ? "high" : a.free >= 40 ? "mid" : "low";
+    document.getElementById("m-must-n").textContent = a.must;
+    document.getElementById("m-test-n").textContent = a.test;
+    range.setAttribute("aria-valuetext", a.label);
+  }
+  range.addEventListener("input", alt);
+  alt();
+
+  /* ---------- run ---------- */
+  const CMDS = `pip install anthropic          # then set ANTHROPIC_API_KEY
+python ess/tools/ess.py lower ess/examples/wc.ess -o out/wc
+python ess/tools/ess.py check ess/examples/shortener.ess
+python ess/tools/ess.py lift src/*.py -o lifted.ess`;
+  render(document.getElementById("cmds"), CMDS, l => codeLine(l, "sh"));
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", () => {
+    const done = () => { copy.textContent = "Copied"; setTimeout(() => (copy.textContent = "Copy"), 1600); };
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("cmds"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      copy.textContent = "Selected";
+      setTimeout(() => (copy.textContent = "Copy"), 1600);
+    };
+    try { navigator.clipboard.writeText(CMDS).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
