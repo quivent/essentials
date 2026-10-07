@@ -1,19 +1,26 @@
-ess 0.1
+ess 0.2
 target go 1.23
 use stdlib only
+
+term whitespace = space, \t, \n, \v, \f, \r   # C locale; no unicode spaces
+term word = a maximal run of bytes that are not whitespace
 
 on cli `wc [-l] [-w] [-c] [file…]`
   # with no flags, show all three counts; with no files, read stdin
   each file (or stdin)
     count lines, words, bytes in one streaming pass ! constant memory
-    print the selected counts right-aligned, then the filename
-  if more than one file: print a "total" line
+    print the selected counts, always in the order lines, words, bytes, then the filename
+    ! numbers are right-aligned to the width of the widest number printed
+  if more than one file was named, readable or not: print a "total" line
   ! exit 1 if any file could not be read, but still count the rest
-  ...   # usage text, flag parsing
+  ! an unreadable file prints "wc: <name>: <reason>" on stderr and nothing on stdout
+  ! an unknown flag prints the usage line on stderr and exits 2
+  ? support combined flags like -lw | reject them
 
 fn count(r: reader) -> (lines: int, words: int, bytes: int)
-  ! a word is a maximal run of non-whitespace
-  ! a line is a "\n"; a final line without "\n" is not counted   # matches POSIX wc
+  fail ReadError if reading fails   # a directory opens fine and fails on read
+  ! a line is a "\n"; a final line without "\n" is not counted   # POSIX wc does the same, on this point only
   eg "" -> (0, 0, 0)
   eg "one two\nthree\n" -> (2, 3, 14)
   eg "no newline" -> (0, 2, 10)
+  eg "a\tb\vc" -> (0, 3, 5)

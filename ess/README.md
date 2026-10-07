@@ -3,7 +3,7 @@
 **Ess** is a pseudo-code language meant to be turned into real code by an LLM. It reads like notes, but every line says how sure it is, so the model knows what it must do, what it may choose, and what it has to decide and report.
 
 ```ess
-ess 0.1
+ess 0.2
 target python 3.12
 use stdlib only
 
@@ -41,13 +41,22 @@ The interpreter always returns code, tests, and a short report of its **Decision
 - [`SPEC.md`](SPEC.md): the language.
 - [`INTERPRETER.md`](INTERPRETER.md): the system prompt that turns an LLM into an Ess interpreter (lower, lift, check).
 - [`examples/`](examples): `slugify.ess` (a function), `wc.ess` (a Go CLI), `shortener.ess` (a TypeScript web service).
-- [`examples/lowered/`](examples/lowered): `slugify.ess` lowered to Python, with tests and the report, as a reference for what an interpreter should produce.
+- [`examples/lowered/`](examples/lowered): each example lowered to real code, with tests and a report. `wc` (Go) and `shortener` (TypeScript) were lowered blind, by a model given only `INTERPRETER.md` and the `.ess` file. `slugify.lifted.ess` is a blind lift of the Python back into Ess.
+- [`tools/ess.py`](tools/ess.py): a command-line interpreter that runs `lower`, `lift` and `check` through the Claude API.
+- [`FINDINGS.md`](FINDINGS.md): what the blind runs got right, where they had to guess, and what changed in the language as a result.
 
 ## Using it
 
-1. Give an LLM [`INTERPRETER.md`](INTERPRETER.md) as its instructions.
-2. Send it an `.ess` file.
-3. Read the report first. Every **Decision** you disagree with becomes a `!` or an `eg` in the source; then lower again.
+```sh
+pip install anthropic                       # and set ANTHROPIC_API_KEY, or `ant auth login`
+python ess/tools/ess.py lower ess/examples/wc.ess -o out/wc
+python ess/tools/ess.py check ess/examples/shortener.ess
+python ess/tools/ess.py lift src/*.py -o lifted.ess
+```
+
+Or give any LLM [`INTERPRETER.md`](INTERPRETER.md) as its instructions and send it an `.ess` file.
+
+Read the report first. Every **Decision** you disagree with, and every one you agree with but want to keep, becomes a `!` or an `eg` in the source; then lower again. Each round, the source gets more precise exactly where readers were diverging, and nowhere else.
 
 ## Why it belongs here
 
