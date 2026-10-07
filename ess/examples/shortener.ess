@@ -1,0 +1,48 @@
+ess 0.1
+target typescript · node 22 · hono
+use hono, zod
+? storage: sqlite via better-sqlite3 | in-memory map
+style handlers stay thin; logic lives in plain functions
+
+term code = 7 characters from [A-Za-z0-9], random ! unguessable ~ crypto random
+term expired = expires is set and is before now
+
+shape Link
+  code: code !unique
+  url: text !valid http(s) url
+  created: time = now
+  expires?: time
+  hits: int = 0
+
+fn shorten(url: text, ttl?: duration) -> Link
+  fail BadRequest "invalid url" if url is not a valid http(s) url
+  let code = a new code
+  ~ retry on collision, up to 5 times, then fail Conflict
+  save Link(code, url, expires = now + ttl if ttl given)
+  give the link
+
+fn resolve(code: code) -> text
+  find the Link with this code
+  fail NotFound if missing or expired
+  ! increment hits atomically     # two concurrent hits must both count
+  give its url
+
+on http POST /links
+  body: { url: text, ttl_seconds?: int ! > 0 }  ~ validate with zod
+  give 201 with { code, short: "{origin}/{code}" }
+
+on http GET /{code}
+  give 302 redirect to resolve(code)
+  # NotFound -> 404, BadRequest -> 400, Conflict -> 503: map errors once, in one place
+
+on http GET /links/{code}/stats
+  give { url, hits, created, expires } ! never resolves, so hits do not change
+
+test expired links are gone
+  shorten a url with ttl 1s
+  advance the clock past 1s ~ inject a clock rather than sleeping
+  ! GET /{code} gives 404
+
+test hits are counted
+  shorten a url, GET it 3 times
+  ! stats show hits = 3
