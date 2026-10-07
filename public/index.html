@@ -515,6 +515,8 @@ function essLine(line) {
 /* ---------- target-language highlighter ---------- */
 const KW = {
   rs: "fn let mut match if else return pub struct enum impl use self Self Some None Ok Err true false for in".split(" "),
+  c: "double long size_t bool static const return for if else while include void int char sizeof true false".split(" "),
+  asm: [],
   json: [], txt: [],
   py: "def return if not and or in import from raise for while class None True False with as".split(" "),
   go: "func return if else for range switch case var const type package import nil true false".split(" "),
@@ -524,7 +526,7 @@ const KW = {
 function codeLine(line, lang) {
   const kw = new Set(KW[lang]);
   if (lang === "txt") return /^#|^\*\*/.test(line) ? `<span class="kw">${esc(line)}</span>` : esc(line);
-  const cm = { py: "#", sh: "#", json: "(?!)" }[lang] || "\\/\\/|\\/\\*|^\\s*\\*(?!\\w)";
+  const cm = { py: "#", sh: "#", asm: "#", json: "(?!)" }[lang] || "\\/\\/|\\/\\*|^\\s*\\*(?!\\w)";
   const re = new RegExp(`((?:${cm}).*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b(\\d[\\d_*]*)\\b|\\b([A-Za-z_]+)\\b`, "g");
   let out = "", last = 0, m;
   while ((m = re.exec(line))) {

@@ -14,6 +14,17 @@
 
   class EngError extends Error {}
 
+  // ---------- the neutral form (IR) ----------
+  // Steps work on named values. Expressions are small trees over x (the element), y (a paired
+  // element), constants, named values, operators and a few functions. Every back end reads this.
+  const X = { k: "x" }, Y = { k: "y" };
+  const C = v => ({ k: "c", v: +v });
+  const V = n => ({ k: "v", n });
+  const B = (o, a, b) => ({ k: "b", o, a, b });
+  const CALL = (fn, ...args) => ({ k: "f", fn, args });
+  const NEG = a => ({ k: "u", o: "neg", a });
+  const O = s => (/^-?\d+(\.\d+)?$/.test(String(s)) ? C(s) : V(s));
+
   // ---------- inputs ----------
   // noun phrase -> [name, type]; "two X" gives a pair of names
   const NOUNS = [
@@ -94,7 +105,7 @@
 
   // ---------- code generation state ----------
   class Fn {
-    constructor() { this.params = []; this.lines = []; this.imports = new Set(); this.used = new Set(); this.cur = null; this.labels = []; this.collection = null; this.clauseLines = []; }
+    constructor() { this.params = []; this.lines = []; this.imports = new Set(); this.used = new Set(); this.cur = null; this.labels = []; this.collection = null; this.ir = []; this.irBroken = null; }
     fresh(base) {
       let name = base.replace(/[^a-z0-9_]/gi, "_").replace(/^(\d)/, "_$1").toLowerCase() || "value";
       if (["sum", "max", "min", "len", "list", "dict", "set", "str", "int", "float", "round", "sorted", "map", "filter", "id", "type", "range", "input", "abs", "all", "any", "next", "iter", "zip", "hash", "open", "print", "format", "bytes", "object", "pow", "vars", "dir", "help", "time", "json", "csv", "os", "io", "re", "math", "random", "uuid", "mmap", "base64", "hashlib", "statistics", "itertools", "subprocess", "urllib", "datetime", "lambda", "is", "in", "and", "or", "not", "if", "else", "for", "while", "return", "def", "class", "import", "from", "as", "with", "pass", "global", "yield", "try", "except", "finally", "raise", "del", "assert", "break", "continue", "true", "false", "none"].includes(name)) name += "_";
@@ -139,6 +150,9 @@
       const [label, make] = stats[word];
       const v = f.fresh(label);
       f.stmt(`${v} = ${make()}`);
+      const fn = { mean: "mean", minimum: "min", maximum: "max", spread: "range", deviation: "std", count: "count" }[label];
+      if (c.pair) f.irBroken = f.irBroken || "a measure of a pair";
+      else f.ir.push({ op: "reduce", fn, src: label === "count" ? (f.collection || c.v) : c.v, out: v });
       return v;
     }
     const p = f.params.find(p => p.name === word);
@@ -149,25 +163,25 @@
   // ---------- scalar operations: work on one value, or on each value of a list ----------
   // each returns [label, (x) => python expression, result type]
   const SCALAR = [
-    [/^square$|^raise to power of 2$/, () => ["squares", x => `${x} ** 2`, "num"]],
-    [/^cube$/, () => ["cubes", x => `${x} ** 3`, "num"]],
-    [/^(?:take |find |compute |get )?(?:square )?root$/, (m, f) => (f.need("math"), ["root", x => `math.sqrt(${x})`, "num"])],
-    [/^(?:take |find |get )?absolute value$/, () => ["magnitude", x => `abs(${x})`, "num"]],
-    [/^double$/, () => ["doubled", x => `${x} * 2`, "num"]],
-    [/^halve$/, () => ["halved", x => `${x} / 2`, "num"]],
-    [/^negate$/, () => ["negated", x => `-${x}`, "num"]],
-    [new RegExp(`^(?:add|plus) ${NUM}$`), m => ["plus", x => `${x} + ${m[1]}`, "num"]],
-    [/^subtract (.+?)$/, (m, f) => { const o = operand(f, m[1]); return ["difference", x => `${x} - ${o}`, "num"]; }],
-    [/^multiply by (.+)$/, (m, f) => { const o = operand(f, m[1]); return ["product", x => `${x} * ${o}`, "num"]; }],
-    [/^divide by (.+)$/, (m, f) => { const o = operand(f, m[1]); return ["ratio", x => `${x} / ${o}`, "num"]; }],
+    [/^square$|^raise to power of 2$/, () => ["squares", x => `${x} ** 2`, "num", e => B("*", e, e)]],
+    [/^cube$/, () => ["cubes", x => `${x} ** 3`, "num", e => B("*", B("*", e, e), e)]],
+    [/^(?:take |find |compute |get )?(?:square )?root$/, (m, f) => (f.need("math"), ["root", x => `math.sqrt(${x})`, "num", e => CALL("sqrt", e)])],
+    [/^(?:take |find |get )?absolute value$/, () => ["magnitude", x => `abs(${x})`, "num", e => CALL("abs", e)]],
+    [/^double$/, () => ["doubled", x => `${x} * 2`, "num", e => B("*", e, C(2))]],
+    [/^halve$/, () => ["halved", x => `${x} / 2`, "num", e => B("/", e, C(2))]],
+    [/^negate$/, () => ["negated", x => `-${x}`, "num", e => NEG(e)]],
+    [new RegExp(`^(?:add|plus) ${NUM}$`), m => ["plus", x => `${x} + ${m[1]}`, "num", e => B("+", e, C(m[1]))]],
+    [/^subtract (.+?)$/, (m, f) => { const o = operand(f, m[1]); return ["difference", x => `${x} - ${o}`, "num", e => B("-", e, O(o))]; }],
+    [/^multiply by (.+)$/, (m, f) => { const o = operand(f, m[1]); return ["product", x => `${x} * ${o}`, "num", e => B("*", e, O(o))]; }],
+    [/^divide by (.+)$/, (m, f) => { const o = operand(f, m[1]); return ["ratio", x => `${x} / ${o}`, "num", e => B("/", e, O(o))]; }],
     [new RegExp(`^round(?: to ${NUM} (?:decimal places|decimals|places|digits))?$`), m => ["rounded", x => m[1] ? `round(${x}, ${m[1]})` : `round(${x})`, "num"]],
-    [/^(?:convert|turn|change) (?:in)?to fahrenheit$/, () => ["fahrenheit", x => `${x} * 9 / 5 + 32`, "num"]],
-    [/^(?:convert|turn|change) (?:in)?to celsius$/, () => ["celsius", x => `(${x} - 32) * 5 / 9`, "num"]],
-    [new RegExp(`^(?:clamp|keep|limit)(?: to range)? (?:between )?${NUM} (?:and|to) ${NUM}$`), m => ["clamped", x => `max(${m[1]}, min(${x}, ${m[2]}))`, "num"]],
-    [/^(?:check if |test if |test whether |check whether |decide if |decide whether |see if )?(?:is )?even$|^(?:check if |test whether )?(?:is )?divisible by 2$/, () => ["even", x => `${x} % 2 == 0`, "bool"]],
-    [/^(?:check if |test if |test whether |check whether |decide whether |decide if )?(?:is )?(?:prime|prime number)$/, (m, f) => (f.need("math"), ["prime", x => `${x} > 1 and all(${x} % d for d in range(2, math.isqrt(${x}) + 1))`, "bool"])],
-    [/^(?:find|get|work out|compute) sign$/, () => ["sign", x => `(${x} > 0) - (${x} < 0)`, "num"]],
-    [/^(?:find |get |compute |take )?(?:\w+ )?factorial$/, (m, f) => (f.need("math"), ["factorial", x => `math.factorial(${x})`, "num"])],
+    [/^(?:convert|turn|change) (?:in)?to fahrenheit$/, () => ["fahrenheit", x => `${x} * 9 / 5 + 32`, "num", e => B("+", B("/", B("*", e, C(9)), C(5)), C(32))]],
+    [/^(?:convert|turn|change) (?:in)?to celsius$/, () => ["celsius", x => `(${x} - 32) * 5 / 9`, "num", e => B("/", B("*", B("-", e, C(32)), C(5)), C(9))]],
+    [new RegExp(`^(?:clamp|keep|limit)(?: to range)? (?:between )?${NUM} (?:and|to) ${NUM}$`), m => ["clamped", x => `max(${m[1]}, min(${x}, ${m[2]}))`, "num", e => CALL("max", C(m[1]), CALL("min", e, C(m[2])))]],
+    [/^(?:check if |test if |test whether |check whether |decide if |decide whether |see if )?(?:is )?even$|^(?:check if |test whether )?(?:is )?divisible by 2$/, () => ["even", x => `${x} % 2 == 0`, "bool", e => B("==", B("%", e, C(2)), C(0))]],
+    [/^(?:check if |test if |test whether |check whether |decide whether |decide if )?(?:is )?(?:prime|prime number)$/, (m, f) => (f.need("math"), ["prime", x => `${x} > 1 and all(${x} % d for d in range(2, math.isqrt(${x}) + 1))`, "bool", e => CALL("isprime", e)])],
+    [/^(?:find|get|work out|compute) sign$/, () => ["sign", x => `(${x} > 0) - (${x} < 0)`, "num", e => CALL("sign", e)]],
+    [/^(?:find |get |compute |take )?(?:\w+ )?factorial$/, (m, f) => (f.need("math"), ["factorial", x => `math.factorial(${x})`, "num", e => CALL("factorial", e)])],
     [/^(?:convert to |make )?(?:uppercase|upper case|capitals|capital letters)$|^uppercase$/, () => ["upper", x => `${x}.upper()`, "str"]],
     [/^(?:convert to |make )?(?:lowercase|lower case)$|^lowercase$/, () => ["lower", x => `${x}.lower()`, "str"]],
     [/^capitalize$/, () => ["capitalized", x => `${x}.capitalize()`, "str"]],
@@ -187,10 +201,65 @@
     return null;
   }
 
+
+  // ---------- the neutral form of each whole-value rule, keyed by the start of its pattern ----------
+  const nums = v => v && v.pair && v.pair.every(x => x.t === "num");
+  const vecs = v => v && v.pair && v.pair.every(x => x.t === "list");
+  const vec = v => v && !v.pair && v.t === "list";
+  const red = fn => (m, f, b, a) => (vec(b) ? [{ op: "reduce", fn, src: b.v, out: a.v }] : null);
+  const vop = (fn, k) => (m, f, b, a) => (vec(b) ? [{ op: "vec", fn, k: k ? +k(m) : undefined, src: b.v, out: a.v }] : null);
+  const two = make => (m, f, b, a) => (nums(b) ? [{ op: "let", out: a.v, e: make(V(b.pair[0].v), V(b.pair[1].v)) }] : null);
+  const IR_RULES = [
+    ["^(?:sum|add up|add|add together|total", (m, f, b, a) => nums(b) ? [{ op: "let", out: a.v, e: b.pair.map(x => V(x.v)).reduce((p, q) => B("+", p, q)) }] : red("sum")(m, f, b, a)],
+    ["^(?:add up|sum) squares", (m, f, b, a) => vec(b) ? [{ op: "map", src: b.v, out: a.v + "_squares", e: B("*", X, X) }, { op: "reduce", fn: "sum", src: a.v + "_squares", out: a.v }] : null],
+    ["^(?:find |take |compute |get |calculate )?(?:mean", (m, f, b, a) => nums(b) ? [{ op: "let", out: a.v, e: B("/", B("+", V(b.pair[0].v), V(b.pair[1].v)), C(2)) }] : red("mean")(m, f, b, a)],
+    ["^(?:find |get |compute )?(?:median", red("median")],
+    ["^(?:find |get |compute )?(?:population )?variance", red("var")],
+    ["^(?:find |get |compute )?standard deviation", red("std")],
+    ["^(?:find |get )?(?:maximum|largest", (m, f, b, a) => nums(b) ? [{ op: "let", out: a.v, e: CALL("max", V(b.pair[0].v), V(b.pair[1].v)) }] : red("max")(m, f, b, a)],
+    ["^(?:find |get )?(?:minimum|smallest", red("min")],
+    ["^(?:multiply together|multiply|find product", (m, f, b, a) => nums(b) ? [{ op: "let", out: a.v, e: B("*", V(b.pair[0].v), V(b.pair[1].v)) }] : red("prod")(m, f, b, a)],
+    ["^(?:find |get |compute )?range$", red("range")],
+    ["^(?:count|count items", red("count")],
+    ["^(?:find|get) (?:position|index) of", red("argmax")],
+    ["^check if items are different", red("unique")],
+    ["^(?:sort|order|put in order|sorted", vop("sort")],
+    ["^(?:sort|order) (?:in descending", vop("sortdesc")],
+    ["^(?:reverse|put in reverse order", vop("reverse")],
+    ["^(?:take|get|keep) first ", vop("take", m => m[1])],
+    ["^(?:find|get|take) (-?", (m, f, b, a) => vec(b) ? [{ op: "vec", fn: "sortdesc", src: b.v, out: a.v + "_sorted" }, { op: "vec", fn: "take", k: +m[1], src: a.v + "_sorted", out: a.v }] : null],
+    ["^(?:take|get|return) first(?: one", red("first")],
+    ["^(?:take|get|return) (?:last|final)", red("last")],
+    ["^(?:rotate|shift) left by ", vop("rotate", m => m[1] || m[2])],
+    ["^(?:remove duplicates", vop("dedupe")],
+    ["^(?:find )?running total", vop("cumsum")],
+    ["^(?:flatten|join inner lists", (m, f, b, a) => vecs(b) ? [{ op: "zip", fn: "concat", a: b.pair[0].v, b: b.pair[1].v, out: a.v }] : null],
+    ["^(?:combine|join together|concatenate|merge)", (m, f, b, a) => vecs(b) ? [{ op: "zip", fn: "concat", a: b.pair[0].v, b: b.pair[1].v, out: a.v }] : null],
+    ["^with (?:second|later|last)", () => []],
+    ["^(?:multiply element by element", (m, f, b, a) => vecs(b) ? [{ op: "zip", fn: "map", e: B("*", X, Y), a: b.pair[0].v, b: b.pair[1].v, out: a.v }] : null],
+    ["^(?:find )?dot product", (m, f, b, a) => vecs(b) ? [{ op: "reduce2", fn: "dot", a: b.pair[0].v, b: b.pair[1].v, out: a.v }] : null],
+    ["^(?:find |compute )?(?:euclidean )?distance", (m, f, b, a) => vecs(b) ? [{ op: "reduce2", fn: "dist", a: b.pair[0].v, b: b.pair[1].v, out: a.v }] : null],
+    ["^(?:find |compute )?(?:magnitude", red("norm")],
+    ["^subtract$|^subtract second", (m, f, b, a) => vecs(b) ? [{ op: "zip", fn: "map", e: B("-", X, Y), a: b.pair[0].v, b: b.pair[1].v, out: a.v }] : two((x, y) => B("-", x, y))(m, f, b, a)],
+    ["^(?:divide|divide first by second)", two((x, y) => B("/", x, y))],
+    ["^(?:find what percent", two((x, y) => B("*", B("/", x, y), C(100)))],
+    ["^(?:find )?(?:greatest common", two((x, y) => CALL("gcd", x, y))],
+    ["^(?:find )?(?:least common", two((x, y) => CALL("lcm", x, y))],
+    ["^(?:find )?hypotenuse", two((x, y) => CALL("hypot", x, y))],
+    ["^(?:check if|check whether|test if|test whether|see if) (?:are )?(?:equal", two((x, y) => B("==", x, y))],
+    ["^(?:multiply|add up|sum|add) (?:numbers )?from", (m, f, b, a) => {
+      if (b.pair || b.t !== "num") return null;
+      const hi = m[2] && /^\d+$/.test(m[2]) ? C(m[2]) : V(b.v);
+      return [{ op: "let", out: a.v, e: CALL(/^multiply/.test(m[0]) ? "prodto" : "sumto", C(m[1]), hi) }];
+    }],
+  ];
+  const IR_FOR = source => (IR_RULES.find(([prefix]) => source.startsWith(prefix)) || [])[1];
+
   // ---------- whole-value operations ----------
   // each rule: [regex, (match, fn) => true when handled, or null to let the next rule try]
   const R = [];
-  const rule = (re, fn) => R.push([re, fn]);
+  // a rule may carry an IR builder: (match, fn, value before, value after) => steps, or null when it has none
+  const rule = (re, fn, irfn) => R.push([re, fn, irfn || IR_FOR(re.source)]);
   const T = f => (f.cur ? (f.cur.pair ? "pair" : f.cur.t) : "none");
   const pairOf = (f, type) => { const p = pair(f); return p && p.length === 2 && p.every(x => x.t === type) ? p : null; };
 
@@ -280,23 +349,35 @@
   rule(/^(?:scale to between 0 and 1|normalize)$/, f => {
     const s = src(f), lo = f.fresh("lowest"), hi = f.fresh("highest");
     f.stmt(`${lo}, ${hi} = min(${s}), max(${s})`);
-    return f.emit("scaled", `[(x - ${lo}) / (${hi} - ${lo}) for x in ${s}]`, "list");
+    f.ir.push({ op: "reduce", fn: "min", src: s, out: lo }, { op: "reduce", fn: "max", src: s, out: hi });
+    const r = f.emit("scaled", `[(x - ${lo}) / (${hi} - ${lo}) for x in ${s}]`, "list");
+    f.ir.push({ op: "map", out: r.v, src: s, e: B("/", B("-", X, V(lo)), B("-", V(hi), V(lo))) });
+    return r;
   });
   rule(/^(?:standardize|find z-scores|find z scores)$/, f => {
     f.need("statistics"); const s = src(f), mu = f.fresh("mean"), sd = f.fresh("deviation");
     f.stmt(`${mu}, ${sd} = statistics.mean(${s}), statistics.pstdev(${s})`);
-    return f.emit("scores", `[(x - ${mu}) / ${sd} for x in ${s}]`, "list");
+    f.ir.push({ op: "reduce", fn: "mean", src: s, out: mu }, { op: "reduce", fn: "std", src: s, out: sd });
+    const r = f.emit("scores", `[(x - ${mu}) / ${sd} for x in ${s}]`, "list");
+    f.ir.push({ op: "map", out: r.v, src: s, e: B("/", B("-", X, V(mu)), V(sd)) });
+    return r;
   });
 
   // --- filters ---
-  const keep = (f, cond, label) => { const c = cur(f); if (!isList(c.t)) return null; return f.emit(label, `[x for x in ${c.v} if ${cond("x")}]`, c.t); };
+  const keep = (f, cond, label, irCond) => {
+    const c = cur(f); if (!isList(c.t)) return null;
+    const r = f.emit(label, `[x for x in ${c.v} if ${cond("x")}]`, c.t);
+    if (irCond && c.t === "list") f.ir.push({ op: "filter", out: r.v, src: c.v, e: irCond });
+    return r;
+  };
   const PROP = { even: x => `${x} % 2 == 0`, odd: x => `${x} % 2 != 0`, positive: x => `${x} > 0`, negative: x => `${x} < 0` };
+  const PROP_IR = { even: B("==", B("%", X, C(2)), C(0)), odd: B("!=", B("%", X, C(2)), C(0)), positive: B(">", X, C(0)), negative: B("<", X, C(0)) };
   const OPPOSITE = { even: "odd", odd: "even", positive: "negative", negative: "positive" };
-  rule(/^(?:keep|keep only|select|filter) (?:numbers |ones |items |elements |values )?(even|odd|positive|negative)(?: ones| numbers| values| elements| items)?$/, (m, f) => keep(f, PROP[m[1]], m[1]));
-  rule(/^(?:remove|drop|filter out) (even|odd)(?: ones| numbers| values| elements)?$/, (m, f) => keep(f, PROP[OPPOSITE[m[1]]], OPPOSITE[m[1]]));
+  rule(/^(?:keep|keep only|select|filter) (?:numbers |ones |items |elements |values )?(even|odd|positive|negative)(?: ones| numbers| values| elements| items)?$/, (m, f) => keep(f, PROP[m[1]], m[1], PROP_IR[m[1]]));
+  rule(/^(?:remove|drop|filter out) (even|odd)(?: ones| numbers| values| elements)?$/, (m, f) => keep(f, PROP[OPPOSITE[m[1]]], OPPOSITE[m[1]], PROP_IR[OPPOSITE[m[1]]]));
   const CMP = { "greater than": ">", "more than": ">", "above": ">", "over": ">", "bigger than": ">", "larger than": ">", "less than": "<", "below": "<", "under": "<", "smaller than": "<", "at least": ">=", "at most": "<=" };
   const CMPS = Object.keys(CMP).join("|");
-  rule(new RegExp(`^(?:keep|keep only|select|filter)(?: numbers| ones| items| elements| values| words| those)?(?: are)? (${CMPS}) ${NUM}$`), (m, f) => keep(f, x => `${x} ${CMP[m[1]]} ${m[2]}`, "kept"));
+  rule(new RegExp(`^(?:keep|keep only|select|filter)(?: numbers| ones| items| elements| values| words| those)?(?: are)? (${CMPS}) ${NUM}$`), (m, f) => keep(f, x => `${x} ${CMP[m[1]]} ${m[2]}`, "kept", B(CMP[m[1]], X, C(m[2]))));
   rule(new RegExp(`^(?:keep|keep only|select)(?: words| strings| ones)? longer than ${NUM}(?: letters| characters)?$`), (m, f) => keep(f, x => `len(${x}) > ${m[1]}`, "long"));
   rule(/^(?:remove|drop) empty(?: ones| strings| lines| items)?$/, f => keep(f, x => x, "nonempty"));
   rule(new RegExp(`^(?:keep|keep only) (?:entries|items)(?: whose value is| with value| with values)? (${CMPS}) ${NUM}$`), (m, f) => {
@@ -496,7 +577,9 @@
   rule(/^(?:find|get|compute|return) (?:nth |n-th |\w+ )?fibonacci number(?: \w+)?$|^(?:get|find) fibonacci number \w+$/, f => {
     if (T(f) !== "num") return null; const n = cur(f).v, a = f.fresh("fibonacci");
     f.stmt(`${a}, following = 0, 1`, `for _ in range(${n}):`, `    ${a}, following = following, ${a} + following`);
-    f.used.add("following"); f.cur = { v: a, t: "num" }; f.labels.push("fibonacci"); return f.cur;
+    f.used.add("following"); f.cur = { v: a, t: "num" }; f.labels.push("fibonacci");
+    f.ir.push({ op: "let", out: a, e: CALL("fib", V(n)) });
+    return f.cur;
   });
 
   // ---------- a clause: whole-value rule, then "each", then a scalar op ----------
@@ -505,9 +588,15 @@
     const [safe, qs] = protect(raw);
     let c = restore(normalize(safe), qs);
     if (!c) return true;
-    for (const [re, fn] of R) {
+    for (const [re, fn, irfn] of R) {
       const m = c.match(re);
-      if (m && (fn.length === 1 ? fn(f) : fn(m, f)) != null) return true;
+      if (!m) continue;
+      const before = f.cur, irLen = f.ir.length;
+      if ((fn.length === 1 ? fn(f) : fn(m, f)) == null) continue;
+      const steps = irfn ? irfn(m, f, before, f.cur) : null;
+      if (steps) f.ir.push(...steps);
+      else if (f.ir.length === irLen) f.irBroken = f.irBroken || raw.trim();
+      return true;
     }
     const each = c.match(EACH);
     if (each) {
@@ -515,26 +604,39 @@
       const core = normalize(c.replace(EACH, " ").replace(/\s(?:of|from|for)\s*$/, ""));
       const op = scalar(f, core);
       if (!op) return false;
-      const [label, make, type] = op;
+      const [label, make, type, irx] = op;
       const p = pair(f);
       if (p) {
-        f.cur = { pair: p.map(x => { const v = f.fresh(label); f.stmt(`${v} = ${make(x.v)}`); return { v, t: type }; }) };
+        f.cur = { pair: p.map(x => {
+          const v = f.fresh(label); f.stmt(`${v} = ${make(x.v)}`);
+          if (irx) f.ir.push({ op: "let", out: v, e: irx(V(x.v)) }); else f.irBroken = f.irBroken || raw.trim();
+          return { v, t: type };
+        }) };
         f.labels.push(label); return true;
       }
       let s = src(f), t = T(f);
       if (t === "str" && /word/.test(unit)) { s = `${s}.split()`; t = "strs"; }
       if (t === "str") return !!f.emit(label, `"".join(${make("c")} for c in ${s})`, "str");
       if (!isList(t)) throw new EngError(`"each" needs a list, but the value here is a ${t}`);
+      const from = s;
       f.emit(label, `[${make("x")} for x in ${s}]`, type === "str" ? "strs" : "list");
+      if (irx && t === "list" && /^\w+$/.test(from)) f.ir.push({ op: "map", out: f.cur.v, src: from, e: irx(X) }); else f.irBroken = f.irBroken || raw.trim();
       return true;
     }
     const op = scalar(f, c);
     if (!op) return false;
-    const [label, make, type] = op;
+    const [label, make, type, irx] = op;
     const t = T(f);
     if (t === "pair") throw new EngError(`"${raw.trim()}" needs one value; say "each" to apply it to both`);
-    if (isList(t)) { f.emit(label, `[${make("x")} for x in ${cur(f).v}]`, type === "str" ? "strs" : "list"); return true; }
-    f.emit(label, make(cur(f).v), type);
+    if (isList(t)) {
+      const from = cur(f).v;
+      f.emit(label, `[${make("x")} for x in ${from}]`, type === "str" ? "strs" : "list");
+      if (irx && t === "list") f.ir.push({ op: "map", out: f.cur.v, src: from, e: irx(X) }); else f.irBroken = f.irBroken || raw.trim();
+      return true;
+    }
+    const from = cur(f).v;
+    f.emit(label, make(from), type);
+    if (irx && (t === "num" || t === "bool")) f.ir.push({ op: "let", out: f.cur.v, e: irx(V(from)) }); else f.irBroken = f.irBroken || raw.trim();
     return true;
   }
 
@@ -553,8 +655,8 @@
     const steps = [];
     let nameHint = null;
 
-    const save = () => ({ params: f.params, lines: f.lines.length, cur: f.cur, labels: f.labels.length, imports: new Set(f.imports), used: new Set(f.used), collection: f.collection, nameHint });
-    const load = st => { Object.assign(f, { params: st.params, cur: st.cur, imports: st.imports, used: st.used, collection: st.collection }); f.lines.length = st.lines; f.labels.length = st.labels; nameHint = st.nameHint; };
+    const save = () => ({ params: f.params, lines: f.lines.length, cur: f.cur, labels: f.labels.length, imports: new Set(f.imports), used: new Set(f.used), collection: f.collection, nameHint, ir: f.ir.length, irBroken: f.irBroken });
+    const load = st => { Object.assign(f, { params: st.params, cur: st.cur, imports: st.imports, used: st.used, collection: st.collection, irBroken: st.irBroken }); f.lines.length = st.lines; f.labels.length = st.labels; f.ir.length = st.ir; nameHint = st.nameHint; };
 
     // one clause, or "X and Y" split at whichever "and" lets both sides parse
     const tryClause = (clause, first) => {
@@ -564,6 +666,7 @@
         const params = parseInputs(clause.replace(/[.!]+$/, ""));
         if (params) {
           f.params = params;
+          for (const p of params) if (p.type !== "list" && p.type !== "num") f.irBroken = f.irBroken || `the input "${p.name}"`;
           f.cur = params.length === 1 ? { v: params[0].name, t: params[0].type } : { pair: params.map(p => ({ v: p.name, t: p.type })) };
           if (params.length === 1 && isList(params[0].type)) f.collection = params[0].name;
           return [{ clause, lines: [], input: true }];
@@ -610,7 +713,10 @@
     else if (f.cur && f.cur.pair) body.push(`return ${f.cur.pair.map(p => p.v).join(", ")}`);
     const imports = [...f.imports].sort().map(m => `import ${m}`);
     const code = (imports.length ? imports.join("\n") + "\n\n\n" : "") + `def ${name}(${f.params.map(p => p.name).join(", ")}):\n` + body.map(l => "    " + l).join("\n") + "\n";
-    return { ok: true, code, name, params: f.params, steps: steps.map(s => ({ clause: s.clause, lines: s.lines, input: !!s.input })), returns: f.cur && !f.cur.pair ? f.cur.v : null };
+    let ir = null, irWhy = f.irBroken;
+    if (!irWhy && (!f.cur || f.cur.pair || f.cur.v === "None")) irWhy = "a result that isn't a single value";
+    if (!irWhy) ir = { name, params: f.params.map(p => ({ name: p.name, t: p.type === "list" ? "vec" : "num" })), steps: f.ir, ret: f.cur.v };
+    return { ok: true, code, name, ir, irWhy, params: f.params, steps: steps.map(s => ({ clause: s.clause, lines: s.lines, input: !!s.input })), returns: f.cur && !f.cur.pair ? f.cur.v : null };
   }
 
   const Eng = { compile, version: "0.2" };

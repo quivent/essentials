@@ -43,12 +43,29 @@ body { margin: 0; }
 .status.ok { color: var(--muted); }
 .status b { font-weight: 600; color: var(--ink); }
 .output .code { min-height: 220px; }
+.langs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-width: 0; }
+.lang { font: 500 12px/1 var(--mono); padding: 7px 9px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.lang[aria-selected="true"] { background: var(--code-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.lang[data-off="1"] { opacity: .45; }
+.output .pane-head { flex-wrap: nowrap; }
+.note { padding: 10px 16px; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
+.note:empty { display: none; }
+.wasm .ln { display: grid; grid-template-columns: 22ch minmax(0, 1fr); gap: 12px; }
+.wasm .hex { color: var(--rough); }
+.runner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid var(--line); font-size: var(--step--1); }
+.runner input { font: 400 13px/1.3 var(--mono); padding: 7px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 140px; }
+.runner output { font: 600 13px/1.3 var(--mono); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge { font: 500 11px/1 var(--mono); padding: 5px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.badge.ok { color: var(--ok); border-color: currentColor; }
+.badge.bad { color: var(--bad); border-color: currentColor; }
 .code .ln.on { background: var(--hl-strong); box-shadow: inset 3px 0 0 var(--must); }
 
 /* stats */
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; margin-block: 40px 56px; }
-.fact { padding: 18px 20px; border-right: 1px solid var(--line); min-width: 0; }
-.fact:last-child { border-right: 0; }
+.facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; margin-block: 40px 56px; }
+.fact { padding: 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.fact:nth-child(5n) { border-right: 0; }
+.fact:nth-last-child(-n+5) { border-bottom: 0; }
 .fact b { display: block; font: 700 1.9rem/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
 .fact span { font-size: var(--step--1); color: var(--muted); }
 
@@ -94,8 +111,8 @@ body { margin: 0; }
 @media (max-width: 900px) {
   .play, .pair, .rules, .fixed { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fact:nth-child(2) { border-right: 0; }
-  .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .fact { border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line) !important; }
+  .fact:nth-child(2n) { border-right: 0 !important; }
   .row > button { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
   .row .i { display: none; }
   .row .eng { grid-column: 1 / -1; grid-row: 2; }
@@ -114,9 +131,9 @@ body { margin: 0; }
   </header>
 
   <div class="top">
-    <p class="eyebrow">Eng 0.2 · English that compiles</p>
-    <h1>Say it in English. <em>Get the same Python every time.</em></h1>
-    <p>Each clause of a sentence is one step, applied to the result of the step before. There's no model guessing here: the translator follows fixed rules, and a clause it can't read is an error that names it.</p>
+    <p class="eyebrow">Eng 0.3 · English that compiles to seven languages</p>
+    <h1>Say it in English. <em>Get the same code every time.</em></h1>
+    <p>Each clause of a sentence is one step, applied to the result of the step before. There's no model guessing here: the translator follows fixed rules, and a clause it can't read is an error that names it. The same sentence compiles to Python, JavaScript, C, Rust, Go, x86-64 assembly and WebAssembly bytecode.</p>
   </div>
 
   <div class="play" id="play">
@@ -128,8 +145,10 @@ body { margin: 0; }
       <ol class="clauses" id="clauses" aria-label="Clauses"></ol>
     </div>
     <div class="pane output">
-      <div class="pane-head"><span id="out-name">python</span><button class="btn" id="copy" type="button" style="padding:6px 10px;font-size:12px">Copy</button></div>
+      <div class="pane-head"><div class="langs" role="tablist" id="langs" aria-label="Output language"></div><button class="btn" id="copy" type="button" style="padding:6px 10px;font-size:12px">Copy</button></div>
       <pre class="code" id="code"></pre>
+      <div class="note" id="note"></div>
+      <div class="runner" id="runner" hidden><span>Run in your browser:</span><span id="run-fields" style="display:contents"></span><button class="btn" id="run" type="button" style="padding:6px 10px;font-size:12px">Run</button><output id="run-out"></output></div>
     </div>
   </div>
 
@@ -150,7 +169,7 @@ body { margin: 0; }
   <section id="table">
     <div class="col">
       <h2>The mapping</h2>
-      <p class="sub">100 Python functions, each written three ways. Every sentence was compiled and then run against a reference implementation on the same inputs. Open a row to compare the generated code with the reference.</p>
+      <p class="sub">100 functions, each written three ways. Every sentence was compiled and run against a hand-written Python reference on the same inputs. Where a sentence also compiles to other languages, that code was built and run too: C with gcc, the assembly with the GNU assembler, Rust with rustc, Go with go build, and JavaScript and WebAssembly in Node. Open a row to see which languages passed.</p>
     </div>
     <div class="tools">
       <input id="search" type="search" placeholder="Search functions or wording" aria-label="Search the mapping">
@@ -186,6 +205,7 @@ body { margin: 0; }
 <script type="application/json" id="table-data">/*TABLE*/[]</script>
 <script src="highlight.js"></script>
 <script src="eng.js"></script>
+<script src="targets.js"></script>
 <script>
 (() => {
   const { esc, codeLine, render } = window.EssHL;
@@ -194,7 +214,11 @@ body { margin: 0; }
 
   /* ---------- interpreter ---------- */
   const box = $("sentence"), code = $("code"), clauses = $("clauses"), status = $("status");
-  let lastCode = "";
+  let lastCode = "", lang = "python", last = null;
+  const LANGS = [["python", "Python"], ["js", "JavaScript"], ["c", "C"], ["rust", "Rust"], ["go", "Go"], ["x86", "x86-64"], ["wasm", "WebAssembly"]];
+  const HL = { python: "py", js: "ts", c: "c", rust: "rs", go: "go", x86: "asm" };
+  $("langs").innerHTML = LANGS.map(([k, n]) => `<button class="lang" role="tab" type="button" data-l="${k}" aria-selected="${k === lang}">${n}</button>`).join("");
+  $("langs").querySelectorAll(".lang").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; show(); }));
   function lineMap(result) {
     // body lines follow the def line in step order
     const lines = result.code.split("\n");
@@ -216,18 +240,62 @@ body { margin: 0; }
       clauses.innerHTML = (r.steps || []).map((s, i) => `<li class="${s.input ? "input" : ""}"><span class="n">${i + 1}</span><span>${esc(s.clause)}</span></li>`).join("");
       return;
     }
-    lastCode = r.code;
-    render(code, r.code.replace(/\n$/, ""), l => codeLine(l, "py"));
-    $("out-name").textContent = `${r.name}.py`;
+    last = r;
+    show();
     const ranges = lineMap(r);
     status.className = "status ok";
     status.innerHTML = `<b>${r.steps.filter(s => !s.input).length} steps</b> → <code>${esc(r.name)}(${r.params.map(p => esc(p.name)).join(", ")})</code>`;
     clauses.innerHTML = r.steps.map((s, i) => `<li class="${s.input ? "input" : ""}" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(s.clause)}${s.input ? " <small>(inputs)</small>" : ""}</span></li>`).join("");
     clauses.querySelectorAll("li").forEach(li => {
       const i = +li.dataset.i;
-      li.addEventListener("mouseenter", () => link(i, true, ranges));
-      li.addEventListener("mouseleave", () => link(i, false, ranges));
+      li.addEventListener("mouseenter", () => lang === "python" && link(i, true, ranges));
+      li.addEventListener("mouseleave", () => lang === "python" && link(i, false, ranges));
     });
+  }
+  // show the current result in the chosen language
+  function show() {
+    const r = last; if (!r) return;
+    $("langs").querySelectorAll(".lang").forEach(b => {
+      b.setAttribute("aria-selected", String(b.dataset.l === lang));
+      b.dataset.off = b.dataset.l === "python" || (r.ir && EngTargets.generate(r.ir, b.dataset.l).ok) ? "0" : "1";
+    });
+    $("runner").hidden = true; $("note").textContent = "";
+    code.classList.toggle("wasm", lang === "wasm");
+    if (lang === "python") { lastCode = r.code; render(code, r.code.replace(/\n$/, ""), l => codeLine(l, "py")); $("note").textContent = "Hover a clause to see its lines."; return; }
+    const g = r.ir ? EngTargets.generate(r.ir, lang) : { ok: false, error: r.irWhy };
+    if (!g.ok) {
+      lastCode = ""; code.innerHTML = "";
+      $("note").textContent = r.ir ? `Not available in ${LANGS.find(l => l[0] === lang)[1]} yet: this sentence uses ${g.error}.` : `Only Python so far: this sentence uses ${r.irWhy}. The other languages cover numbers, lists of numbers, statistics and integer maths.`;
+      return;
+    }
+    if (lang === "wasm") {
+      const w = g.out;
+      lastCode = w.listing.map(l => l.text).join("\n");
+      code.innerHTML = w.listing.map(l => `<span class="ln"><span class="hex">${esc(l.hex)}</span><span>${esc(l.text)}</span></span>`).join("");
+      $("note").textContent = `${w.bytes.length} bytes. Left: each instruction's opcode bytes, as they appear in the binary module.`;
+      $("runner").hidden = false;
+      $("run-fields").innerHTML = w.params.map(p => `<input aria-label="${esc(p.name)}" data-vec="${p.vec ? 1 : 0}" data-t="${p.type || ""}" value="${p.vec ? "1, 2, 3, 4" : p.type === "i64" ? "10" : "3"}" placeholder="${esc(p.name)}">`).join("");
+      $("run").onclick = () => {
+        try {
+          const inst = new WebAssembly.Instance(new WebAssembly.Module(w.bytes), {});
+          let offset = 0; const args = [];
+          [...$("run-fields").querySelectorAll("input")].forEach((inp, k) => {
+            const p = w.params[k];
+            if (p.vec) { const xs = inp.value.split(/[\s,]+/).filter(Boolean).map(Number); new Float64Array(inst.exports.memory.buffer, offset, xs.length).set(xs); args.push(offset, xs.length); offset += xs.length * 8; }
+            else args.push(p.type === "i64" ? BigInt(Math.trunc(+inp.value)) : +inp.value);
+          });
+          const out = inst.exports.run(...args);
+          $("run-out").textContent = "= " + (w.result === "i32" ? String(!!out) : String(out));
+        } catch (e) {
+          $("run-out").textContent = /Content Security Policy|unsafe-eval/i.test(e.message)
+            ? "This host doesn't allow running WebAssembly. It runs on the Vercel site."
+            : "Couldn't run: " + e.message;
+        }
+      };
+      return;
+    }
+    lastCode = g.out;
+    render(code, g.out.replace(/\n$/, ""), l => codeLine(l, HL[lang]));
   }
   let t;
   box.addEventListener("input", () => { clearTimeout(t); t = setTimeout(compileNow, 120); });
@@ -259,7 +327,10 @@ body { margin: 0; }
     [sentences, "English sentences"],
     [`${verified}/${sentences}`, "compile and match the reference"],
     held.length ? [`${heldOk}/${held.length}`, "new sentences, written without seeing the rules, that work unchanged"] : ["–", "held-out test pending"],
-  ].map(([b, s]) => `<div class="fact"><b>${b}</b><span>${s}</span></div>`).join("");
+  ].concat([["js", "JavaScript"], ["c", "C"], ["rust", "Rust"], ["go", "Go"], ["x86", "x86-64"], ["wasm", "WebAssembly"]].map(([k, n]) => {
+    const ok = TABLE.reduce((t, f) => t + f.phrasings.filter(p => p.targets && p.targets[k] === "ok").length, 0);
+    return [ok, `sentences verified in ${n}`];
+  })).map(([b, s]) => `<div class="fact"><b>${b}</b><span>${s}</span></div>`).join("");
 
   /* ---------- table ---------- */
   const kinds = [...new Set(TABLE.map(f => f.kind))];
@@ -296,6 +367,7 @@ body { margin: 0; }
     d.dataset.ready = "1";
     d.innerHTML = `<div class="phr" role="group" aria-label="Phrasings">${f.phrasings.map((p, j) => `<button type="button" data-j="${j}" aria-pressed="${j === 0}">${esc(p.english)}</button>`).join("")}</div>
       <p class="verdict"></p>
+      <div class="badges"></div>
       <div class="pair">
         <div class="pane"><div class="pane-head"><span>generated from English</span><a class="open-in" href="#play">Edit in the interpreter</a></div><pre class="code gen"></pre></div>
         <div class="pane"><div class="pane-head"><span>reference</span><span>written by hand</span></div><pre class="code ref"></pre></div>
@@ -306,6 +378,11 @@ body { margin: 0; }
       d.querySelectorAll(".phr button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.j === j)));
       render(d.querySelector(".gen"), (p.code || "# " + p.detail).replace(/\n$/, ""), l => codeLine(l, "py"));
       d.querySelector(".verdict").innerHTML = `<b class="${p.ok ? "" : "bad"}">${p.ok ? "Verified" : "Failed"}</b> · ${esc(p.detail)}`;
+      const T = p.targets || {};
+      d.querySelector(".badges").innerHTML = [["python", "Python"], ["js", "JavaScript"], ["c", "C"], ["rust", "Rust"], ["go", "Go"], ["x86", "x86-64"], ["wasm", "WebAssembly"]].map(([k, n]) => {
+        const st = k === "python" ? (p.ok ? "ok" : "failed") : T[k] || "not available";
+        return `<span class="badge ${st === "ok" ? "ok" : /^(wrong|error)/.test(st) ? "bad" : ""}" title="${esc(st)}">${st === "ok" ? "✓ " : ""}${n}</span>`;
+      }).join("");
       d.querySelector(".open-in").onclick = e => { box.value = p.english; compileNow(); };
     };
     d.querySelectorAll(".phr button").forEach(x => x.addEventListener("click", () => pick(+x.dataset.j)));

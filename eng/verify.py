@@ -87,7 +87,7 @@ def main():
     held = {h["name"]: h["english"] for h in heldout}
     sentences = [s for e in F for s in e["english"]]
     results = iter(compile_all(sentences + [held[e["name"]] for e in F if e["name"] in held]))
-    table, failures = [], 0
+    table, failures, compiled = [], 0, []
     for e in F:
         rows = []
         for s in e["english"]:
@@ -95,6 +95,7 @@ def main():
             ok, detail = check(e, c)
             failures += not ok
             rows.append({"english": s, "ok": ok, "detail": detail, "code": c.get("code"), "steps": c.get("steps", [])})
+            compiled.append((e, rows[-1], c))
         table.append({"name": e["name"], "kind": e["kind"], "reference": e["reference"], "phrasings": rows,
                       "verified": "compile" if e.get("compile") else "run"})
     # held-out sentences: written without seeing the rules; measured, never used to fail the build
@@ -106,17 +107,71 @@ def main():
         ok, detail = check(e, c)
         held_ok += ok
         t["heldout"] = {"english": held[e["name"]], "ok": ok, "detail": detail, "code": c.get("code")}
+    verify_targets(compiled)
     (HERE / "table.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n")
     write_mapping(table)
     total = len(sentences)
     print(f"{total - failures}/{total} sentences verified across {len(F)} functions")
     if held:
         print(f"held out: {held_ok}/{len(held)} new sentences work unchanged")
+    for t in TARGETS:
+        states = [r["targets"].get(t, "") for x in table for r in x["phrasings"] if r.get("targets")]
+        ok = sum(st == "ok" for st in states)
+        bad = [st for st in states if st.startswith(("wrong", "error"))]
+        print(f"  {t:5} {ok} verified, {len(bad)} failing, {len(states) - ok - len(bad)} not available")
+        failures += len(bad)
     for t in table:
         for r in t["phrasings"]:
             if not r["ok"]:
                 print(f"  FAIL {t['name']}: {r['english']}\n       {r['detail']}")
     sys.exit(1 if failures else 0)
+
+
+TARGETS = ["js", "c", "rust", "go", "x86", "wasm"]
+
+
+def close(got, want):
+    """Numbers compare by value across languages (an int may come back as a float); lists element by element."""
+    if isinstance(want, bool) or isinstance(got, bool):
+        return isinstance(got, bool) and isinstance(want, bool) and got == want
+    if isinstance(want, (int, float)) and isinstance(got, (int, float)):
+        return math.isclose(got, want, rel_tol=1e-9, abs_tol=1e-9)
+    if isinstance(want, (list, tuple)) and isinstance(got, (list, tuple)):
+        return len(got) == len(want) and all(close(g, w) for g, w in zip(got, want))
+    return False
+
+
+def verify_targets(compiled):
+    """compiled: [(entry, phrasing row, eng result)]. Fills row["targets"]."""
+    cases, refs = [], {}
+    for n, (e, row, c) in enumerate(compiled):
+        if not c.get("ok") or not c.get("ir") or e.get("compile") or e.get("files") or "check" in e:
+            row["targets"] = {t: "no neutral form: " + (c.get("irWhy") or "not a pure function") for t in TARGETS} if c.get("ok") else {}
+            continue
+        numeric = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) or isinstance(v, list) and all(numeric(x) for x in v)
+        if not all(numeric(a) for t in e["tests"] for a in t):
+            row["targets"] = {t: "numbers only: this function's tests use text" for t in TARGETS}
+            continue
+        ref = load(e["reference"], "reference")
+        refs[str(n)] = [run(ref, a, None)[0] for a in e["tests"]]
+        cases.append({"id": str(n), "ir": c["ir"], "args": e["tests"]})
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(cases, f)
+    out = subprocess.run(["node", str(HERE / "verify_targets.js"), f.name], capture_output=True, text=True, check=True)
+    pathlib.Path(f.name).unlink()
+    got = json.loads(out.stdout)
+    for n, (e, row, c) in enumerate(compiled):
+        if str(n) not in got:
+            continue
+        row["targets"] = {}
+        for t in TARGETS:
+            r = got[str(n)].get(t)
+            if isinstance(r, dict):
+                row["targets"][t] = ("unsupported: " + r["unsupported"]) if "unsupported" in r else "error: " + r["error"][:400]
+            elif close(r, refs[str(n)]):
+                row["targets"][t] = "ok"
+            else:
+                row["targets"][t] = f"wrong: gave {r!r}, expected {refs[str(n)]!r}"
 
 
 def write_mapping(table):

@@ -36,7 +36,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given a list of numbers, square every number, average them, then take the square root.",
@@ -70,7 +78,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a vector. Square each element. Take the mean. Take the square root.",
@@ -104,7 +120,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -138,7 +162,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given some numbers, find their average.",
@@ -158,7 +190,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a list of numbers, add them up, and divide by the count.",
@@ -186,7 +226,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -220,7 +268,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: median (it needs the whole list in memory)",
+     "wasm": "unsupported: median (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Given some numbers, find the middle value.",
@@ -240,7 +296,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: median (it needs the whole list in memory)",
+     "wasm": "unsupported: median (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Take a list of numbers and get their median.",
@@ -260,7 +324,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: median (it needs the whole list in memory)",
+     "wasm": "unsupported: median (it needs the whole list in memory)"
+    }
    }
   ],
   "verified": "run",
@@ -294,7 +366,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: find the mode.",
+     "c": "no neutral form: find the mode.",
+     "rust": "no neutral form: find the mode.",
+     "go": "no neutral form: find the mode.",
+     "x86": "no neutral form: find the mode.",
+     "wasm": "no neutral form: find the mode."
+    }
    },
    {
     "english": "Given a list, find the most common item.",
@@ -314,7 +394,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: find the most common item.",
+     "c": "no neutral form: find the most common item.",
+     "rust": "no neutral form: find the most common item.",
+     "go": "no neutral form: find the most common item.",
+     "x86": "no neutral form: find the most common item.",
+     "wasm": "no neutral form: find the most common item."
+    }
    },
    {
     "english": "Take a list, count how many times each item appears, and take the most common one.",
@@ -341,7 +429,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: count how many times each item appears",
+     "c": "no neutral form: count how many times each item appears",
+     "rust": "no neutral form: count how many times each item appears",
+     "go": "no neutral form: count how many times each item appears",
+     "x86": "no neutral form: count how many times each item appears",
+     "wasm": "no neutral form: count how many times each item appears"
+    }
    }
   ],
   "verified": "run",
@@ -375,7 +471,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a list of numbers, subtract the mean from each, square each, and find the mean.",
@@ -410,7 +514,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given some numbers, compute their variance.",
@@ -430,7 +542,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -464,7 +584,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a list of numbers, find the variance, and take the square root.",
@@ -491,7 +619,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given some numbers, subtract the mean from each, square each, average them, and take the square root.",
@@ -533,7 +669,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -574,7 +718,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given some numbers, add up their squares.",
@@ -594,7 +746,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a vector, square every element, and add them up.",
@@ -621,7 +781,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -655,7 +823,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given some numbers, find their product.",
@@ -675,7 +851,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a list of numbers and multiply them.",
@@ -695,7 +879,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -729,7 +921,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take some numbers and subtract the smallest from the largest.",
@@ -749,7 +949,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given a list of numbers, find the difference between the largest and the smallest.",
@@ -769,7 +977,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -804,7 +1020,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    },
    {
     "english": "Given some numbers, normalize them.",
@@ -825,7 +1049,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    },
    {
     "english": "Take a list of numbers, subtract the minimum from each, and divide each by the range.",
@@ -854,7 +1086,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    }
   ],
   "verified": "run",
@@ -889,7 +1129,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    },
    {
     "english": "Given some numbers, find their z-scores.",
@@ -910,7 +1158,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    },
    {
     "english": "Take a list of numbers, subtract the mean from each, and divide each by the standard deviation.",
@@ -939,7 +1195,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    }
   ],
   "verified": "run",
@@ -980,7 +1244,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given two vectors, find their dot product.",
@@ -1000,7 +1272,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take two vectors, multiply them pairwise, and add the results up.",
@@ -1027,7 +1307,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1061,7 +1349,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a vector, square each element, sum them, and take the square root.",
@@ -1095,7 +1391,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given a vector, find its euclidean norm.",
@@ -1115,7 +1419,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1170,7 +1482,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given two points, find the distance between them.",
@@ -1190,7 +1510,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take two points and find the euclidean distance between them.",
@@ -1210,7 +1538,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1244,7 +1580,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: cumsum (it needs the whole list in memory)",
+     "wasm": "unsupported: cumsum (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Given some numbers, compute the cumulative sum.",
@@ -1264,7 +1608,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: cumsum (it needs the whole list in memory)",
+     "wasm": "unsupported: cumsum (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Take a list of numbers and accumulate them.",
@@ -1284,7 +1636,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: cumsum (it needs the whole list in memory)",
+     "wasm": "unsupported: cumsum (it needs the whole list in memory)"
+    }
    }
   ],
   "verified": "run",
@@ -1318,7 +1678,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given a number, multiply all the numbers from 1 to it.",
@@ -1338,7 +1706,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a number and compute n factorial.",
@@ -1358,7 +1734,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1394,7 +1778,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given n, compute the n-th fibonacci number.",
@@ -1416,7 +1808,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a number n and get fibonacci number n.",
@@ -1438,7 +1838,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1472,7 +1880,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given a number, decide whether it is a prime number.",
@@ -1492,7 +1908,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a number n and test if it is prime.",
@@ -1512,7 +1936,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1546,7 +1978,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given two numbers, find the gcd.",
@@ -1566,7 +2006,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take two numbers and find their highest common factor.",
@@ -1586,7 +2034,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1620,7 +2076,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given two numbers, find the lcm.",
@@ -1640,7 +2104,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take two numbers and find their lowest common multiple.",
@@ -1660,7 +2132,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1709,7 +2189,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take two sides and find the hypotenuse.",
@@ -1729,7 +2217,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given two numbers, find the hypotenuse.",
@@ -1749,7 +2245,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1783,7 +2287,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given degrees celsius, multiply by 9, divide by 5, and add 32.",
@@ -1817,7 +2329,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a celsius temperature and turn it into fahrenheit.",
@@ -1837,7 +2357,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1871,7 +2399,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given degrees fahrenheit, subtract 32, multiply by 5, and divide by 9.",
@@ -1905,7 +2441,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a fahrenheit temperature and turn it into celsius.",
@@ -1925,7 +2469,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -1959,7 +2511,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given a number, keep it between 0 and 100.",
@@ -1979,7 +2539,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a number and limit it to the range 0 to 100.",
@@ -1999,7 +2567,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -2033,7 +2609,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: round it to 2 decimal places.",
+     "c": "no neutral form: round it to 2 decimal places.",
+     "rust": "no neutral form: round it to 2 decimal places.",
+     "go": "no neutral form: round it to 2 decimal places.",
+     "x86": "no neutral form: round it to 2 decimal places.",
+     "wasm": "no neutral form: round it to 2 decimal places."
+    }
    },
    {
     "english": "Given a number, round to two decimals.",
@@ -2053,7 +2637,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: round to two decimals.",
+     "c": "no neutral form: round to two decimals.",
+     "rust": "no neutral form: round to two decimals.",
+     "go": "no neutral form: round to two decimals.",
+     "x86": "no neutral form: round to two decimals.",
+     "wasm": "no neutral form: round to two decimals."
+    }
    },
    {
     "english": "Take a number and round it to 2 places.",
@@ -2073,7 +2665,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: round it to 2 places.",
+     "c": "no neutral form: round it to 2 places.",
+     "rust": "no neutral form: round it to 2 places.",
+     "go": "no neutral form: round it to 2 places.",
+     "x86": "no neutral form: round it to 2 places.",
+     "wasm": "no neutral form: round it to 2 places."
+    }
    }
   ],
   "verified": "run",
@@ -2114,7 +2714,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given two numbers, find what percent the first is of the second.",
@@ -2134,7 +2742,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take two numbers and express the first as a percentage of the second.",
@@ -2154,7 +2770,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -2188,7 +2812,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given two numbers, add them and divide by 2.",
@@ -2215,7 +2847,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take two numbers and find the midpoint.",
@@ -2235,7 +2875,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -2269,7 +2917,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given a number, test whether it is divisible by 2.",
@@ -2289,7 +2945,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a number and decide if it is even.",
@@ -2309,7 +2973,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -2343,7 +3015,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sign",
+     "wasm": "unsupported: sign"
+    }
    },
    {
     "english": "Given a number, get its sign.",
@@ -2363,7 +3043,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sign",
+     "wasm": "unsupported: sign"
+    }
    },
    {
     "english": "Take a number and work out its sign.",
@@ -2383,7 +3071,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sign",
+     "wasm": "unsupported: sign"
+    }
    }
   ],
   "verified": "run",
@@ -2417,7 +3113,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Given n, sum all the numbers from 1 to it.",
@@ -2437,7 +3141,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    },
    {
     "english": "Take a number and add up all the numbers from 1 to it.",
@@ -2457,7 +3169,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "wasm": "ok"
+    }
    }
   ],
   "verified": "run",
@@ -2491,7 +3211,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Given a list, drop the repeated items while keeping the order.",
@@ -2511,7 +3239,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Take a list and keep only the first occurrence of each item.",
@@ -2531,7 +3267,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    }
   ],
   "verified": "run",
@@ -2565,7 +3309,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"lists\"",
+     "c": "no neutral form: the input \"lists\"",
+     "rust": "no neutral form: the input \"lists\"",
+     "go": "no neutral form: the input \"lists\"",
+     "x86": "no neutral form: the input \"lists\"",
+     "wasm": "no neutral form: the input \"lists\""
+    }
    },
    {
     "english": "Given a nested list, join the inner lists into one list.",
@@ -2585,7 +3337,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"lists\"",
+     "c": "no neutral form: the input \"lists\"",
+     "rust": "no neutral form: the input \"lists\"",
+     "go": "no neutral form: the input \"lists\"",
+     "x86": "no neutral form: the input \"lists\"",
+     "wasm": "no neutral form: the input \"lists\""
+    }
    },
    {
     "english": "Take a list of lists and concatenate them.",
@@ -2605,7 +3365,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"lists\"",
+     "c": "no neutral form: the input \"lists\"",
+     "rust": "no neutral form: the input \"lists\"",
+     "go": "no neutral form: the input \"lists\"",
+     "x86": "no neutral form: the input \"lists\"",
+     "wasm": "no neutral form: the input \"lists\""
+    }
    }
   ],
   "verified": "run",
@@ -2639,7 +3407,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Given a list, put it in reverse order.",
@@ -2659,7 +3435,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Take a list and flip its order.",
@@ -2679,7 +3463,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    }
   ],
   "verified": "run",
@@ -2713,7 +3505,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Given some numbers, sort them from largest to smallest.",
@@ -2733,7 +3533,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Take a list of numbers and order them from highest to lowest.",
@@ -2753,7 +3561,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
+    }
    }
   ],
   "verified": "run",
@@ -2794,7 +3610,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Given some numbers, find the 3 largest.",
@@ -2814,7 +3638,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Take a list of numbers and get the three biggest.",
@@ -2834,7 +3666,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
+    }
    }
   ],
   "verified": "run",
@@ -2868,7 +3708,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: count how many times each item appears.",
+     "c": "no neutral form: count how many times each item appears.",
+     "rust": "no neutral form: count how many times each item appears.",
+     "go": "no neutral form: count how many times each item appears.",
+     "x86": "no neutral form: count how many times each item appears.",
+     "wasm": "no neutral form: count how many times each item appears."
+    }
    },
    {
     "english": "Given a list, count the occurrences of each item.",
@@ -2888,7 +3736,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: count the occurrences of each item.",
+     "c": "no neutral form: count the occurrences of each item.",
+     "rust": "no neutral form: count the occurrences of each item.",
+     "go": "no neutral form: count the occurrences of each item.",
+     "x86": "no neutral form: count the occurrences of each item.",
+     "wasm": "no neutral form: count the occurrences of each item."
+    }
    },
    {
     "english": "Take a list and tally its items.",
@@ -2908,7 +3764,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: tally its items.",
+     "c": "no neutral form: tally its items.",
+     "rust": "no neutral form: tally its items.",
+     "go": "no neutral form: tally its items.",
+     "x86": "no neutral form: tally its items.",
+     "wasm": "no neutral form: tally its items."
+    }
    }
   ],
   "verified": "run",
@@ -2942,7 +3806,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"value\"",
+     "c": "no neutral form: the input \"value\"",
+     "rust": "no neutral form: the input \"value\"",
+     "go": "no neutral form: the input \"value\"",
+     "x86": "no neutral form: the input \"value\"",
+     "wasm": "no neutral form: the input \"value\""
+    }
    },
    {
     "english": "Given a list and an item, count the occurrences of the item.",
@@ -2962,7 +3834,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"value\"",
+     "c": "no neutral form: the input \"value\"",
+     "rust": "no neutral form: the input \"value\"",
+     "go": "no neutral form: the input \"value\"",
+     "x86": "no neutral form: the input \"value\"",
+     "wasm": "no neutral form: the input \"value\""
+    }
    },
    {
     "english": "Take a list and a value and count the matches.",
@@ -2982,7 +3862,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"value\"",
+     "c": "no neutral form: the input \"value\"",
+     "rust": "no neutral form: the input \"value\"",
+     "go": "no neutral form: the input \"value\"",
+     "x86": "no neutral form: the input \"value\"",
+     "wasm": "no neutral form: the input \"value\""
+    }
    }
   ],
   "verified": "run",
@@ -3016,7 +3904,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: split it into chunks of 3.",
+     "c": "no neutral form: split it into chunks of 3.",
+     "rust": "no neutral form: split it into chunks of 3.",
+     "go": "no neutral form: split it into chunks of 3.",
+     "x86": "no neutral form: split it into chunks of 3.",
+     "wasm": "no neutral form: split it into chunks of 3."
+    }
    },
    {
     "english": "Given a list, break it into groups of 3.",
@@ -3036,7 +3932,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: break it into groups of 3.",
+     "c": "no neutral form: break it into groups of 3.",
+     "rust": "no neutral form: break it into groups of 3.",
+     "go": "no neutral form: break it into groups of 3.",
+     "x86": "no neutral form: break it into groups of 3.",
+     "wasm": "no neutral form: break it into groups of 3."
+    }
    },
    {
     "english": "Take a list and divide it into pieces of size 3.",
@@ -3056,7 +3960,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: divide it into pieces of size 3.",
+     "c": "no neutral form: divide it into pieces of size 3.",
+     "rust": "no neutral form: divide it into pieces of size 3.",
+     "go": "no neutral form: divide it into pieces of size 3.",
+     "x86": "no neutral form: divide it into pieces of size 3.",
+     "wasm": "no neutral form: divide it into pieces of size 3."
+    }
    }
   ],
   "verified": "run",
@@ -3090,7 +4002,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: pair them up.",
+     "c": "no neutral form: pair them up.",
+     "rust": "no neutral form: pair them up.",
+     "go": "no neutral form: pair them up.",
+     "x86": "no neutral form: pair them up.",
+     "wasm": "no neutral form: pair them up."
+    }
    },
    {
     "english": "Given two lists, zip them together.",
@@ -3110,7 +4030,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: zip them together.",
+     "c": "no neutral form: zip them together.",
+     "rust": "no neutral form: zip them together.",
+     "go": "no neutral form: zip them together.",
+     "x86": "no neutral form: zip them together.",
+     "wasm": "no neutral form: zip them together."
+    }
    },
    {
     "english": "Take two lists and match their items into pairs.",
@@ -3130,7 +4058,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: match their items into pairs.",
+     "c": "no neutral form: match their items into pairs.",
+     "rust": "no neutral form: match their items into pairs.",
+     "go": "no neutral form: match their items into pairs.",
+     "x86": "no neutral form: match their items into pairs.",
+     "wasm": "no neutral form: match their items into pairs."
+    }
    }
   ],
   "verified": "run",
@@ -3164,7 +4100,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Given a list, return its final item.",
@@ -3184,7 +4128,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Take a list and take the last one.",
@@ -3204,7 +4156,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    }
   ],
   "verified": "run",
@@ -3238,7 +4198,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Given a list, return its first item.",
@@ -3258,7 +4226,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Take a list and take the first one.",
@@ -3278,7 +4254,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    }
   ],
   "verified": "run",
@@ -3312,7 +4296,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    },
    {
     "english": "Given some numbers, keep only the even numbers.",
@@ -3332,7 +4324,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    },
    {
     "english": "Take a list of numbers and remove the odd ones.",
@@ -3352,7 +4352,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    }
   ],
   "verified": "run",
@@ -3386,7 +4394,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    },
    {
     "english": "Given some numbers, keep only the numbers greater than 0.",
@@ -3406,7 +4422,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    },
    {
     "english": "Take a list of numbers and keep those above zero.",
@@ -3426,7 +4450,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: returning a list",
+     "wasm": "unsupported: returning a list"
+    }
    }
   ],
   "verified": "run",
@@ -3474,7 +4506,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: % on fractional numbers",
+     "wasm": "unsupported: % on fractional numbers"
+    }
    },
    {
     "english": "Given some numbers, keep only the even numbers, square every one, and add them up.",
@@ -3508,7 +4548,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: % on fractional numbers",
+     "wasm": "unsupported: % on fractional numbers"
+    }
    },
    {
     "english": "Take a list of numbers, remove the odd ones, square them, and find the total.",
@@ -3542,7 +4590,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: % on fractional numbers",
+     "wasm": "unsupported: % on fractional numbers"
+    }
    }
   ],
   "verified": "run",
@@ -3576,7 +4632,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: argmax (it needs the whole list in memory)",
+     "wasm": "unsupported: argmax (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Given some numbers, find the index of the maximum.",
@@ -3596,7 +4660,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: argmax (it needs the whole list in memory)",
+     "wasm": "unsupported: argmax (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Take a list of numbers and find the index of the largest element.",
@@ -3616,7 +4688,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: argmax (it needs the whole list in memory)",
+     "wasm": "unsupported: argmax (it needs the whole list in memory)"
+    }
    }
   ],
   "verified": "run",
@@ -3650,7 +4730,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Given a list, move the first 2 items to the end.",
@@ -3670,7 +4758,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    },
    {
     "english": "Take a list and shift it left by 2 places.",
@@ -3690,7 +4786,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "numbers only: this function's tests use text",
+     "c": "numbers only: this function's tests use text",
+     "rust": "numbers only: this function's tests use text",
+     "go": "numbers only: this function's tests use text",
+     "x86": "numbers only: this function's tests use text",
+     "wasm": "numbers only: this function's tests use text"
+    }
    }
   ],
   "verified": "run",
@@ -3731,7 +4835,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: zip",
+     "wasm": "unsupported: zip"
+    }
    },
    {
     "english": "Given two lists, join them together and sort it.",
@@ -3758,7 +4870,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: zip",
+     "wasm": "unsupported: zip"
+    }
    },
    {
     "english": "Take two lists, concatenate them, and put them in order.",
@@ -3785,7 +4905,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "unsupported: zip",
+     "wasm": "unsupported: zip"
+    }
    }
   ],
   "verified": "run",
@@ -3819,7 +4947,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: find the items they have in common.",
+     "c": "no neutral form: find the items they have in common.",
+     "rust": "no neutral form: find the items they have in common.",
+     "go": "no neutral form: find the items they have in common.",
+     "x86": "no neutral form: find the items they have in common.",
+     "wasm": "no neutral form: find the items they have in common."
+    }
    },
    {
     "english": "Given two lists, keep the items of the first that are also in the second.",
@@ -3839,7 +4975,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: keep the items of the first that are also in the second.",
+     "c": "no neutral form: keep the items of the first that are also in the second.",
+     "rust": "no neutral form: keep the items of the first that are also in the second.",
+     "go": "no neutral form: keep the items of the first that are also in the second.",
+     "x86": "no neutral form: keep the items of the first that are also in the second.",
+     "wasm": "no neutral form: keep the items of the first that are also in the second."
+    }
    },
    {
     "english": "Take two lists and find their intersection.",
@@ -3859,7 +5003,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: find their intersection.",
+     "c": "no neutral form: find their intersection.",
+     "rust": "no neutral form: find their intersection.",
+     "go": "no neutral form: find their intersection.",
+     "x86": "no neutral form: find their intersection.",
+     "wasm": "no neutral form: find their intersection."
+    }
    }
   ],
   "verified": "run",
@@ -3893,7 +5045,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: find the items in the first that are not in the second.",
+     "c": "no neutral form: find the items in the first that are not in the second.",
+     "rust": "no neutral form: find the items in the first that are not in the second.",
+     "go": "no neutral form: find the items in the first that are not in the second.",
+     "x86": "no neutral form: find the items in the first that are not in the second.",
+     "wasm": "no neutral form: find the items in the first that are not in the second."
+    }
    },
    {
     "english": "Given two lists, remove from the first anything that is in the second.",
@@ -3913,7 +5073,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: remove from the first anything that is in the second.",
+     "c": "no neutral form: remove from the first anything that is in the second.",
+     "rust": "no neutral form: remove from the first anything that is in the second.",
+     "go": "no neutral form: remove from the first anything that is in the second.",
+     "x86": "no neutral form: remove from the first anything that is in the second.",
+     "wasm": "no neutral form: remove from the first anything that is in the second."
+    }
    },
    {
     "english": "Take two lists and keep the items of the first that are missing from the second.",
@@ -3933,7 +5101,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: keep the items of the first that are missing from the second.",
+     "c": "no neutral form: keep the items of the first that are missing from the second.",
+     "rust": "no neutral form: keep the items of the first that are missing from the second.",
+     "go": "no neutral form: keep the items of the first that are missing from the second.",
+     "x86": "no neutral form: keep the items of the first that are missing from the second.",
+     "wasm": "no neutral form: keep the items of the first that are missing from the second."
+    }
    }
   ],
   "verified": "run",
@@ -3967,7 +5143,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "unsupported: C: unique",
+     "rust": "unsupported: Rust: unique",
+     "go": "unsupported: Go: unique",
+     "x86": "unsupported: unique (it needs the whole list in memory)",
+     "wasm": "unsupported: unique (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Given a list, check whether it has no duplicates.",
@@ -3987,7 +5171,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "unsupported: C: unique",
+     "rust": "unsupported: Rust: unique",
+     "go": "unsupported: Go: unique",
+     "x86": "unsupported: unique (it needs the whole list in memory)",
+     "wasm": "unsupported: unique (it needs the whole list in memory)"
+    }
    },
    {
     "english": "Take a list and test if every item is unique.",
@@ -4007,7 +5199,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "unsupported: C: unique",
+     "rust": "unsupported: Rust: unique",
+     "go": "unsupported: Go: unique",
+     "x86": "unsupported: unique (it needs the whole list in memory)",
+     "wasm": "unsupported: unique (it needs the whole list in memory)"
+    }
    }
   ],
   "verified": "run",
@@ -4041,7 +5241,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, write it backwards.",
@@ -4061,7 +5269,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a word and reverse its letters.",
@@ -4081,7 +5297,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"word\"",
+     "c": "no neutral form: the input \"word\"",
+     "rust": "no neutral form: the input \"word\"",
+     "go": "no neutral form: the input \"word\"",
+     "x86": "no neutral form: the input \"word\"",
+     "wasm": "no neutral form: the input \"word\""
+    }
    }
   ],
   "verified": "run",
@@ -4129,7 +5353,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, check if it is a palindrome.",
@@ -4150,7 +5382,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string, make it lowercase, delete the spaces, and see if it equals its reverse.",
@@ -4184,7 +5424,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4218,7 +5466,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, count how many vowels it has.",
@@ -4238,7 +5494,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and find the number of vowels in it.",
@@ -4258,7 +5522,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4292,7 +5564,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given a sentence, split it into words and count them.",
@@ -4319,7 +5599,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"sentence\"",
+     "c": "no neutral form: the input \"sentence\"",
+     "rust": "no neutral form: the input \"sentence\"",
+     "go": "no neutral form: the input \"sentence\"",
+     "x86": "no neutral form: the input \"sentence\"",
+     "wasm": "no neutral form: the input \"sentence\""
+    }
    },
    {
     "english": "Take some text and find how many words it contains.",
@@ -4339,7 +5627,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4373,7 +5669,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given a sentence, split it into words, capitalize each, and join them with spaces.",
@@ -4407,7 +5711,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"sentence\"",
+     "c": "no neutral form: the input \"sentence\"",
+     "rust": "no neutral form: the input \"sentence\"",
+     "go": "no neutral form: the input \"sentence\"",
+     "x86": "no neutral form: the input \"sentence\"",
+     "wasm": "no neutral form: the input \"sentence\""
+    }
    },
    {
     "english": "Take some text and capitalize the first letter of every word.",
@@ -4427,7 +5739,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4461,7 +5781,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, make it all capitals.",
@@ -4481,7 +5809,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and uppercase it.",
@@ -4501,7 +5837,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4549,7 +5893,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given a title, convert it to a slug.",
@@ -4569,7 +5921,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"title\"",
+     "c": "no neutral form: the input \"title\"",
+     "rust": "no neutral form: the input \"title\"",
+     "go": "no neutral form: the input \"title\"",
+     "x86": "no neutral form: the input \"title\"",
+     "wasm": "no neutral form: the input \"title\""
+    }
    },
    {
     "english": "Take a string, make it lowercase, turn each run of characters that are not letters or digits into a hyphen, and strip hyphens from the ends.",
@@ -4603,7 +5963,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4637,7 +6005,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, strip it.",
@@ -4657,7 +6033,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and remove the leading and trailing whitespace.",
@@ -4677,7 +6061,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4718,7 +6110,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"sentence\"",
+     "c": "no neutral form: the input \"sentence\"",
+     "rust": "no neutral form: the input \"sentence\"",
+     "go": "no neutral form: the input \"sentence\"",
+     "x86": "no neutral form: the input \"sentence\"",
+     "wasm": "no neutral form: the input \"sentence\""
+    }
    },
    {
     "english": "Given some text, find the longest word.",
@@ -4738,7 +6138,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and get its longest word.",
@@ -4758,7 +6166,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4813,7 +6229,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"phrase\"",
+     "c": "no neutral form: the input \"phrase\"",
+     "rust": "no neutral form: the input \"phrase\"",
+     "go": "no neutral form: the input \"phrase\"",
+     "x86": "no neutral form: the input \"phrase\"",
+     "wasm": "no neutral form: the input \"phrase\""
+    }
    },
    {
     "english": "Given a phrase, make an acronym from it.",
@@ -4833,7 +6257,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"phrase\"",
+     "c": "no neutral form: the input \"phrase\"",
+     "rust": "no neutral form: the input \"phrase\"",
+     "go": "no neutral form: the input \"phrase\"",
+     "x86": "no neutral form: the input \"phrase\"",
+     "wasm": "no neutral form: the input \"phrase\""
+    }
    },
    {
     "english": "Take a phrase, take the first letter of every word, join them together, and convert to uppercase.",
@@ -4867,7 +6299,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"phrase\"",
+     "c": "no neutral form: the input \"phrase\"",
+     "rust": "no neutral form: the input \"phrase\"",
+     "go": "no neutral form: the input \"phrase\"",
+     "x86": "no neutral form: the input \"phrase\"",
+     "wasm": "no neutral form: the input \"phrase\""
+    }
    }
   ],
   "verified": "run",
@@ -4901,7 +6341,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, count the occurrences of each letter.",
@@ -4921,7 +6369,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and tally its characters.",
@@ -4941,7 +6397,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -4983,7 +6447,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"first\"",
+     "c": "no neutral form: the input \"first\"",
+     "rust": "no neutral form: the input \"first\"",
+     "go": "no neutral form: the input \"first\"",
+     "x86": "no neutral form: the input \"first\"",
+     "wasm": "no neutral form: the input \"first\""
+    }
    },
    {
     "english": "Given two words, check if they are anagrams.",
@@ -5003,7 +6475,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"first\"",
+     "c": "no neutral form: the input \"first\"",
+     "rust": "no neutral form: the input \"first\"",
+     "go": "no neutral form: the input \"first\"",
+     "x86": "no neutral form: the input \"first\"",
+     "wasm": "no neutral form: the input \"first\""
+    }
    },
    {
     "english": "Take two strings and test whether one is an anagram of the other.",
@@ -5023,7 +6503,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"first\"",
+     "c": "no neutral form: the input \"first\"",
+     "rust": "no neutral form: the input \"first\"",
+     "go": "no neutral form: the input \"first\"",
+     "x86": "no neutral form: the input \"first\"",
+     "wasm": "no neutral form: the input \"first\""
+    }
    }
   ],
   "verified": "run",
@@ -5057,7 +6545,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, swap every 'cat' for 'dog'.",
@@ -5077,7 +6573,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and change all occurrences of 'cat' to 'dog'.",
@@ -5097,7 +6601,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -5131,7 +6643,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, test whether it begins with 'http'.",
@@ -5151,7 +6671,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a url and check that it starts with 'http'.",
@@ -5171,7 +6699,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"url\"",
+     "c": "no neutral form: the input \"url\"",
+     "rust": "no neutral form: the input \"url\"",
+     "go": "no neutral form: the input \"url\"",
+     "x86": "no neutral form: the input \"url\"",
+     "wasm": "no neutral form: the input \"url\""
+    }
    }
   ],
   "verified": "run",
@@ -5205,7 +6741,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"name\"",
+     "c": "no neutral form: the input \"name\"",
+     "rust": "no neutral form: the input \"name\"",
+     "go": "no neutral form: the input \"name\"",
+     "x86": "no neutral form: the input \"name\"",
+     "wasm": "no neutral form: the input \"name\""
+    }
    },
    {
     "english": "Given a camelCase name, turn it into snake_case.",
@@ -5225,7 +6769,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"name\"",
+     "c": "no neutral form: the input \"name\"",
+     "rust": "no neutral form: the input \"name\"",
+     "go": "no neutral form: the input \"name\"",
+     "x86": "no neutral form: the input \"name\"",
+     "wasm": "no neutral form: the input \"name\""
+    }
    },
    {
     "english": "Take a string and convert it from camel case to snake case.",
@@ -5245,7 +6797,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -5279,7 +6839,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, cut it to at most 10 characters, adding an ellipsis.",
@@ -5299,7 +6867,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and limit it to 10 characters with an ellipsis.",
@@ -5319,7 +6895,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -5353,7 +6937,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, apply a caesar cipher with a shift of 3.",
@@ -5373,7 +6965,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and rotate every letter forward by 3.",
@@ -5393,7 +6993,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -5427,7 +7035,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, extract every number.",
@@ -5447,7 +7063,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and pull out all the integers.",
@@ -5467,7 +7091,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -5501,7 +7133,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, extract the email addresses.",
@@ -5521,7 +7161,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and pull out every email.",
@@ -5541,7 +7189,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -5589,7 +7245,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"sentence\"",
+     "c": "no neutral form: the input \"sentence\"",
+     "rust": "no neutral form: the input \"sentence\"",
+     "go": "no neutral form: the input \"sentence\"",
+     "x86": "no neutral form: the input \"sentence\"",
+     "wasm": "no neutral form: the input \"sentence\""
+    }
    },
    {
     "english": "Given a sentence, reverse the order of its words.",
@@ -5609,7 +7273,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"sentence\"",
+     "c": "no neutral form: the input \"sentence\"",
+     "rust": "no neutral form: the input \"sentence\"",
+     "go": "no neutral form: the input \"sentence\"",
+     "x86": "no neutral form: the input \"sentence\"",
+     "wasm": "no neutral form: the input \"sentence\""
+    }
    },
    {
     "english": "Take a sentence and put its words in reverse order.",
@@ -5629,7 +7301,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"sentence\"",
+     "c": "no neutral form: the input \"sentence\"",
+     "rust": "no neutral form: the input \"sentence\"",
+     "go": "no neutral form: the input \"sentence\"",
+     "x86": "no neutral form: the input \"sentence\"",
+     "wasm": "no neutral form: the input \"sentence\""
+    }
    }
   ],
   "verified": "run",
@@ -5663,7 +7343,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Given a mapping, invert it.",
@@ -5683,7 +7371,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Take a dictionary and flip the keys and the values.",
@@ -5703,7 +7399,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    }
   ],
   "verified": "run",
@@ -5737,7 +7441,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Given a mapping, order its entries by their values.",
@@ -5757,7 +7469,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Take a dictionary and sort its items by value.",
@@ -5777,7 +7497,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    }
   ],
   "verified": "run",
@@ -5811,7 +7539,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"first\"",
+     "c": "no neutral form: the input \"first\"",
+     "rust": "no neutral form: the input \"first\"",
+     "go": "no neutral form: the input \"first\"",
+     "x86": "no neutral form: the input \"first\"",
+     "wasm": "no neutral form: the input \"first\""
+    }
    },
    {
     "english": "Given two mappings, combine them into one, with the second winning.",
@@ -5836,7 +7572,15 @@
       "lines": [],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"first\"",
+     "c": "no neutral form: the input \"first\"",
+     "rust": "no neutral form: the input \"first\"",
+     "go": "no neutral form: the input \"first\"",
+     "x86": "no neutral form: the input \"first\"",
+     "wasm": "no neutral form: the input \"first\""
+    }
    },
    {
     "english": "Take two dictionaries and join them together.",
@@ -5856,7 +7600,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"first\"",
+     "c": "no neutral form: the input \"first\"",
+     "rust": "no neutral form: the input \"first\"",
+     "go": "no neutral form: the input \"first\"",
+     "x86": "no neutral form: the input \"first\"",
+     "wasm": "no neutral form: the input \"first\""
+    }
    }
   ],
   "verified": "run",
@@ -5890,7 +7642,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Given a mapping, list its keys.",
@@ -5910,7 +7670,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Take a dictionary and return the keys.",
@@ -5930,7 +7698,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    }
   ],
   "verified": "run",
@@ -5964,7 +7740,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Given a mapping, keep only the items with a value above 10.",
@@ -5984,7 +7768,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Take a dictionary and remove the entries with a value of 10 or less.",
@@ -6004,7 +7796,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    }
   ],
   "verified": "run",
@@ -6040,7 +7840,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"words\"",
+     "c": "no neutral form: the input \"words\"",
+     "rust": "no neutral form: the input \"words\"",
+     "go": "no neutral form: the input \"words\"",
+     "x86": "no neutral form: the input \"words\"",
+     "wasm": "no neutral form: the input \"words\""
+    }
    },
    {
     "english": "Given some words, group them by first letter.",
@@ -6062,7 +7870,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"words\"",
+     "c": "no neutral form: the input \"words\"",
+     "rust": "no neutral form: the input \"words\"",
+     "go": "no neutral form: the input \"words\"",
+     "x86": "no neutral form: the input \"words\"",
+     "wasm": "no neutral form: the input \"words\""
+    }
    },
    {
     "english": "Take a list of words and sort them into groups by their first letter.",
@@ -6084,7 +7900,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"words\"",
+     "c": "no neutral form: the input \"words\"",
+     "rust": "no neutral form: the input \"words\"",
+     "go": "no neutral form: the input \"words\"",
+     "x86": "no neutral form: the input \"words\"",
+     "wasm": "no neutral form: the input \"words\""
+    }
    }
   ],
   "verified": "run",
@@ -6118,7 +7942,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: pair them up into a dictionary.",
+     "c": "no neutral form: pair them up into a dictionary.",
+     "rust": "no neutral form: pair them up into a dictionary.",
+     "go": "no neutral form: pair them up into a dictionary.",
+     "x86": "no neutral form: pair them up into a dictionary.",
+     "wasm": "no neutral form: pair them up into a dictionary."
+    }
    },
    {
     "english": "Given a list of keys and a list of values, zip them into a dictionary.",
@@ -6138,7 +7970,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: zip them into a dictionary.",
+     "c": "no neutral form: zip them into a dictionary.",
+     "rust": "no neutral form: zip them into a dictionary.",
+     "go": "no neutral form: zip them into a dictionary.",
+     "x86": "no neutral form: zip them into a dictionary.",
+     "wasm": "no neutral form: zip them into a dictionary."
+    }
    },
    {
     "english": "Take two lists and turn them into a dictionary.",
@@ -6158,7 +7998,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: turn them into a dictionary.",
+     "c": "no neutral form: turn them into a dictionary.",
+     "rust": "no neutral form: turn them into a dictionary.",
+     "go": "no neutral form: turn them into a dictionary.",
+     "x86": "no neutral form: turn them into a dictionary.",
+     "wasm": "no neutral form: turn them into a dictionary."
+    }
    }
   ],
   "verified": "run",
@@ -6192,7 +8040,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Given a mapping, sum the values.",
@@ -6212,7 +8068,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Take a dictionary and find the total of its values.",
@@ -6232,7 +8096,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    }
   ],
   "verified": "run",
@@ -6266,7 +8138,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Given a file path, read its contents.",
@@ -6286,7 +8166,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Take a file and return its text.",
@@ -6306,7 +8194,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    }
   ],
   "verified": "run",
@@ -6340,7 +8236,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Given a file, read it and split it into lines.",
@@ -6367,7 +8271,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Take a path and get the lines of the file.",
@@ -6387,7 +8299,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    }
   ],
   "verified": "run",
@@ -6435,7 +8355,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Given a file, count its lines.",
@@ -6455,7 +8383,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Take a file path and find how many lines the file has.",
@@ -6475,7 +8411,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    }
   ],
   "verified": "run",
@@ -6509,7 +8453,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text and a file path, save the text to the file.",
@@ -6529,7 +8481,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and a path and write it to the file at the path.",
@@ -6549,7 +8509,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -6584,7 +8552,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"line\"",
+     "c": "no neutral form: the input \"line\"",
+     "rust": "no neutral form: the input \"line\"",
+     "go": "no neutral form: the input \"line\"",
+     "x86": "no neutral form: the input \"line\"",
+     "wasm": "no neutral form: the input \"line\""
+    }
    },
    {
     "english": "Given a line of text and a path, add it to the end of the file.",
@@ -6605,7 +8581,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"line\"",
+     "c": "no neutral form: the input \"line\"",
+     "rust": "no neutral form: the input \"line\"",
+     "go": "no neutral form: the input \"line\"",
+     "x86": "no neutral form: the input \"line\"",
+     "wasm": "no neutral form: the input \"line\""
+    }
    },
    {
     "english": "Take a string and a file path and append it to the file as a line.",
@@ -6626,7 +8610,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -6667,7 +8659,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Given a json file, load it.",
@@ -6687,7 +8687,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Take a path and read the json in the file.",
@@ -6707,7 +8715,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    }
   ],
   "verified": "run",
@@ -6741,7 +8757,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"data\"",
+     "c": "no neutral form: the input \"data\"",
+     "rust": "no neutral form: the input \"data\"",
+     "go": "no neutral form: the input \"data\"",
+     "x86": "no neutral form: the input \"data\"",
+     "wasm": "no neutral form: the input \"data\""
+    }
    },
    {
     "english": "Given a dictionary and a file path, save it as json.",
@@ -6761,7 +8785,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"mapping\"",
+     "c": "no neutral form: the input \"mapping\"",
+     "rust": "no neutral form: the input \"mapping\"",
+     "go": "no neutral form: the input \"mapping\"",
+     "x86": "no neutral form: the input \"mapping\"",
+     "wasm": "no neutral form: the input \"mapping\""
+    }
    },
    {
     "english": "Take a value and a path and dump it to the file as json.",
@@ -6781,7 +8813,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"value\"",
+     "c": "no neutral form: the input \"value\"",
+     "rust": "no neutral form: the input \"value\"",
+     "go": "no neutral form: the input \"value\"",
+     "x86": "no neutral form: the input \"value\"",
+     "wasm": "no neutral form: the input \"value\""
+    }
    }
   ],
   "verified": "run",
@@ -6822,7 +8862,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Given a csv file, read its rows.",
@@ -6842,7 +8890,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Take a path and load the csv rows from the file.",
@@ -6862,7 +8918,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    }
   ],
   "verified": "run",
@@ -6896,7 +8960,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"directory\"",
+     "c": "no neutral form: the input \"directory\"",
+     "rust": "no neutral form: the input \"directory\"",
+     "go": "no neutral form: the input \"directory\"",
+     "x86": "no neutral form: the input \"directory\"",
+     "wasm": "no neutral form: the input \"directory\""
+    }
    },
    {
     "english": "Given a folder, list the names of the files in it, sorted.",
@@ -6923,7 +8995,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"directory\"",
+     "c": "no neutral form: the input \"directory\"",
+     "rust": "no neutral form: the input \"directory\"",
+     "go": "no neutral form: the input \"directory\"",
+     "x86": "no neutral form: the input \"directory\"",
+     "wasm": "no neutral form: the input \"directory\""
+    }
    },
    {
     "english": "Take a directory path and get the sorted list of its entries.",
@@ -6943,7 +9023,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"directory\"",
+     "c": "no neutral form: the input \"directory\"",
+     "rust": "no neutral form: the input \"directory\"",
+     "go": "no neutral form: the input \"directory\"",
+     "x86": "no neutral form: the input \"directory\"",
+     "wasm": "no neutral form: the input \"directory\""
+    }
    }
   ],
   "verified": "run",
@@ -6977,7 +9065,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Given a file path, test whether the file exists.",
@@ -6997,7 +9093,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Take a path and see whether there is a file there.",
@@ -7017,7 +9121,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    }
   ],
   "verified": "run",
@@ -7051,7 +9163,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Given a file, find its size in bytes.",
@@ -7071,7 +9191,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    },
    {
     "english": "Take a path and measure how many bytes the file has.",
@@ -7091,7 +9219,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"path\"",
+     "c": "no neutral form: the input \"path\"",
+     "rust": "no neutral form: the input \"path\"",
+     "go": "no neutral form: the input \"path\"",
+     "x86": "no neutral form: the input \"path\"",
+     "wasm": "no neutral form: the input \"path\""
+    }
    }
   ],
   "verified": "run",
@@ -7120,7 +9256,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
+     "c": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
+     "rust": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
+     "go": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
+     "x86": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
+     "wasm": "no neutral form: Reserve 4096 bytes of memory from the kernel."
+    }
    },
    {
     "english": "Ask the operating system for 4096 bytes of memory.",
@@ -7135,7 +9279,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Ask the operating system for 4096 bytes of memory.",
+     "c": "no neutral form: Ask the operating system for 4096 bytes of memory.",
+     "rust": "no neutral form: Ask the operating system for 4096 bytes of memory.",
+     "go": "no neutral form: Ask the operating system for 4096 bytes of memory.",
+     "x86": "no neutral form: Ask the operating system for 4096 bytes of memory.",
+     "wasm": "no neutral form: Ask the operating system for 4096 bytes of memory."
+    }
    },
    {
     "english": "Allocate 4096 bytes from the kernel.",
@@ -7150,7 +9302,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Allocate 4096 bytes from the kernel.",
+     "c": "no neutral form: Allocate 4096 bytes from the kernel.",
+     "rust": "no neutral form: Allocate 4096 bytes from the kernel.",
+     "go": "no neutral form: Allocate 4096 bytes from the kernel.",
+     "x86": "no neutral form: Allocate 4096 bytes from the kernel.",
+     "wasm": "no neutral form: Allocate 4096 bytes from the kernel."
+    }
    }
   ],
   "verified": "run",
@@ -7185,7 +9345,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Render an Apple native window.",
+     "c": "no neutral form: Render an Apple native window.",
+     "rust": "no neutral form: Render an Apple native window.",
+     "go": "no neutral form: Render an Apple native window.",
+     "x86": "no neutral form: Render an Apple native window.",
+     "wasm": "no neutral form: Render an Apple native window."
+    }
    },
    {
     "english": "Open a native macOS window titled 'Hello'.",
@@ -7206,7 +9374,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Open a native macOS window titled \"Hello\".",
+     "c": "no neutral form: Open a native macOS window titled \"Hello\".",
+     "rust": "no neutral form: Open a native macOS window titled \"Hello\".",
+     "go": "no neutral form: Open a native macOS window titled \"Hello\".",
+     "x86": "no neutral form: Open a native macOS window titled \"Hello\".",
+     "wasm": "no neutral form: Open a native macOS window titled \"Hello\"."
+    }
    },
    {
     "english": "Show a Cocoa window that is 800 by 600.",
@@ -7227,7 +9403,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Show a Cocoa window that is 800 by 600.",
+     "c": "no neutral form: Show a Cocoa window that is 800 by 600.",
+     "rust": "no neutral form: Show a Cocoa window that is 800 by 600.",
+     "go": "no neutral form: Show a Cocoa window that is 800 by 600.",
+     "x86": "no neutral form: Show a Cocoa window that is 800 by 600.",
+     "wasm": "no neutral form: Show a Cocoa window that is 800 by 600."
+    }
    }
   ],
   "verified": "compile",
@@ -7268,7 +9452,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"command\"",
+     "c": "no neutral form: the input \"command\"",
+     "rust": "no neutral form: the input \"command\"",
+     "go": "no neutral form: the input \"command\"",
+     "x86": "no neutral form: the input \"command\"",
+     "wasm": "no neutral form: the input \"command\""
+    }
    },
    {
     "english": "Given a shell command, execute it and capture what it prints.",
@@ -7289,7 +9481,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"command\"",
+     "c": "no neutral form: the input \"command\"",
+     "rust": "no neutral form: the input \"command\"",
+     "go": "no neutral form: the input \"command\"",
+     "x86": "no neutral form: the input \"command\"",
+     "wasm": "no neutral form: the input \"command\""
+    }
    },
    {
     "english": "Take a command and get its output.",
@@ -7309,7 +9509,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"command\"",
+     "c": "no neutral form: the input \"command\"",
+     "rust": "no neutral form: the input \"command\"",
+     "go": "no neutral form: the input \"command\"",
+     "x86": "no neutral form: the input \"command\"",
+     "wasm": "no neutral form: the input \"command\""
+    }
    }
   ],
   "verified": "run",
@@ -7338,7 +9546,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Get the environment variable \"HOME\".",
+     "c": "no neutral form: Get the environment variable \"HOME\".",
+     "rust": "no neutral form: Get the environment variable \"HOME\".",
+     "go": "no neutral form: Get the environment variable \"HOME\".",
+     "x86": "no neutral form: Get the environment variable \"HOME\".",
+     "wasm": "no neutral form: Get the environment variable \"HOME\"."
+    }
    },
    {
     "english": "Read the HOME environment variable.",
@@ -7353,7 +9569,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Read the HOME environment variable.",
+     "c": "no neutral form: Read the HOME environment variable.",
+     "rust": "no neutral form: Read the HOME environment variable.",
+     "go": "no neutral form: Read the HOME environment variable.",
+     "x86": "no neutral form: Read the HOME environment variable.",
+     "wasm": "no neutral form: Read the HOME environment variable."
+    }
    },
    {
     "english": "Look up the value of the 'HOME' environment variable.",
@@ -7368,7 +9592,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Look up the value of the \"HOME\" environment variable.",
+     "c": "no neutral form: Look up the value of the \"HOME\" environment variable.",
+     "rust": "no neutral form: Look up the value of the \"HOME\" environment variable.",
+     "go": "no neutral form: Look up the value of the \"HOME\" environment variable.",
+     "x86": "no neutral form: Look up the value of the \"HOME\" environment variable.",
+     "wasm": "no neutral form: Look up the value of the \"HOME\" environment variable."
+    }
    }
   ],
   "verified": "run",
@@ -7397,7 +9629,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Get the current time.",
+     "c": "no neutral form: Get the current time.",
+     "rust": "no neutral form: Get the current time.",
+     "go": "no neutral form: Get the current time.",
+     "x86": "no neutral form: Get the current time.",
+     "wasm": "no neutral form: Get the current time."
+    }
    },
    {
     "english": "Find out what time it is now.",
@@ -7412,7 +9652,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Find out what time it is now.",
+     "c": "no neutral form: Find out what time it is now.",
+     "rust": "no neutral form: Find out what time it is now.",
+     "go": "no neutral form: Find out what time it is now.",
+     "x86": "no neutral form: Find out what time it is now.",
+     "wasm": "no neutral form: Find out what time it is now."
+    }
    },
    {
     "english": "Return the current date and time.",
@@ -7427,7 +9675,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Return the current date and time.",
+     "c": "no neutral form: Return the current date and time.",
+     "rust": "no neutral form: Return the current date and time.",
+     "go": "no neutral form: Return the current date and time.",
+     "x86": "no neutral form: Return the current date and time.",
+     "wasm": "no neutral form: Return the current date and time."
+    }
    }
   ],
   "verified": "run",
@@ -7461,7 +9717,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: wait that long.",
+     "c": "no neutral form: wait that long.",
+     "rust": "no neutral form: wait that long.",
+     "go": "no neutral form: wait that long.",
+     "x86": "no neutral form: wait that long.",
+     "wasm": "no neutral form: wait that long."
+    }
    },
    {
     "english": "Given some seconds, sleep for that many seconds.",
@@ -7481,7 +9745,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: sleep for that many seconds.",
+     "c": "no neutral form: sleep for that many seconds.",
+     "rust": "no neutral form: sleep for that many seconds.",
+     "go": "no neutral form: sleep for that many seconds.",
+     "x86": "no neutral form: sleep for that many seconds.",
+     "wasm": "no neutral form: sleep for that many seconds."
+    }
    },
    {
     "english": "Take a duration in seconds and pause for it.",
@@ -7501,7 +9773,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: pause for it.",
+     "c": "no neutral form: pause for it.",
+     "rust": "no neutral form: pause for it.",
+     "go": "no neutral form: pause for it.",
+     "x86": "no neutral form: pause for it.",
+     "wasm": "no neutral form: pause for it."
+    }
    }
   ],
   "verified": "run",
@@ -7530,7 +9810,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Count the cpu cores.",
+     "c": "no neutral form: Count the cpu cores.",
+     "rust": "no neutral form: Count the cpu cores.",
+     "go": "no neutral form: Count the cpu cores.",
+     "x86": "no neutral form: Count the cpu cores.",
+     "wasm": "no neutral form: Count the cpu cores."
+    }
    },
    {
     "english": "Find how many processors the machine has.",
@@ -7545,7 +9833,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Find how many processors the machine has.",
+     "c": "no neutral form: Find how many processors the machine has.",
+     "rust": "no neutral form: Find how many processors the machine has.",
+     "go": "no neutral form: Find how many processors the machine has.",
+     "x86": "no neutral form: Find how many processors the machine has.",
+     "wasm": "no neutral form: Find how many processors the machine has."
+    }
    },
    {
     "english": "Get the number of cpus.",
@@ -7560,7 +9856,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Get the number of cpus.",
+     "c": "no neutral form: Get the number of cpus.",
+     "rust": "no neutral form: Get the number of cpus.",
+     "go": "no neutral form: Get the number of cpus.",
+     "x86": "no neutral form: Get the number of cpus.",
+     "wasm": "no neutral form: Get the number of cpus."
+    }
    }
   ],
   "verified": "run",
@@ -7594,7 +9898,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"url\"",
+     "c": "no neutral form: the input \"url\"",
+     "rust": "no neutral form: the input \"url\"",
+     "go": "no neutral form: the input \"url\"",
+     "x86": "no neutral form: the input \"url\"",
+     "wasm": "no neutral form: the input \"url\""
+    }
    },
    {
     "english": "Given a url, download the page and return its text.",
@@ -7614,7 +9926,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"url\"",
+     "c": "no neutral form: the input \"url\"",
+     "rust": "no neutral form: the input \"url\"",
+     "go": "no neutral form: the input \"url\"",
+     "x86": "no neutral form: the input \"url\"",
+     "wasm": "no neutral form: the input \"url\""
+    }
    },
    {
     "english": "Take a web address and get its contents.",
@@ -7634,7 +9954,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"url\"",
+     "c": "no neutral form: the input \"url\"",
+     "rust": "no neutral form: the input \"url\"",
+     "go": "no neutral form: the input \"url\"",
+     "x86": "no neutral form: the input \"url\"",
+     "wasm": "no neutral form: the input \"url\""
+    }
    }
   ],
   "verified": "compile",
@@ -7668,7 +9996,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, compute its sha256 digest in hex.",
@@ -7688,7 +10024,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and find its sha-256 hash.",
@@ -7708,7 +10052,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -7742,7 +10094,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Given some text, convert it to base64.",
@@ -7762,7 +10122,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    },
    {
     "english": "Take a string and base64 encode it.",
@@ -7782,7 +10150,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: the input \"text\"",
+     "c": "no neutral form: the input \"text\"",
+     "rust": "no neutral form: the input \"text\"",
+     "go": "no neutral form: the input \"text\"",
+     "x86": "no neutral form: the input \"text\"",
+     "wasm": "no neutral form: the input \"text\""
+    }
    }
   ],
   "verified": "run",
@@ -7811,7 +10187,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Roll a six-sided die.",
+     "c": "no neutral form: Roll a six-sided die.",
+     "rust": "no neutral form: Roll a six-sided die.",
+     "go": "no neutral form: Roll a six-sided die.",
+     "x86": "no neutral form: Roll a six-sided die.",
+     "wasm": "no neutral form: Roll a six-sided die."
+    }
    },
    {
     "english": "Pick a random number between 1 and 6.",
@@ -7826,7 +10210,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Pick a random number between 1 and 6.",
+     "c": "no neutral form: Pick a random number between 1 and 6.",
+     "rust": "no neutral form: Pick a random number between 1 and 6.",
+     "go": "no neutral form: Pick a random number between 1 and 6.",
+     "x86": "no neutral form: Pick a random number between 1 and 6.",
+     "wasm": "no neutral form: Pick a random number between 1 and 6."
+    }
    },
    {
     "english": "Generate a random integer from 1 to 6.",
@@ -7841,7 +10233,15 @@
       ],
       "input": false
      }
-    ]
+    ],
+    "targets": {
+     "js": "no neutral form: Generate a random integer from 1 to 6.",
+     "c": "no neutral form: Generate a random integer from 1 to 6.",
+     "rust": "no neutral form: Generate a random integer from 1 to 6.",
+     "go": "no neutral form: Generate a random integer from 1 to 6.",
+     "x86": "no neutral form: Generate a random integer from 1 to 6.",
+     "wasm": "no neutral form: Generate a random integer from 1 to 6."
+    }
    }
   ],
   "verified": "run",

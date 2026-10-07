@@ -1,6 +1,6 @@
-# Eng (v0.2)
+# Eng (v0.3)
 
-Eng is plain English that compiles to Python the same way every time. There is no model in the loop: [`eng.js`](eng.js) is a translator built from rules, and a sentence that no rule matches is an error that names the clause it couldn't read.
+Eng is plain English that compiles to code the same way every time: Python, JavaScript, C, Rust, Go, x86-64 assembly or WebAssembly. There is no model in the loop: [`eng.js`](eng.js) is a translator built from rules, and a sentence that no rule matches is an error that names the clause it couldn't read.
 
 ```
 Take a vector, square each element, find the mean, and take the square root of that.
@@ -80,12 +80,23 @@ Precision comes from each phrase having one meaning, chosen once:
 
 When a phrase could mean two things, it gets one meaning here, and the other meaning gets its own phrase.
 
-## 5. Verification
+## 5. Other languages
+
+While writing Python, the translator also records each step in a neutral form: inputs (numbers or lists of numbers), *let* (an expression), *map*, *filter*, *zip*, *reduce* (sum, mean, variance, …) and list operations (sort, take, rotate, …). [`targets.js`](targets.js) turns that form into each language:
+
+- **JavaScript, C, Rust, Go:** one statement per step, with small helpers (`eng_sum`, `median_of`, …) where the language has no built-in.
+- **x86-64 and WebAssembly:** a shared stack machine. Maps and filters aren't stored; they are fused into the loop of the reduction that reads them, so *square each element and find the mean* is one pass over memory. WebAssembly is shown with each instruction's opcode bytes and runs in the browser.
+
+A sentence that leaves the numeric core (text, files, system calls) compiles to Python only, and the page says which clause caused it.
+
+## 6. Verification
 
 [`corpus.py`](corpus.py) holds 100 Python functions, each written three ways in English with a reference implementation and test inputs. [`verify.py`](verify.py) compiles every sentence, runs the generated code on the same inputs as the reference, and compares results and any files written. It writes [`table.json`](table.json) and [`MAPPING.md`](MAPPING.md).
 
 ```sh
 python3 eng/verify.py
 ```
+
+The verifier also builds the generated code in every other language (gcc, the GNU assembler, rustc, go, Node) and runs it on the same inputs.
 
 The corpus measures how well the vocabulary matches sentences it was built from. [`heldout.json`](heldout.json) is the honest measure: one new sentence per function, written without seeing the rules.
