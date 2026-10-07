@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Layout: the Ess site's column and bench, with Eng sources set in a serif so the two languages read differently at a glance. */
+html { color-scheme: light; }
+body { margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); --prose: "IBM Plex Serif", Georgia, serif; }
+[hidden] { display: none !important; }
+.bar nav a[aria-current="page"] { color: var(--ink); }
+
+.code.eng { font: 400 14.5px/1.75 var(--prose); }
+.code.eng .kw { font-weight: 500; }
+.code.eng .str { font-family: var(--mono); font-size: 13px; }
+.code.eng .ln { white-space: pre-wrap; padding-left: calc(16px + 2ch); text-indent: -2ch; }
+
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
+.hero h1 em { font-family: var(--prose); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+
+.ladder { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.ladder-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.ladder th, .ladder td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ladder th { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ladder tr:last-child td { border-bottom: 0; }
+.ladder td:first-child { font: 600 1.25rem/1 var(--mono); width: 3.5em; }
+.ladder .say { font-family: var(--prose); font-size: 15px; }
+.ladder .ess { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+.wc-foot { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; min-width: 0; display: grid; gap: 14px; align-content: start; }
+.card .big { font: 700 clamp(2rem, 4vw, 2.75rem)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.card .big small { font: 500 var(--step--1)/1.3 var(--body); color: var(--muted); letter-spacing: 0; display: block; margin-top: 8px; }
+.card p { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.card p strong { color: var(--ink); font-weight: 600; }
+.bar-split { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--code-bg); border: 1px solid var(--line); }
+.bar-split span { display: block; height: 100%; }
+.bar-split .same { background: var(--str); }
+.bar-split .diff { background: var(--rough); }
+
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; }
+.words h3 { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+.words dl { margin: 0; display: grid; gap: 8px; }
+.words dt { font: 500 15px/1.3 var(--prose); }
+.words dd { margin: 0 0 4px; color: var(--muted); font-size: var(--step--1); }
+
+.short { width: 100%; border-collapse: collapse; font: 400 15px/1.5 var(--prose); }
+.short-wrap { overflow-x: auto; }
+.short td, .short th { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.short th { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.short td:first-child { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.short td:last-child { font-weight: 500; }
+
+.lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.lessons li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.lessons .q { font: 400 15px/1.5 var(--prose); }
+.lessons .q span { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.lessons .a { font-size: var(--step--1); color: var(--muted); }
+.lessons .a strong { color: var(--ink); font-weight: 600; }
+
+.files { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-width: 0; }
+.file { font: 500 12px/1 var(--mono); padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.file[aria-selected="true"] { background: var(--code-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+#out-pane .pane-head { flex-wrap: nowrap; }
+#out-pane .pane-head > span { flex: none; }
+.tall { max-height: 520px; overflow: auto; }
+
+@media (max-width: 900px) {
+  .proof { grid-template-columns: minmax(0, 1fr); }
+  .lessons li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="index.html">Ess<span>.</span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Ess</a>
+      <a href="examples.html">Examples</a>
+      <a href="eng.html" aria-current="page">Eng</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Eng 0.1 · Ess's spoken cousin</p>
+      <h1>Plain English with <em>one reading.</em></h1>
+      <p class="lede">Eng says what Ess says, in sentences you could read aloud. The verb carries the certainty: <strong>must</strong> is a rule, a plain command is a step, <strong>should</strong> is a hint, and <strong>choose</strong> leaves a decision open. A short list of reserved words always means one thing.</p>
+      <div class="cta">
+        <a class="btn primary" href="#compare">Compare with Ess</a>
+        <a class="btn" href="#proof">See the blind test</a>
+      </div>
+    </div>
+    <div class="pane" id="hero-pane">
+      <div class="pane-head">
+        <span>slugify.eng</span>
+        <div class="lens" role="group" aria-label="Show only one kind of sentence">
+          <button class="chip must" data-lens="must" aria-pressed="false"><b>!</b>must</button>
+          <button class="chip" data-lens="step" aria-pressed="false"><b>·</b>command</button>
+          <button class="chip rough" data-lens="rough" aria-pressed="false"><b>~</b>should</button>
+          <button class="chip open" data-lens="open" aria-pressed="false"><b>?</b>choose</button>
+          <button class="chip note" data-lens="note" aria-pressed="false"><b>( )</b>note</button>
+        </div>
+      </div>
+      <pre class="code eng" id="hero-code"></pre>
+    </div>
+  </div>
+
+  <section id="verbs">
+    <div class="col">
+      <h2>The verb carries the certainty</h2>
+      <p class="sub">Ess marks how sure a line is with a symbol. Eng uses the words people already use for that. Each sentence states one rule, so its verb describes the whole rule.</p>
+    </div>
+    <div class="ladder-wrap">
+      <table class="ladder">
+        <thead><tr><th>Ess</th><th>Write in Eng</th><th>Example</th><th>The interpreter</th></tr></thead>
+        <tbody>
+          <tr><td class="mk must">!</td><td><strong>must</strong>, <strong>never</strong>, <strong>always</strong></td><td class="say"><span class="m-must">Memory use <span class="mk must">must</span> stay constant.</span></td><td>satisfies it exactly and tests it</td></tr>
+          <tr><td style="color:var(--muted)">·</td><td>a plain command</td><td class="say">Lowercase it.</td><td>does it, choosing how</td></tr>
+          <tr><td class="mk rough">~</td><td><strong>should</strong>, <strong>ideally</strong>, <strong>about</strong></td><td class="say">Fold accents, <span class="m-rough"><span class="mk rough">ideally</span> through unicode normalization.</span></td><td>may do better, and reports it if behavior changes</td></tr>
+          <tr><td class="mk open">?</td><td><strong>choose</strong>, <strong>either … or …</strong></td><td class="say"><span class="m-open"><span class="mk open">Choose</span> whether combined flags like -lw are allowed.</span></td><td>decides, and reports the decision</td></tr>
+          <tr><td class="mk note">#</td><td><em>(parentheses)</em></td><td class="say"><span class="m-note">(A directory opens fine but fails on read.)</span></td><td>treats it as context, never a rule</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="col">
+      <h2>Same program, two spellings</h2>
+      <p class="sub">The Eng examples say what their Ess versions say, sentence for sentence. They come out about the same length. Eng spends its words on grammar where Ess uses symbols.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Programs">
+      <button class="tab" role="tab" data-ex="slugify" aria-selected="true">slugify <small>Python</small></button>
+      <button class="tab" role="tab" data-ex="wc" aria-selected="false">wc <small>Go</small></button>
+    </div>
+    <div class="bench">
+      <div class="pane"><div class="pane-head"><span id="ess-name"></span><span>Ess</span></div><pre class="code tall" id="ess-code"></pre><div class="wc-foot"><span>words</span><span id="ess-count"></span></div></div>
+      <div class="pane"><div class="pane-head"><span id="eng-name"></span><span>Eng</span></div><pre class="code eng tall" id="eng-code"></pre><div class="wc-foot"><span>words</span><span id="eng-count"></span></div></div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="col">
+      <h2>Built blind, then compared</h2>
+      <p class="sub">Each Eng file went to a model that saw only the Eng interpreter prompt and that one file. Its code was then run side by side with the code built from the Ess version.</p>
+    </div>
+    <div class="proof">
+      <div class="card">
+        <div class="big">50,000 <small>random titles through both slugify functions</small></div>
+        <div class="bar-split" aria-hidden="true"><span class="same" style="width:100%"></span></div>
+        <p><strong>Identical results</strong>, refusals included, across ascii, accents, <code>ß</code>, <code>Ø</code>, dashes and <code>İ</code>. They differ only on Unicode compatibility characters like <code>²</code>, <code>ﬁ</code> and full-width letters: the Ess build folds them, the Eng build separates on them. Neither source says which, so the gap is in both languages.</p>
+        <p>14 tests pass in the Eng build.</p>
+      </div>
+      <div class="card">
+        <div class="big">9 of 10 <small>wc runs with identical output and exit code</small></div>
+        <div class="bar-split" aria-hidden="true"><span class="same" style="width:90%"></span><span class="diff" style="width:10%"></span></div>
+        <p>Single and multiple files, <code>-l</code>, <code>-w -c</code>, 200 KB of random bytes, a missing file, a directory and stdin all match. On an unknown flag both print the usage line and exit 2; <strong>the Ess build also prints Go's own warning first</strong>.</p>
+        <p>16 tests pass in the Eng build.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="words">
+    <div class="col">
+      <h2>Reserved words</h2>
+      <p class="sub">These always mean exactly one thing. Everything else is ordinary English, read the way a careful colleague would.</p>
+    </div>
+    <div class="words">
+      <div><h3>Defining</h3><dl>
+        <dt>X means Y.</dt><dd>From then on, X is exactly Y.</dd>
+        <dt>To slugify a title:</dt><dd>Starts a procedure. Indented sentences are its steps, in order.</dd>
+        <dt>it · gives back</dt><dd>The value being worked on · the result.</dd>
+        <dt>refuse with ValueError</dt><dd>Fail with that error, the target's way.</dd>
+      </dl></div>
+      <div><h3>Counting</h3><dl>
+        <dt>at most · at least</dt><dd>≤ and ≥.</dd>
+        <dt>fewer than · more than</dt><dd>Strict.</dd>
+        <dt>between A and B</dt><dd>Inclusive at both ends.</dd>
+        <dt>up to 5 tries</dt><dd>Five in total, counting the first.</dd>
+      </dl></div>
+      <div><h3>Time and order</h3><dl>
+        <dt>before · after</dt><dd>Strictly. <em>By</em> means at or before.</dd>
+        <dt>each</dt><dd>Every item, one at a time, in order.</dd>
+        <dt>in order</dt><dd>Keeping the original order.</dd>
+      </dl></div>
+      <div><h3>Logic and proof</h3><dl>
+        <dt>unless · only if</dt><dd><em>If not</em> · <em>never unless</em>.</dd>
+        <dt>or · either … or …</dt><dd>One or both · exactly one.</dd>
+        <dt>For example, A gives B.</dt><dd>A test.</dd>
+        <dt>For any title, …</dt><dd>A property, tested over many inputs.</dd>
+      </dl></div>
+    </div>
+  </section>
+
+  <section id="short">
+    <div class="col">
+      <h2>Cut until one more cut adds a reading</h2>
+      <p class="sub">The goal is the fewest words that still leave one way to build the program. Stop cutting when the sentence would start to allow a second reading.</p>
+    </div>
+    <div class="short-wrap">
+      <table class="short">
+        <thead><tr><th>Instead of</th><th>Write</th></tr></thead>
+        <tbody>
+          <tr><td>It is required that the result is not empty.</td><td>It must not be empty.</td></tr>
+          <tr><td>In the event that the file cannot be read, an error should be raised.</td><td>Refuse with ReadError if the file can't be read.</td></tr>
+          <tr><td>Retry the request 5 times.</td><td>Try up to 5 times.</td></tr>
+          <tr><td>Expired links should not work.</td><td>Expired links must be refused.</td></tr>
+          <tr><td>Format the number nicely.</td><td>Show 2 decimal places.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <div class="col">
+      <h2>What the first blind run taught us</h2>
+      <p class="sub">Sentences the interpreters had to stop and think about. Each one is a candidate change for v0.2.</p>
+    </div>
+    <ul class="lessons">
+      <li><div class="q"><span>slugify.eng</span>(é becomes e.)</div><div class="a">Read as an example, but parentheses are never rules. <strong>Examples belong in <em>For example</em> sentences.</strong></div></li>
+      <li><div class="q"><span>slugify.eng</span>with a maximum length of 60 unless given … the maximum</div><div class="a">The parameter's name came from guessing. <strong>Name inputs once and reuse the exact words.</strong></div></li>
+      <li><div class="q"><span>slugify.eng</span>If it is longer than the maximum, cut it to the maximum and trim again.</div><div class="a">Read literally, it clashes with the next sentence's <em>must never end mid-word</em>. <strong>Say "to at most the maximum".</strong></div></li>
+      <li><div class="q"><span>slugify.eng</span>Any other character that isn't ascii must separate words.</div><div class="a"><em>Other</em> than what? <strong>Avoid words that point backwards without naming what they mean.</strong></div></li>
+      <li><div class="q"><span>wc.eng</span>A line means a newline character; a last line without one isn't counted.</div><div class="a">A definition and a consequence share one sentence. <strong>A definition should be a single clause.</strong></div></li>
+      <li><div class="q"><span>wc.eng</span>An unknown flag must print the usage line …</div><div class="a"><em>The usage line</em> was never defined. <strong>Define a term before relying on it, even an obvious one.</strong></div></li>
+      <li><div class="q"><span>wc.eng</span>Numbers must be right-aligned to the width of the widest one printed.</div><div class="a">Does the total count? One width for every column, or one each? <strong>Say which values the rule ranges over.</strong></div></li>
+    </ul>
+  </section>
+
+  <section id="built">
+    <div class="col">
+      <h2>What the interpreter built</h2>
+      <p class="sub">The blind lowerings, with their reports. Each report ends with the interpreter's own notes on the sentences it found unclear.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Lowered programs">
+      <button class="tab ltab" role="tab" data-ex="slugify" aria-selected="true">slugify <small>→ Python</small></button>
+      <button class="tab ltab" role="tab" data-ex="wc" aria-selected="false">wc <small>→ Go</small></button>
+    </div>
+    <div class="pane" id="out-pane">
+      <div class="pane-head"><div class="files" role="tablist" id="files" aria-label="Files"></div><span id="out-lang"></span></div>
+      <pre class="code tall" id="out-code"></pre>
+    </div>
+  </section>
+
+  <footer style="margin-top:48px">
+    <span>Eng and Ess are part of <strong>essentials</strong>, a protocol for recursive source reduction.</span>
+    <span>Spec and prompt live in <code>eng/</code></span>
+  </footer>
+</div>
+
+<script type="application/json" id="data">/*ENG*/[]</script>
+<script src="highlight.js"></script>
+<script>
+(() => {
+  const { essLine, engLine, codeLine, render } = window.EssHL;
+  const EX = Object.fromEntries(JSON.parse(document.getElementById("data").textContent).map(e => [e.name, e]));
+  const words = s => (s.match(/\S+/g) || []).length;
+
+  // hero: the slugify procedure, with a certainty lens
+  const slugLines = EX.slugify.eng.split("\n");
+  const from = slugLines.findIndex(l => l.startsWith("To slugify"));
+  render(document.getElementById("hero-code"), slugLines.slice(from, from + 11).join("\n"), engLine);
+  const heroPane = document.getElementById("hero-pane");
+  heroPane.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+    const on = chip.getAttribute("aria-pressed") !== "true";
+    heroPane.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+    chip.setAttribute("aria-pressed", String(on));
+    if (on) heroPane.dataset.lens = chip.dataset.lens; else delete heroPane.dataset.lens;
+  }));
+
+  // compare
+  function compare(name) {
+    const e = EX[name];
+    document.querySelectorAll(".tab:not(.ltab)").forEach(t => t.setAttribute("aria-selected", String(t.dataset.ex === name)));
+    document.getElementById("ess-name").textContent = name + ".ess";
+    document.getElementById("eng-name").textContent = name + ".eng";
+    render(document.getElementById("ess-code"), e.ess.replace(/\n$/, ""), essLine);
+    render(document.getElementById("eng-code"), e.eng.replace(/\n$/, ""), engLine);
+    document.getElementById("ess-count").textContent = words(e.ess);
+    document.getElementById("eng-count").textContent = words(e.eng);
+  }
+  document.querySelectorAll(".tab:not(.ltab)").forEach(t => t.addEventListener("click", () => compare(t.dataset.ex)));
+  compare("slugify");
+
+  // lowered files
+  const LANGNAME = { go: "Go", py: "Python", txt: "Text" };
+  function lowered(name) {
+    const e = EX[name];
+    document.querySelectorAll(".ltab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.ex === name)));
+    const tabs = document.getElementById("files");
+    tabs.innerHTML = e.files.map((f, i) => `<button class="file" role="tab" data-i="${i}" aria-selected="false">${f.path.split("/").pop()}</button>`).join("");
+    const show = i => {
+      tabs.querySelectorAll(".file").forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+      const f = e.files[i], pre = document.getElementById("out-code");
+      render(pre, f.text.replace(/\n$/, ""), l => codeLine(l, f.lang));
+      pre.scrollTop = 0;
+      document.getElementById("out-lang").textContent = LANGNAME[f.lang] || "";
+    };
+    tabs.querySelectorAll(".file").forEach(b => b.addEventListener("click", () => show(+b.dataset.i)));
+    show(0);
+  }
+  document.querySelectorAll(".ltab").forEach(t => t.addEventListener("click", () => lowered(t.dataset.ex)));
+  lowered("slugify");
+})();
+</script>
+</body>
+</html>

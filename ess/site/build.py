@@ -13,6 +13,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent
 EXAMPLES = SITE.parent / "examples"
 LOWERED = EXAMPLES / "lowered"
+ENG = SITE.parent.parent / "eng" / "examples"
 
 LANG = {".go": "go", ".ts": "ts", ".py": "py", ".json": "json", ".rs": "rs", ".ess": "ess", ".md": "txt", ".mod": "txt"}
 
@@ -54,11 +55,23 @@ def build() -> None:
             "ess": (EXAMPLES / f"{name}.ess").read_text(),
             "files": [{"path": f, "lang": LANG.get(Path(f).suffix, "txt"), "text": (LOWERED / f).read_text()} for f in files],
         })
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    for page in ("index", "examples"):
-        html = inline((SITE / f"{page}.template.html").read_text()).replace("/*DATA*/[]", payload)
+    eng = [{
+        "name": name,
+        "ess": (EXAMPLES / f"{name}.ess").read_text(),
+        "eng": (ENG / f"{name}.eng").read_text(),
+        "files": [{"path": str(f.relative_to(ENG / "lowered")), "lang": LANG.get(f.suffix, "txt"), "text": f.read_text()}
+                  for f in sorted((ENG / "lowered" / name).iterdir(), key=lambda f: (f.suffix == ".md", "test" in f.name, f.name))
+                  if f.is_file()],
+    } for name in ("slugify", "wc")]
+    for page in ("index", "examples", "eng"):
+        html = inline((SITE / f"{page}.template.html").read_text())
+        html = html.replace("/*DATA*/[]", embed(data)).replace("/*ENG*/[]", embed(eng))
         (SITE / f"{page}.html").write_text(html)
         print(f"wrote {SITE / page}.html")
+
+
+def embed(value) -> str:
+    return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
 
 
 def inline(html: str) -> str:

@@ -29,4 +29,5 @@ A short list of reserved words (*means*, *at most*, *up to*, *before*, *each*, *
 - [`SPEC.md`](SPEC.md): the language (v0.1), with open questions for v0.2.
 - [`INTERPRETER.md`](INTERPRETER.md): the system prompt for an LLM interpreter. `python ess/tools/ess.py lower file.eng` uses it automatically.
 - [`examples/`](examples): `slugify.eng` and `wc.eng`, the same programs as the Ess examples, sentence for sentence, so the two can be compared.
-- [`examples/lowered/`](examples/lowered): blind lowerings of both, with their reports.
+- [`examples/lowered/`](examples/lowered): blind lowerings of both, with their reports. Both match the code built from the Ess versions: slugify on 50,000 random titles (apart from Unicode compatibility characters, which neither source pins down), wc on stdout, stderr and exit code in 9 of 10 side-by-side runs.
+- The site page `ess/site/eng.html` presents all of this.
