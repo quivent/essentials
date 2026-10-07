@@ -1,0 +1,402 @@
+[
+ {
+  "name": "rms",
+  "english": "Given some numbers, multiply each one by itself, average those squares, and return the square root of the average."
+ },
+ {
+  "name": "mean",
+  "english": "Take a list of numbers and return their total divided by how many there are."
+ },
+ {
+  "name": "median",
+  "english": "Given a list of numbers, sort it and return the middle value, or the average of the two middle values when the count is even."
+ },
+ {
+  "name": "mode",
+  "english": "Take a list of items, count how often each one appears, and return the item with the highest count."
+ },
+ {
+  "name": "variance",
+  "english": "Take a list of numbers, find their average, then return the average of the squared differences from that average."
+ },
+ {
+  "name": "std_dev",
+  "english": "Given a list of numbers, compute the mean, average the squared distances from the mean, and return the square root of that."
+ },
+ {
+  "name": "sum_of_squares",
+  "english": "Take a list of numbers and add up the square of each one."
+ },
+ {
+  "name": "product",
+  "english": "Given a list of numbers, multiply them all together, starting from 1."
+ },
+ {
+  "name": "spread",
+  "english": "Take a list of numbers and subtract the smallest from the largest."
+ },
+ {
+  "name": "normalize",
+  "english": "Given a list of numbers, rescale each one by subtracting the minimum and dividing by the difference between the maximum and minimum."
+ },
+ {
+  "name": "z_scores",
+  "english": "Take a list of numbers and, for each one, subtract the mean and divide by the population standard deviation."
+ },
+ {
+  "name": "dot",
+  "english": "Given two vectors, multiply their matching elements pairwise and add up the products."
+ },
+ {
+  "name": "magnitude",
+  "english": "Take a vector and return the square root of the sum of its squared components."
+ },
+ {
+  "name": "distance",
+  "english": "Given two points, subtract their coordinates pairwise, square the differences, add them up, and take the square root."
+ },
+ {
+  "name": "running_total",
+  "english": "Take a list of numbers and return a list where each position holds the sum of everything up to and including that element."
+ },
+ {
+  "name": "factorial",
+  "english": "Given a whole number n, multiply together every integer from 1 to n, returning 1 when n is 0."
+ },
+ {
+  "name": "fibonacci",
+  "english": "Take a number n and return the nth Fibonacci number, counting from 0 for n = 0 and 1 for n = 1."
+ },
+ {
+  "name": "is_prime",
+  "english": "Given an integer, return False if it is below 2 or has any divisor between 2 and its square root, and True otherwise."
+ },
+ {
+  "name": "gcd",
+  "english": "Take two integers and return their greatest common divisor using Euclid's algorithm."
+ },
+ {
+  "name": "lcm",
+  "english": "Given two integers, return their least common multiple by dividing their product by their greatest common divisor."
+ },
+ {
+  "name": "hypotenuse",
+  "english": "Take the two short sides of a right triangle and return the square root of the sum of their squares."
+ },
+ {
+  "name": "celsius_to_fahrenheit",
+  "english": "Given a temperature in Celsius, multiply it by 9, divide by 5, and add 32."
+ },
+ {
+  "name": "fahrenheit_to_celsius",
+  "english": "Take a Fahrenheit temperature, subtract 32, then multiply by 5 and divide by 9."
+ },
+ {
+  "name": "clamp",
+  "english": "Given a number, return 0 if it's negative, 100 if it's above 100, and the number itself otherwise."
+ },
+ {
+  "name": "round_two",
+  "english": "Take a number and round it to 2 decimal places."
+ },
+ {
+  "name": "percent_of",
+  "english": "Given two numbers a and b, divide a by b and multiply by 100."
+ },
+ {
+  "name": "average_two",
+  "english": "Take two numbers, add them, and halve the result."
+ },
+ {
+  "name": "is_even",
+  "english": "Given an integer, check whether dividing it by 2 leaves no remainder."
+ },
+ {
+  "name": "sign",
+  "english": "Take a number and return 1 if it's positive, -1 if it's negative, and 0 if it's zero."
+ },
+ {
+  "name": "sum_to_n",
+  "english": "Given n, return the sum of all whole numbers from 1 through n, using n times n plus 1, integer-divided by 2."
+ },
+ {
+  "name": "dedupe",
+  "english": "Take a list and drop repeated items, keeping the first occurrence of each in the original order."
+ },
+ {
+  "name": "flatten",
+  "english": "Given a list of lists, join all the inner lists end to end into one list."
+ },
+ {
+  "name": "reverse_list",
+  "english": "Take a list and return a new list with the items in reverse order."
+ },
+ {
+  "name": "sort_descending",
+  "english": "Given a list of numbers, return them sorted from largest to smallest."
+ },
+ {
+  "name": "top_three",
+  "english": "Take a list of numbers, sort it in descending order, and return the first 3."
+ },
+ {
+  "name": "counts",
+  "english": "Given a list of items, build a dictionary mapping each item to the number of times it occurs."
+ },
+ {
+  "name": "count_value",
+  "english": "Take a list and a value, and count how many elements are equal to that value."
+ },
+ {
+  "name": "chunks",
+  "english": "Given a list, split it into consecutive pieces of 3 items each, with the last piece holding whatever is left."
+ },
+ {
+  "name": "pairs",
+  "english": "Take two lists and pair up their elements by position into tuples, stopping at the end of the shorter list."
+ },
+ {
+  "name": "last",
+  "english": "Given a list, return its final element."
+ },
+ {
+  "name": "first",
+  "english": "Take a list and return the element at the front."
+ },
+ {
+  "name": "evens",
+  "english": "Given a list of numbers, keep only the ones that are divisible by 2."
+ },
+ {
+  "name": "positives",
+  "english": "Take a list of numbers and keep only those greater than zero."
+ },
+ {
+  "name": "sum_even_squares",
+  "english": "Given a list of numbers, pick out the even ones, square each, and add them up."
+ },
+ {
+  "name": "argmax",
+  "english": "Take a list of numbers and return the index of the largest value, preferring the earliest one on ties."
+ },
+ {
+  "name": "rotate",
+  "english": "Given a list, move its first 2 items to the end."
+ },
+ {
+  "name": "merge_sorted",
+  "english": "Take two lists, concatenate them, and return the combined list sorted in ascending order."
+ },
+ {
+  "name": "common",
+  "english": "Given two lists, keep the items of the first list that also appear in the second, in the first list's order."
+ },
+ {
+  "name": "difference",
+  "english": "Take two lists and return the items from the first one that do not appear in the second."
+ },
+ {
+  "name": "all_unique",
+  "english": "Given a list, return True if no item appears more than once, otherwise False."
+ },
+ {
+  "name": "reverse_string",
+  "english": "Take a string and return it spelled backwards."
+ },
+ {
+  "name": "is_palindrome",
+  "english": "Given a string, lowercase it and remove the spaces, then check whether it reads the same forwards and backwards."
+ },
+ {
+  "name": "count_vowels",
+  "english": "Take some text, lowercase it, and count how many of its characters are a, e, i, o, or u."
+ },
+ {
+  "name": "word_count",
+  "english": "Given a string, split it on whitespace and return how many words there are."
+ },
+ {
+  "name": "title_case",
+  "english": "Take a string, split it into words, capitalize the first letter of each word and lowercase the rest, then join them with single spaces."
+ },
+ {
+  "name": "uppercase",
+  "english": "Given a string, convert every letter to capitals."
+ },
+ {
+  "name": "slugify",
+  "english": "Take some text, lowercase it, replace every run of characters that aren't letters or digits with a single hyphen, and trim hyphens from both ends."
+ },
+ {
+  "name": "strip",
+  "english": "Given a string, remove the whitespace from its beginning and end."
+ },
+ {
+  "name": "longest_word",
+  "english": "Take a sentence, split it into words, and return the longest one, keeping the earliest if several tie, or an empty string if there are none."
+ },
+ {
+  "name": "acronym",
+  "english": "Given a phrase, take the first letter of each word, join them, and uppercase the result."
+ },
+ {
+  "name": "char_counts",
+  "english": "Take a string and return a dictionary of how many times each character appears in it."
+ },
+ {
+  "name": "is_anagram",
+  "english": "Given two strings, check whether sorting their characters gives the same result."
+ },
+ {
+  "name": "replace_word",
+  "english": "Take some text and swap every occurrence of 'cat' with 'dog'."
+ },
+ {
+  "name": "starts_with_http",
+  "english": "Given a string, check whether its first four characters are 'http'."
+ },
+ {
+  "name": "snake_case",
+  "english": "Take a camelCase name, put an underscore before every capital letter except at the very start, and lowercase the whole thing."
+ },
+ {
+  "name": "truncate",
+  "english": "Given a string, return it unchanged if it is 10 characters or fewer, otherwise keep the first 7 characters and add '...'."
+ },
+ {
+  "name": "caesar",
+  "english": "Take some text and shift every letter 3 places forward in the alphabet, wrapping around from z to a and keeping case, leaving other characters alone."
+ },
+ {
+  "name": "numbers_in_text",
+  "english": "Given a string, find every run of digits in it and return them as a list of integers."
+ },
+ {
+  "name": "emails",
+  "english": "Take some text and return a list of all the email addresses found in it."
+ },
+ {
+  "name": "reverse_words",
+  "english": "Given a sentence, split it into words, reverse their order, and join them back with single spaces."
+ },
+ {
+  "name": "invert",
+  "english": "Take a dictionary and swap its keys and values."
+ },
+ {
+  "name": "sort_by_value",
+  "english": "Given a dictionary, return a new dictionary with the same entries ordered by value from smallest to largest."
+ },
+ {
+  "name": "merge_dicts",
+  "english": "Take two dictionaries and combine them into a new one, letting the second dictionary's values win on shared keys."
+ },
+ {
+  "name": "keys",
+  "english": "Given a dictionary, return a list of its keys."
+ },
+ {
+  "name": "filter_dict",
+  "english": "Take a dictionary and keep only the entries whose value is greater than 10."
+ },
+ {
+  "name": "group_by_letter",
+  "english": "Given a list of words, group them into a dictionary keyed by first letter, with each key mapping to the list of words starting with it."
+ },
+ {
+  "name": "dict_from_lists",
+  "english": "Take a list of keys and a list of values and zip them together into a dictionary."
+ },
+ {
+  "name": "total_values",
+  "english": "Given a dictionary, add up all of its values."
+ },
+ {
+  "name": "read_text",
+  "english": "Take a file path, open the file, and return its entire contents as a string."
+ },
+ {
+  "name": "read_lines",
+  "english": "Given a path, read the file and return its lines as a list, without the line endings."
+ },
+ {
+  "name": "count_lines",
+  "english": "Take a path to a text file and return how many lines it contains."
+ },
+ {
+  "name": "write_text",
+  "english": "Given some text and a file path, write the text to that file, replacing whatever was there."
+ },
+ {
+  "name": "append_line",
+  "english": "Take a line of text and a path, and add the line plus a newline to the end of that file."
+ },
+ {
+  "name": "read_json",
+  "english": "Given a path, open the file and parse its contents as JSON."
+ },
+ {
+  "name": "write_json",
+  "english": "Take some data and a path, and save the data to that file as JSON."
+ },
+ {
+  "name": "read_csv",
+  "english": "Given a path to a CSV file, read it and return a list of rows, each row a list of strings."
+ },
+ {
+  "name": "list_dir",
+  "english": "Take a directory path and return the names of the entries inside it."
+ },
+ {
+  "name": "exists",
+  "english": "Given a path, return whether anything exists there."
+ },
+ {
+  "name": "file_size",
+  "english": "Take a file path and return the file's size in bytes."
+ },
+ {
+  "name": "reserve_memory",
+  "english": "Map an anonymous 4096-byte block of memory and return it."
+ },
+ {
+  "name": "native_window",
+  "english": "Start a macOS app, open a titled 640 by 400 window at the origin, bring it to the front, and run the event loop."
+ },
+ {
+  "name": "run_command",
+  "english": "Given a shell command string, run it through the shell and return what it prints as text."
+ },
+ {
+  "name": "env_var",
+  "english": "Look up the 'HOME' environment variable and return its value, or None if it isn't set."
+ },
+ {
+  "name": "now",
+  "english": "Return the current local date and time."
+ },
+ {
+  "name": "wait",
+  "english": "Take a number of seconds and pause for that long."
+ },
+ {
+  "name": "cpu_count",
+  "english": "Report how many CPUs this machine has."
+ },
+ {
+  "name": "fetch",
+  "english": "Given a URL, download it and return the response body decoded as text."
+ },
+ {
+  "name": "sha256",
+  "english": "Take a string, encode it as bytes, and return its SHA-256 hash as a hex string."
+ },
+ {
+  "name": "base64_encode",
+  "english": "Given a string, encode it to bytes, base64-encode that, and return the result as a string."
+ },
+ {
+  "name": "roll_die",
+  "english": "Pick a random whole number from 1 to 6, inclusive."
+ }
+]

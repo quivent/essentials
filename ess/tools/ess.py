@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Run Ess (or its English cousin, Eng) through Claude.
+"""Run Ess through Claude.
 
     ess.py lower FILE.ess [-o DIR]   write the generated files and the report into DIR
-                                     (a .eng file uses the Eng interpreter prompt instead)
-    ess.py lift FILE... [-o OUT.ess] write Ess lifted from existing code (OUT.eng, or --lang eng, for Eng)
-    ess.py check FILE.ess            list gaps and ambiguities in an Ess or Eng source
+    ess.py lift FILE... [-o OUT.ess] write Ess lifted from existing code
+    ess.py check FILE.ess            list gaps and ambiguities in an Ess source
 
 Needs `pip install anthropic` and credentials (ANTHROPIC_API_KEY, or an `ant auth login` profile).
 """
@@ -16,7 +15,7 @@ from pathlib import Path
 import anthropic
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-PROMPTS = {".ess": ROOT / "ess" / "INTERPRETER.md", ".eng": ROOT / "eng" / "INTERPRETER.md"}
+PROMPTS = {".ess": ROOT / "ess" / "INTERPRETER.md"}
 MODEL = "claude-opus-5-5"
 
 # A file in the model's answer: a line naming a path in backticks, then a fenced block.
@@ -66,24 +65,20 @@ def write_files(answer: str, out: Path) -> list[Path]:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Run Ess or Eng through Claude.")
+    p = argparse.ArgumentParser(description="Run Ess through Claude.")
     p.add_argument("mode", choices=["lower", "lift", "check"])
     p.add_argument("files", nargs="+", type=Path)
-    p.add_argument("-o", "--out", type=Path, help="lower: output directory; lift: output .ess or .eng file")
+    p.add_argument("-o", "--out", type=Path, help="lower: output directory; lift: output .ess file")
     p.add_argument("--model", default=MODEL)
     p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
-    p.add_argument("--lang", choices=["ess", "eng"], help="lift: which language to write (default ess)")
     args = p.parse_args()
 
     if args.mode != "lift" and len(args.files) != 1:
-        p.error(f"{args.mode} takes exactly one .ess or .eng file")
+        p.error(f"{args.mode} takes exactly one .ess file")
 
-    if args.mode == "lift":
-        suffix = "." + (args.lang or (args.out.suffix.lstrip(".") if args.out else "ess"))
-    else:
-        suffix = args.files[0].suffix
+    suffix = ".ess" if args.mode == "lift" else args.files[0].suffix
     if suffix not in PROMPTS:
-        p.error(f"unknown language {suffix!r}: expected .ess or .eng")
+        p.error(f"expected an .ess file, got {suffix!r}")
     answer = ask(args.mode, args.files, args.model, args.effort, PROMPTS[suffix])
 
     if args.mode == "lower":
@@ -93,7 +88,7 @@ def main() -> None:
             print(path)
         print(out / "LOWERING.md")
     elif args.mode == "lift" and args.out:
-        blocks = re.findall(r"```(?:ess|eng)?\n(.*?)^```", answer, re.M | re.S)
+        blocks = re.findall(r"```(?:ess)?\n(.*?)^```", answer, re.M | re.S)
         args.out.write_text(blocks[0] if blocks else answer)
         print(args.out)
     else:

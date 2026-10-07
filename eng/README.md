@@ -1,33 +1,35 @@
 # Eng
 
-**Eng** is plain English written so that a program can be built from it without guessing. It is the spoken cousin of [Ess](../ess): the same idea, where every rule says how sure it is, but carried by ordinary words instead of symbols.
+**Eng** is plain English that compiles to Python, deterministically. No model is involved: [`eng.js`](eng.js) translates by fixed rules, one clause at a time.
 
-```eng
-To slugify a title, with a maximum length of 60 unless given:
-  Fold accents to plain letters, ideally through unicode normalization.
-  Any other character that isn't ascii must separate words, like punctuation.
-  Lowercase it.
-  Replace each run of characters that aren't letters or digits with one hyphen.
-  Choose what happens when the first word alone is too long.
-  For example, "Héllo, World!" gives "hello-world".
+```
+Take a vector, square each element, find the mean, and take the square root of that.
+```
+```python
+def root_mean_squares(vector):
+    squares = [x ** 2 for x in vector]
+    mean = statistics.mean(squares)
+    root = math.sqrt(mean)
+    return root
 ```
 
-## The idea in one table
-
-| Write | Means |
-|---|---|
-| **must**, **never**, **always** | a hard rule, tested |
-| a plain command | do this, choose how |
-| **should**, **ideally**, **about** | a hint |
-| **choose**, **either … or …** | undecided: pick and report |
-| *(parentheses)* | a note for people |
-
-A short list of reserved words (*means*, *at most*, *up to*, *before*, *each*, *unless*, *either … or*, *For example*…) always carries one meaning. Everything else is ordinary English. A sentence is finished when it has one reading, and should be cut until removing another word would add a second.
+The first clause names the inputs, each later clause is one operation on the running value ("it"), and the last value is returned. *Render an Apple native window* and *Reserve 4096 bytes of memory from the kernel* compile the same way, to AppKit and `mmap` calls.
 
 ## Files
 
-- [`SPEC.md`](SPEC.md): the language (v0.1), with open questions for v0.2.
-- [`INTERPRETER.md`](INTERPRETER.md): the system prompt for an LLM interpreter. `python ess/tools/ess.py lower file.eng` uses it automatically.
-- [`examples/`](examples): `slugify.eng` and `wc.eng`, the same programs as the Ess examples, sentence for sentence, so the two can be compared.
-- [`examples/lowered/`](examples/lowered): blind lowerings of both, with their reports. Both match the code built from the Ess versions: slugify on 50,000 random titles (apart from Unicode compatibility characters, which neither source pins down), wc on stdout, stderr and exit code in 9 of 10 side-by-side runs.
-- The site page `ess/site/eng.html` presents all of this.
+- [`SPEC.md`](SPEC.md): how a sentence becomes code, the vocabulary, and the words given one fixed meaning.
+- [`eng.js`](eng.js): the translator. Runs in the browser and in Node (`require("./eng.js").compile(sentence)`).
+- [`corpus.py`](corpus.py): 100 Python functions, each with a reference implementation, test inputs, and three English phrasings.
+- [`verify.py`](verify.py): compiles every phrasing, runs it against the reference on the same inputs, and writes [`table.json`](table.json) and [`MAPPING.md`](MAPPING.md).
+- [`heldout.json`](heldout.json): one new phrasing per function, written by someone who hadn't seen the rules.
+
+## Where it stands
+
+```sh
+python3 eng/verify.py
+```
+
+- **300/300** corpus sentences compile and match their reference. The rules were written alongside these sentences, so this measures coverage, not generality.
+- **14/100** held-out sentences work unchanged. The misses show what to build next: nested noun phrases (*the square root of the sum of its squares*), *return …* phrasing, self-reference (*multiply each one by itself*), and sentences that describe an algorithm rather than steps.
+
+The interpreter and the full table are on the site, at `/eng`.

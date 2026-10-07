@@ -3,7 +3,8 @@
 
 style.css and highlight.js are inlined into each page, because the artifact host only loads
 stylesheets from Google Fonts. examples.html also embeds every file in ess/examples, so the page
-always shows what the repo holds.
+always shows what the repo holds; eng.html embeds eng/eng.js (the translator) and eng/table.json
+(run eng/verify.py first).
 
     python3 ess/site/build.py
 
@@ -16,7 +17,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent
 EXAMPLES = SITE.parent / "examples"
 LOWERED = EXAMPLES / "lowered"
-ENG = SITE.parent.parent / "eng" / "examples"
+ENG_DIR = SITE.parent.parent / "eng"
 PUBLIC = SITE.parent.parent / "public"  # what Vercel (or any static host) serves
 
 STANDALONE_HEAD = """<!doctype html>
@@ -75,18 +76,11 @@ def build() -> None:
             "ess": (EXAMPLES / f"{name}.ess").read_text(),
             "files": [{"path": f, "lang": LANG.get(Path(f).suffix, "txt"), "text": (LOWERED / f).read_text()} for f in files],
         })
-    eng = [{
-        "name": name,
-        "ess": (EXAMPLES / f"{name}.ess").read_text(),
-        "eng": (ENG / f"{name}.eng").read_text(),
-        "files": [{"path": str(f.relative_to(ENG / "lowered")), "lang": LANG.get(f.suffix, "txt"), "text": f.read_text()}
-                  for f in sorted((ENG / "lowered" / name).iterdir(), key=lambda f: (f.suffix == ".md", "test" in f.name, f.name))
-                  if f.is_file()],
-    } for name in ("slugify", "wc")]
+    eng_table = json.loads((ENG_DIR / "table.json").read_text())
     PUBLIC.mkdir(exist_ok=True)
     for page in ("index", "examples", "eng"):
         html = inline((SITE / f"{page}.template.html").read_text())
-        html = html.replace("/*DATA*/[]", embed(data)).replace("/*ENG*/[]", embed(eng))
+        html = html.replace("/*DATA*/[]", embed(data)).replace("/*TABLE*/[]", embed(eng_table))
         (SITE / f"{page}.html").write_text(html)
         # The claude.ai host wraps index.html in a document skeleton; a plain web host does not.
         if html.lstrip().startswith("<!doctype"):
@@ -105,8 +99,12 @@ def embed(value) -> str:
 def inline(html: str) -> str:
     css = (SITE / "style.css").read_text()
     js = (SITE / "highlight.js").read_text()
+    eng = (ENG_DIR / "eng.js").read_text()
     for tag, body in (('<link rel="stylesheet" href="style.css">', f"<style>\n{css}</style>"),
-                      ('<script src="highlight.js"></script>', f"<script>\n{js}</script>")):
+                      ('<script src="highlight.js"></script>', f"<script>\n{js}</script>"),
+                      ('<script src="eng.js"></script>', f"<script>\n{eng}</script>")):
+        if tag == '<script src="eng.js"></script>' and tag not in html:
+            continue
         assert tag in html, tag
         html = html.replace(tag, body)
     return html
