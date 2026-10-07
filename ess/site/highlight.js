@@ -73,8 +73,8 @@ const KW = {
 function codeLine(line, lang) {
   const kw = new Set(KW[lang]);
   if (lang === "txt") return /^#|^\*\*/.test(line) ? `<span class="kw">${esc(line)}</span>` : esc(line);
-  const cm = { py: "#", sh: "#", json: "(?!)" }[lang] || "\\/\\/";
-  const re = new RegExp(`(${cm}.*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b(\\d[\\d_*]*)\\b|\\b([A-Za-z_]+)\\b`, "g");
+  const cm = { py: "#", sh: "#", json: "(?!)" }[lang] || "\\/\\/|\\/\\*|^\\s*\\*(?!\\w)";
+  const re = new RegExp(`((?:${cm}).*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b(\\d[\\d_*]*)\\b|\\b([A-Za-z_]+)\\b`, "g");
   let out = "", last = 0, m;
   while ((m = re.exec(line))) {
     out += esc(line.slice(last, m.index));
