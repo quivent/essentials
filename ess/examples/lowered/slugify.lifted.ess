@@ -1,0 +1,26 @@
+target python
+use stdlib only
+
+term slug: one or more runs of [a-z0-9] joined by single "-", nothing else
+  ! exported as compiled pattern `SLUG = [a-z0-9]+(-[a-z0-9]+)*`; tests fullmatch results against it
+
+fn slugify(title: text, max_len: int = 60) -> text
+  fold title to ascii: NFKD-decompose, then drop every char with no ascii form
+    ? chars with no decomposition (ß, Ø, —, …) vanish rather than becoming a separator: "straße" -> "strae", "a—b" -> "ab"; looks accidental
+  lowercase; replace each run of chars outside [a-z0-9] with one "-"; trim "-" from both ends
+  if longer than max_len:
+    cut to max_len chars
+    if the cut splits a word and the cut contains a "-", back up to the last "-"   # prefer whole words
+    otherwise keep the hard cut (a single over-long word is chopped)
+    trim "-" from both ends
+  ! fail ValueError "nothing to slugify" if the result is empty
+  ? max_len is not validated: 0 always fails, a negative value slices from the end; probably should be `! max_len >= 1`
+  eg "Héllo, World!" -> "hello-world"
+  eg "  --Already--slugged--  " -> "already-slugged"
+  eg "C'est déjà l'été" -> "c-est-deja-l-ete"
+  eg "a" * 70 -> "a" * 60
+  eg "quick brown fox", max_len: 12 -> "quick-brown"
+  eg "!!!" fails ValueError
+  invariant ! for any title that does not fail, the result is a slug
+  invariant ! slugify(slugify(t)) == slugify(t)
+  invariant length of result <= max_len
