@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ess Examples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Layout: a sticky catalog on the left, one example open at a time on the right; collapses to a scrolling chip row on phones. */
+html { color-scheme: light; }
+body { margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.bar nav a[aria-current="page"] { color: var(--ink); }
+
+.intro { padding-block: 56px 36px; }
+.intro h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); margin-bottom: 16px; }
+.intro .sub { margin-bottom: 0; }
+
+.shelf { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; border-top: 1px solid var(--line); padding-top: 32px; }
+.catalog { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 24px; }
+.group h2 { font: 600 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 8px; }
+.group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 9px 10px; color: var(--ink); cursor: pointer; font: inherit; }
+.item:hover { background: var(--surface); }
+.item[aria-current="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.item .nm { font: 500 15px/1.2 var(--mono); }
+.item .tg { font: 400 12px/1.2 var(--body); color: var(--muted); white-space: nowrap; }
+
+.detail { min-width: 0; }
+.d-head { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 14px; }
+.d-head h2 { font-family: var(--mono); font-weight: 600; font-size: clamp(1.75rem, 3.5vw, 2.5rem); letter-spacing: -.02em; margin: 0; font-variation-settings: normal; }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--mono); padding: 7px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.status.blind i, .status.reference i { background: var(--str); }
+.status.source i { background: transparent; border: 1.5px dashed var(--open); }
+.blurb { color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 60ch; margin: 0 0 20px; }
+.uses { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.use { font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.use b { font-weight: 600; margin-left: 5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.use.must { color: var(--must); } .use.rough { color: var(--rough); } .use.open { color: var(--open); }
+
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.stack > * { min-width: 0; }
+.files { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+.file { font: 500 12px/1 var(--mono); padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.file[aria-selected="true"] { background: var(--code-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.tall { max-height: 560px; overflow: auto; }
+.empty { border: 1.5px dashed var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 12px; }
+.empty h3 { margin: 0; }
+.empty p { margin: 0; color: var(--muted); font-size: var(--step--1); max-width: 60ch; }
+.empty .cmdline code { flex: 1 1 0; min-width: 0; }
+.empty .cmdline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.empty code { font-size: 13px; background: var(--code-bg); border: 1px solid var(--line); padding: 8px 10px; border-radius: 6px; overflow-x: auto; max-width: 100%; white-space: nowrap; }
+.legend { font-size: var(--step--1); color: var(--muted); margin: 32px 0 0; }
+
+@media (max-width: 900px) {
+  .shelf { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .catalog { position: static; display: flex; gap: 16px; overflow-x: auto; padding-bottom: 6px; }
+  .group { flex: none; }
+  .group ul { display: flex; }
+  .item { grid-template-columns: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="index.html">Ess<span>.</span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Overview</a>
+      <a href="examples.html" aria-current="page">Examples</a>
+    </nav>
+  </header>
+
+  <div class="intro col">
+    <p class="eyebrow">Ess 0.2 · examples</p>
+    <h1>Examples</h1>
+    <p class="sub">Seven programs, from a one-function utility to a web service. Three have been lowered into real code with passing tests; four are sources you can lower yourself. Every file here is taken straight from <code>ess/examples</code>.</p>
+  </div>
+
+  <div class="shelf">
+    <nav class="catalog" id="catalog" aria-label="Examples"></nav>
+    <article class="detail" id="detail" aria-live="polite">
+      <div class="d-head">
+        <h2 id="d-name"></h2>
+        <span class="status" id="d-status"><i></i><span></span></span>
+      </div>
+      <p class="blurb" id="d-blurb"></p>
+      <div class="uses" id="d-uses" aria-label="Constructs used"></div>
+      <div class="stack">
+        <div class="pane" id="ess-pane">
+          <div class="pane-head">
+            <span id="ess-file"></span>
+            <div class="lens" role="group" aria-label="Show only one kind of line">
+              <button class="chip must" data-lens="must" aria-pressed="false"><b>!</b>must</button>
+              <button class="chip" data-lens="step" aria-pressed="false"><b>·</b>step</button>
+              <button class="chip rough" data-lens="rough" aria-pressed="false"><b>~</b>roughly</button>
+              <button class="chip open" data-lens="open" aria-pressed="false"><b>?</b>open</button>
+              <button class="chip note" data-lens="note" aria-pressed="false"><b>#</b>note</button>
+            </div>
+          </div>
+          <pre class="code tall" id="ess-code"></pre>
+        </div>
+        <div class="pane" id="out-pane">
+          <div class="pane-head"><div class="files" role="tablist" id="files" aria-label="Lowered files"></div><span id="out-lang"></span></div>
+          <pre class="code tall" id="out-code"></pre>
+        </div>
+        <div class="empty" id="not-lowered">
+          <h3>Not lowered yet</h3>
+          <p>This source hasn't been through an interpreter. Lower it yourself with the bundled tool, then read the report: every decision you want to keep becomes a <span class="mk must">!</span> or an <code style="padding:0 .3em;white-space:normal">eg</code> in the source.</p>
+          <div class="cmdline"><code id="cmd"></code><button class="btn" id="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <p class="legend">Blind means a model lowered the file from the interpreter prompt alone, without seeing the spec or any other output.</p>
+
+  <footer style="margin-top:48px">
+    <span>Ess is part of <strong>essentials</strong>, a protocol for recursive source reduction.</span>
+    <a href="index.html">Back to the overview</a>
+  </footer>
+</div>
+
+<script type="application/json" id="data">/*DATA*/[]</script>
+<script src="highlight.js"></script>
+<script>
+(() => {
+  const { essLine, codeLine, render } = window.EssHL;
+  const EX = JSON.parse(document.getElementById("data").textContent);
+  const STATUS = {
+    blind: ["blind", "Lowered blind · tests pass"],
+    reference: ["reference", "Reference lowering · tests pass"],
+    source: ["source", "Source only"],
+  };
+  const GROUPS = [["blind", "Lowered blind"], ["reference", "Reference"], ["source", "Source only"]];
+
+  const cat = document.getElementById("catalog");
+  cat.innerHTML = GROUPS.map(([s, title]) => `
+    <div class="group"><h2>${title}</h2><ul>${EX.filter(e => e.status === s).map(e =>
+      `<li><button class="item" data-ex="${e.name}"><span class="nm">${e.name}</span><span class="tg">${e.target}</span></button></li>`).join("")}</ul></div>`).join("");
+
+  // count the constructs an example uses
+  function uses(src, html) {
+    const kws = ["term", "shape", "fn", "on", "when", "test", "invariant", "eg"];
+    const counts = Object.fromEntries(kws.map(k => [k, 0]));
+    for (const line of src.split("\n")) {
+      const w = line.trim().split(/[\s(]/)[0];
+      if (w in counts) counts[w]++;
+    }
+    if (/\|>/.test(src)) counts["|>"] = (src.match(/\|>/g) || []).length;
+    const marks = { must: "!", rough: "~", open: "?" };
+    const chips = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `<span class="use">${k}<b>${n}</b></span>`);
+    for (const [k, g] of Object.entries(marks)) {
+      const n = (html.match(new RegExp(`class="mk ${k}"`, "g")) || []).length;
+      if (n) chips.push(`<span class="use ${k}">${g}<b>${n}</b></span>`);
+    }
+    return chips.join("");
+  }
+
+  const essPane = document.getElementById("ess-pane");
+  essPane.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+    const on = chip.getAttribute("aria-pressed") !== "true";
+    essPane.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+    chip.setAttribute("aria-pressed", String(on));
+    if (on) essPane.dataset.lens = chip.dataset.lens; else delete essPane.dataset.lens;
+  }));
+
+  const LANGNAME = { go: "Go", ts: "TypeScript", py: "Python", json: "JSON", rs: "Rust", ess: "Ess", txt: "Text" };
+  function showFile(e, i) {
+    const f = e.files[i];
+    document.querySelectorAll("#files .file").forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+    const pre = document.getElementById("out-code");
+    render(pre, f.text.replace(/\n$/, ""), f.lang === "ess" ? essLine : l => codeLine(l, f.lang));
+    pre.scrollTop = 0;
+    document.getElementById("out-lang").textContent = LANGNAME[f.lang] || "";
+  }
+
+  function show(name) {
+    const e = EX.find(x => x.name === name) || EX[0];
+    document.querySelectorAll(".item").forEach(b => b.setAttribute("aria-current", String(b.dataset.ex === e.name)));
+    document.getElementById("d-name").textContent = e.name + ".ess";
+    const [cls, label] = STATUS[e.status];
+    const st = document.getElementById("d-status");
+    st.className = "status " + cls; st.lastElementChild.textContent = label;
+    document.getElementById("d-blurb").textContent = e.blurb;
+    document.getElementById("ess-file").textContent = `${e.name}.ess · ${e.target}`;
+    const essPre = document.getElementById("ess-code");
+    render(essPre, e.ess.replace(/\n$/, ""), essLine);
+    essPre.scrollTop = 0;
+    document.getElementById("d-uses").innerHTML = uses(e.ess, essPre.innerHTML);
+
+    const lowered = e.files.length > 0;
+    document.getElementById("out-pane").hidden = !lowered;
+    document.getElementById("not-lowered").hidden = lowered;
+    if (lowered) {
+      document.getElementById("files").innerHTML = e.files.map((f, i) =>
+        `<button class="file" role="tab" data-i="${i}" aria-selected="false">${f.path.split("/").slice(-2).join("/").replace(/^(wc|shortener)\//, "")}</button>`).join("");
+      document.querySelectorAll("#files .file").forEach(b => b.addEventListener("click", () => showFile(e, +b.dataset.i)));
+      showFile(e, 0);
+    } else {
+      document.getElementById("cmd").textContent = `python ess/tools/ess.py lower ess/examples/${e.name}.ess -o out/${e.name}`;
+    }
+    if (location.hash.slice(1) !== e.name) history.replaceState(null, "", "#" + e.name);
+  }
+
+  cat.addEventListener("click", ev => {
+    const b = ev.target.closest(".item");
+    if (!b) return;
+    show(b.dataset.ex);
+    if (matchMedia("(max-width: 900px)").matches) document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", () => {
+    const text = document.getElementById("cmd").textContent;
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("cmd"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      copy.textContent = "Selected"; setTimeout(() => (copy.textContent = "Copy"), 1600);
+    };
+    try { navigator.clipboard.writeText(text).then(() => { copy.textContent = "Copied"; setTimeout(() => (copy.textContent = "Copy"), 1600); }, fallback); }
+    catch (err) { fallback(); }
+  });
+
+  show(location.hash.slice(1) || "wc");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+ess 0.2
+target go 1.23
+use stdlib only
+
+term token bucket = a counter that refills at a steady rate up to a fixed capacity
+
+shape Limiter
+  capacity: int ! > 0
+  refill_per_second: num ! > 0
+  tokens: num = capacity
+  last: time = now
+
+fn allow(l: Limiter, cost?: int = 1) -> bool
+  ! safe to call from many goroutines at once ~ a mutex is fine
+  refill: add elapsed seconds × refill_per_second, capped at capacity, then set last to now
+  if tokens >= cost: take cost tokens, give true
+  else give false ! and take nothing
+  ? clock source: time.Now | an injected func() time.Time
+
+  eg fresh limiter (capacity 3), 3 calls in the same instant -> true, true, true
+  eg fresh limiter (capacity 3), 4th call in the same instant -> false
+  eg (empty limiter, refill 2/s, after 0.5s) -> true once, then false
+
+invariant for any sequence of calls: 0 <= tokens <= capacity
+test bursts do not exceed capacity
+  start a limiter with capacity 10 and refill 1/s
+  call allow 1000 times from 50 goroutines in the same instant
+  ! exactly 10 calls returned true

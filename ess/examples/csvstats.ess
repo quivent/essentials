@@ -1,0 +1,21 @@
+ess 0.2
+target python 3.12
+use stdlib only
+
+term numeric column = a column where every non-empty cell parses as a number
+
+on cli `csvstats <file> [--column NAME]…`
+  read the csv |> keep numeric columns |> keep only the named --column ones, if any given |> summarize each
+  print one row per column: name, count, mean, min, max ! numbers to 2 decimal places
+  fail UsageError "no numeric columns" if nothing is left to summarize ! UsageError exits with code 2
+  ! an unknown --column name fails UsageError, naming the column
+
+fn summarize(values: list of num) -> (count: int, mean: num, min: num, max: num)
+  ! empty cells are skipped, not counted as zero
+  eg [1, 2, 3, 4] -> (4, 2.5, 1, 4)
+  eg [5] -> (1, 5, 5, 5)
+
+test mixed columns
+  a csv with columns "name" (text), "age" (numbers) and "score" (numbers, one cell empty)
+  ! output has rows for age and score only
+  ! score's count is one less than age's

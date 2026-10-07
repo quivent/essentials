@@ -2,228 +2,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-/* Layout: a single reading column (~68ch) that widens to a two-pane bench for the code demos; certainty marks are the only ornament. */
-:root {
-  --bg: #F1F2F4;
-  --surface: #FFFFFF;
-  --code-bg: #F8F9FB;
-  --ink: #15171C;
-  --muted: #5B6170;
-  --line: #D8DBE2;
-  --must: #1D4ED8;
-  --rough: #A86A12;
-  --open: #7C3AED;
-  --str: #0F766E;
-  --hl: rgba(29, 78, 216, .09);
-  --hl-strong: rgba(29, 78, 216, .16);
-
-  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-  --step--1: .875rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: 1.75rem;
-  --step-3: clamp(2rem, 4vw, 2.75rem);
-  --step-4: clamp(2.75rem, 8.5vw, 6rem);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0E1014; --surface: #151920; --code-bg: #11141A; --ink: #E6E8ED; --muted: #99A0AD; --line: #282D37;
-    --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
-    --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0E1014; --surface: #151920; --code-bg: #11141A; --ink: #E6E8ED; --muted: #99A0AD; --line: #282D37;
-  --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
-  --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 var(--step-0)/1.6 var(--body);
-  padding-inline: 20px;
-  padding-block: 0 64px;
-}
-.wrap { max-width: 1120px; margin-inline: auto; }
-.col { max-width: 68ch; }
-a { color: var(--must); text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--must); outline-offset: 2px; border-radius: 3px; }
-code, pre, kbd { font-family: var(--mono); }
-p code, li code, td code { font-size: .9em; background: var(--code-bg); border: 1px solid var(--line); padding: 0 .3em; border-radius: 4px; }
-
-/* marks */
-.m-must { text-decoration: underline solid var(--must) 2px; text-underline-offset: 4px; }
-.m-rough { text-decoration: underline wavy var(--rough) 1.5px; text-underline-offset: 4px; }
-.m-open { text-decoration: underline dashed var(--open) 2px; text-underline-offset: 4px; }
-.m-note { color: var(--muted); font-style: italic; }
-.mk { font-weight: 600; }
-.mk.must { color: var(--must); } .mk.rough { color: var(--rough); } .mk.open { color: var(--open); } .mk.note { color: var(--muted); }
-
-/* top bar */
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.brand { font: 700 var(--step-1)/1 var(--display); letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
-.brand span { color: var(--must); }
-.bar nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: var(--step--1); }
-.bar nav a { color: var(--muted); text-decoration: none; }
-.bar nav a:hover { color: var(--ink); }
-
-/* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 72px 56px; }
-.eyebrow { font: 500 var(--step--1)/1.2 var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 20px; }
-h1 { font: 700 var(--step-4)/.98 var(--display); font-variation-settings: "wdth" 82; letter-spacing: -.035em; margin: 0 0 28px; text-wrap: balance; }
-.sure { display: inline-block; white-space: nowrap; }
-.sure .glyph { display: inline-block; width: .55em; text-align: center; color: var(--must); transition: color .4s; }
-.sure .word { text-decoration: underline solid var(--must) .07em; text-underline-offset: .12em; transition: text-decoration-color .4s; }
-.sure[data-m="rough"] .glyph { color: var(--rough); }
-.sure[data-m="rough"] .word { text-decoration: underline wavy var(--rough) .05em; }
-.sure[data-m="open"] .glyph { color: var(--open); }
-.sure[data-m="open"] .word { text-decoration: underline dashed var(--open) .06em; }
-.lede { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
-.lede strong { color: var(--ink); font-weight: 500; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--step--1)/1 var(--body); padding: 12px 18px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; }
-.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn:hover { border-color: var(--muted); }
-
-/* code panes */
-.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
-.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--muted); flex-wrap: wrap; }
-.code { margin: 0; padding: 14px 0; overflow-x: auto; background: var(--code-bg); font: 400 13px/1.7 var(--mono); tab-size: 4; }
-.code .ln { display: block; padding-inline: 16px; white-space: pre; min-height: 1.7em; transition: background .15s, opacity .2s; }
-.code .ln.hl { background: var(--hl-strong); box-shadow: inset 3px 0 0 var(--must); }
-.code .ln.src { background: var(--hl); }
-.code .ln[data-map] { cursor: pointer; }
-.kw { font-weight: 600; }
-.str { color: var(--str); }
-.cm { color: var(--muted); font-style: italic; }
-.num { color: var(--rough); }
-
-/* lens */
-.lens { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
-.chip b { font-weight: 700; margin-right: 4px; }
-.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
-.chip.must b { color: var(--must); } .chip.rough b { color: var(--rough); } .chip.open b { color: var(--open); } .chip.note b { color: var(--muted); }
-[data-lens] .seg { transition: opacity .2s; }
-[data-lens="must"] .seg:not(.s-must),
-[data-lens="step"] .seg:not(.s-step),
-[data-lens="rough"] .seg:not(.s-rough),
-[data-lens="open"] .seg:not(.s-open),
-[data-lens="note"] .seg:not(.s-note) { opacity: .22; }
-
-/* sections */
-section { padding-block: 72px; border-top: 1px solid var(--line); }
-h2 { font: 700 var(--step-3)/1.05 var(--display); font-variation-settings: "wdth" 88; letter-spacing: -.025em; margin: 0 0 16px; text-wrap: balance; }
-h3 { font: 600 var(--step-1)/1.25 var(--display); margin: 0 0 8px; }
-.sub { color: var(--muted); font-size: var(--step-1); line-height: 1.5; margin: 0 0 40px; max-width: 60ch; }
-
-/* spectrum */
-.spectrum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .8fr); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
-.spec { padding: 22px 20px 24px; border-right: 1px solid var(--line); min-width: 0; }
-.spec:last-child { border-right: 0; background: var(--code-bg); }
-.spec .sym { font: 600 2.75rem/1 var(--mono); margin-bottom: 14px; height: 2.75rem; }
-.spec .sym.step { color: var(--muted); font-size: 1rem; display: flex; align-items: center; letter-spacing: .1em; }
-.spec h3 { margin-bottom: 6px; }
-.spec p { margin: 0 0 12px; font-size: var(--step--1); color: var(--muted); }
-.spec .eg { font: 400 12.5px/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
-.scale { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font: 500 12px/1.3 var(--mono); color: var(--muted); max-width: calc(100% * 4 / 4.8); }
-.scale span:nth-child(2) { flex: 1; border-top: 1px dashed var(--line); margin-top: .65em; }
-.prec { margin-top: 28px; font-size: var(--step--1); color: var(--muted); }
-.prec code { font-size: 13px; }
-
-/* anatomy */
-.anatomy { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 36px 28px 28px; overflow-x: auto; }
-.anat-line { font: 400 clamp(15px, 2.2vw, 22px)/1.4 var(--mono); white-space: nowrap; display: flex; gap: 0; }
-.anat-line > span { display: inline-flex; flex-direction: column; gap: 14px; }
-.anat-line .t { white-space: pre; padding-bottom: 6px; }
-.anat-line .lab { font: 500 12px/1.35 var(--body); color: var(--muted); white-space: normal; max-width: 22ch; padding-right: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
-.anat-line .lab b { display: block; color: var(--ink); font-weight: 600; }
-.rule { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-.rule p { margin: 0; color: var(--muted); font-size: var(--step--1); }
-.rule p strong { color: var(--ink); font-weight: 600; }
-
-/* bench */
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; flex-wrap: wrap; }
-.tab { font: 500 var(--step--1)/1 var(--body); padding: 12px 14px; border: 0; background: none; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-.tab small { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
-.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-.hint { font-size: var(--step--1); color: var(--muted); margin: 12px 0 0; min-height: 1.6em; }
-.hint .testtag { color: var(--str); font-weight: 500; }
-.report { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.rep { border-top: 2px solid var(--ink); padding-top: 12px; min-width: 0; }
-.rep h4 { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px; color: var(--muted); }
-.rep ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: var(--step--1); }
-.rep li code { white-space: normal; }
-
-/* altitude */
-.alt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
-.alt-ctl label { display: block; font: 500 var(--step--1)/1.3 var(--body); margin-bottom: 10px; }
-.alt-ctl input[type=range] { width: 100%; accent-color: var(--ink); }
-.ticks { display: flex; justify-content: space-between; font: 500 12px/1 var(--mono); color: var(--muted); margin-top: 6px; }
-.meter { margin-top: 28px; }
-.meter .row { display: grid; grid-template-columns: 9ch minmax(0, 1fr) 4ch; gap: 10px; align-items: center; font: 500 12px/1 var(--mono); color: var(--muted); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
-.meter .track { height: 8px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
-.meter .fill { height: 100%; background: var(--ink); transition: width .35s ease; }
-.alt-ctl p { color: var(--muted); font-size: var(--step--1); margin: 20px 0 0; }
-
-/* evidence */
-.ev { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
-.ev-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.ev th, .ev td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.ev th { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.ev tr:last-child td { border-bottom: 0; }
-.ev td:nth-child(3) { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pill { display: inline-block; font: 600 11px/1 var(--mono); padding: 4px 7px; border-radius: 99px; border: 1px solid currentColor; color: var(--str); }
-.loop { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-.stage { padding: 20px 24px 20px 0; position: relative; min-width: 0; }
-.stage + .stage { padding-left: 24px; border-left: 1px solid var(--line); }
-.stage .verb { font: 600 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
-.stage p { margin: 0; font-size: var(--step--1); color: var(--muted); }
-.stage p strong { color: var(--ink); font-weight: 600; }
-.fixed { margin-top: 24px; font: 500 var(--step-1)/1.4 var(--display); max-width: 48ch; }
-
-/* run */
-.run { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-.cmd { position: relative; }
-.cmd .btn { position: absolute; top: 8px; right: 8px; padding: 7px 10px; font-size: 12px; }
-.ref { font: 400 13px/1.9 var(--mono); }
-.ref-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 18px; }
-.ref-grid dt { font-weight: 600; }
-.ref-grid dd { margin: 0; color: var(--muted); font-family: var(--body); font-size: var(--step--1); line-height: 1.9; }
-
-footer { border-top: 1px solid var(--line); padding-top: 28px; color: var(--muted); font-size: var(--step--1); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-@media (max-width: 900px) {
-  .hero, .bench, .alt, .run { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding-block: 48px 40px; gap: 36px; }
-  .spectrum { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .spec { border-bottom: 1px solid var(--line); }
-  .spec:nth-child(2n) { border-right: 0; }
-  .spec:last-child { grid-column: 1 / -1; border-bottom: 0; }
-  .scale { display: none; }
-  .report, .loop { grid-template-columns: minmax(0, 1fr); }
-  .stage + .stage { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-  section { padding-block: 56px; }
-}
-@media (max-width: 520px) {
-  body { padding-inline: 16px; }
-  .spectrum { grid-template-columns: minmax(0, 1fr); }
-  .spec { border-right: 0; }
-  .bar nav { gap: 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 
 <div class="wrap">
   <header class="bar">
@@ -234,6 +13,7 @@ footer { border-top: 1px solid var(--line); padding-top: 28px; color: var(--mute
       <a href="#altitude">Altitude</a>
       <a href="#evidence">Evidence</a>
       <a href="#run">Run it</a>
+      <a href="examples.html"><strong>Examples</strong></a>
     </nav>
   </header>
 
@@ -244,7 +24,7 @@ footer { border-top: 1px solid var(--line); padding-top: 28px; color: var(--mute
       <p class="lede">Write it like notes. Every line carries a mark for <strong>what must hold</strong>, <strong>what's only a hint</strong>, and <strong>what's still open</strong>. A model can then turn it into real code without guessing, and tell you what it decided.</p>
       <div class="cta">
         <a class="btn primary" href="#lowering">See it lowered</a>
-        <a class="btn" href="#run">Run it yourself</a>
+        <a class="btn" href="examples.html">Browse examples</a>
       </div>
     </div>
     <div class="pane" id="hero-pane">
@@ -432,97 +212,12 @@ footer { border-top: 1px solid var(--line); padding-top: 28px; color: var(--mute
   </footer>
 </div>
 
+<script src="highlight.js"></script>
 <script>
 (() => {
   const BT = "`";
   const tick = s => s.replaceAll("ˋ", BT);
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-  /* ---------- Ess highlighter: splits each line into marked segments ---------- */
-  const ESS_KW = new Set("ess target use style term shape fn on module test invariant eg let each if else when is give fail try recover".split(" "));
-  function essTokens(text, atStart) {
-    let out = "";
-    const re = /"[^"]*"|`[^`]*`|[A-Za-z_]+|[^"`A-Za-z_]+/g;
-    let m, first = atStart;
-    while ((m = re.exec(text))) {
-      const t = m[0];
-      if (t[0] === '"' || t[0] === "`") out += `<span class="str">${esc(t)}</span>`;
-      else if (/^[A-Za-z_]+$/.test(t) && first && ESS_KW.has(t)) out += `<span class="kw">${t}</span>`;
-      else out += esc(t);
-      if (/\S/.test(t)) first = false;
-    }
-    return out;
-  }
-  function essLine(line) {
-    const indent = line.match(/^\s*/)[0];
-    let body = line.slice(indent.length);
-    // split off the note (# outside strings)
-    let note = "";
-    let inStr = false, q = "";
-    for (let i = 0; i < body.length; i++) {
-      const c = body[i];
-      if (inStr) { if (c === q) inStr = false; continue; }
-      if (c === '"' || c === "`") { inStr = true; q = c; continue; }
-      if (c === "#" && (i === 0 || body[i - 1] === " ")) { note = body.slice(i); body = body.slice(0, i); break; }
-    }
-    // split on standalone markers
-    const parts = [];
-    let kind = "step", buf = "", start = true;
-    inStr = false;
-    for (let i = 0; i < body.length; i++) {
-      const c = body[i];
-      if (inStr) { buf += c; if (c === q) inStr = false; continue; }
-      if (c === '"' || c === "`") { inStr = true; q = c; buf += c; continue; }
-      const standalone = (i === 0 || body[i - 1] === " ") && (i + 1 === body.length || body[i + 1] === " ");
-      if (standalone && (c === "!" || c === "~" || c === "?")) {
-        if (buf) parts.push([kind, buf]);
-        kind = c === "!" ? "must" : c === "~" ? "rough" : "open";
-        parts.push([kind, null, c]);
-        buf = "";
-        continue;
-      }
-      buf += c;
-    }
-    if (buf) parts.push([kind, buf]);
-    let html = esc(indent), firstText = true;
-    for (const [k, t, mark] of parts) {
-      if (mark) { html += `<span class="seg s-${k}"><span class="mk ${k}">${mark}</span></span>`; continue; }
-      const lead = t.match(/^\s*/)[0], trail = t.match(/\s*$/)[0];
-      const core = t.slice(lead.length, t.length - trail.length || undefined);
-      const cls = k === "step" ? "" : ` m-${k}`;
-      html += esc(lead) + (core ? `<span class="seg s-${k}${cls}">${essTokens(core, firstText && k === "step")}</span>` : "") + esc(trail);
-      if (core) firstText = false;
-    }
-    if (note) html += `<span class="seg s-note m-note">${esc(note)}</span>`;
-    return html;
-  }
-
-  /* ---------- target-language highlighter ---------- */
-  const KW = {
-    py: "def return if not and or in import from raise for while class None True False with as".split(" "),
-    go: "func return if else for range switch case var const type package import nil true false".split(" "),
-    ts: "function const let return if throw new for continue export import type interface undefined true false".split(" "),
-    sh: "pip python".split(" "),
-  };
-  function codeLine(line, lang) {
-    const kw = new Set(KW[lang]);
-    const cm = lang === "py" || lang === "sh" ? "#" : "//";
-    const re = new RegExp(`(${cm === "#" ? "#" : "\\/\\/"}.*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b(\\d[\\d_*]*)\\b|\\b([A-Za-z_]+)\\b`, "g");
-    let out = "", last = 0, m;
-    while ((m = re.exec(line))) {
-      out += esc(line.slice(last, m.index));
-      if (m[1]) out += `<span class="cm">${esc(m[1])}</span>`;
-      else if (m[2]) out += `<span class="str">${esc(m[2])}</span>`;
-      else if (m[3]) out += `<span class="num">${esc(m[3])}</span>`;
-      else out += kw.has(m[4]) ? `<span class="kw">${m[4]}</span>` : esc(m[4]);
-      last = re.lastIndex;
-    }
-    return out + esc(line.slice(last));
-  }
-
-  function render(pre, src, fn) {
-    pre.innerHTML = src.split("\n").map((l, i) => `<span class="ln" data-i="${i}">${fn(l)}</span>`).join("");
-  }
+  const { esc, essLine, codeLine, render } = window.EssHL;
 
   /* ---------- sources (from the repository) ---------- */
   const SLUG_ESS = String.raw`ess 0.2
