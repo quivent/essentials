@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Build examples.html from the files in ess/examples, so the page always shows what the repo holds.
+"""Build the site pages from their templates.
 
-    python3 ess/site/build_examples.py
+style.css and highlight.js are inlined into each page, because the artifact host only loads
+stylesheets from Google Fonts. examples.html also embeds every file in ess/examples, so the page
+always shows what the repo holds.
+
+    python3 ess/site/build.py
 """
 import json
 from pathlib import Path
@@ -51,9 +55,20 @@ def build() -> None:
             "files": [{"path": f, "lang": LANG.get(Path(f).suffix, "txt"), "text": (LOWERED / f).read_text()} for f in files],
         })
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    html = (SITE / "examples.template.html").read_text().replace("/*DATA*/[]", payload)
-    (SITE / "examples.html").write_text(html)
-    print(f"wrote {SITE / 'examples.html'} ({len(data)} examples)")
+    for page in ("index", "examples"):
+        html = inline((SITE / f"{page}.template.html").read_text()).replace("/*DATA*/[]", payload)
+        (SITE / f"{page}.html").write_text(html)
+        print(f"wrote {SITE / page}.html")
+
+
+def inline(html: str) -> str:
+    css = (SITE / "style.css").read_text()
+    js = (SITE / "highlight.js").read_text()
+    for tag, body in (('<link rel="stylesheet" href="style.css">', f"<style>\n{css}</style>"),
+                      ('<script src="highlight.js"></script>', f"<script>\n{js}</script>")):
+        assert tag in html, tag
+        html = html.replace(tag, body)
+    return html
 
 
 if __name__ == "__main__":
