@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: a single reading column (~68ch) that widens to a two-pane bench for the code demos; certainty marks are the only ornament. */
+:root {
+  --bg: #F1F2F4;
+  --surface: #FFFFFF;
+  --code-bg: #F8F9FB;
+  --ink: #15171C;
+  --muted: #5B6170;
+  --line: #D8DBE2;
+  --must: #1D4ED8;
+  --rough: #A86A12;
+  --open: #7C3AED;
+  --str: #0F766E;
+  --hl: rgba(29, 78, 216, .09);
+  --hl-strong: rgba(29, 78, 216, .16);
+
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --step--1: .875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2rem, 4vw, 2.75rem);
+  --step-4: clamp(2.75rem, 8.5vw, 6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1014; --surface: #151920; --code-bg: #11141A; --ink: #E6E8ED; --muted: #99A0AD; --line: #282D37;
+    --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
+    --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1014; --surface: #151920; --code-bg: #11141A; --ink: #E6E8ED; --muted: #99A0AD; --line: #282D37;
+  --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
+  --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--step-0)/1.6 var(--body);
+  padding-inline: 20px;
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1120px; margin-inline: auto; }
+.col { max-width: 68ch; }
+a { color: var(--must); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--must); outline-offset: 2px; border-radius: 3px; }
+code, pre, kbd { font-family: var(--mono); }
+p code, li code, td code { font-size: .9em; background: var(--code-bg); border: 1px solid var(--line); padding: 0 .3em; border-radius: 4px; }
+
+/* marks */
+.m-must { text-decoration: underline solid var(--must) 2px; text-underline-offset: 4px; }
+.m-rough { text-decoration: underline wavy var(--rough) 1.5px; text-underline-offset: 4px; }
+.m-open { text-decoration: underline dashed var(--open) 2px; text-underline-offset: 4px; }
+.m-note { color: var(--muted); font-style: italic; }
+.mk { font-weight: 600; }
+.mk.must { color: var(--must); } .mk.rough { color: var(--rough); } .mk.open { color: var(--open); } .mk.note { color: var(--muted); }
+
+/* top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { font: 700 var(--step-1)/1 var(--display); letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.brand span { color: var(--must); }
+.bar nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: var(--step--1); }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 72px 56px; }
+.eyebrow { font: 500 var(--step--1)/1.2 var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 20px; }
+h1 { font: 700 var(--step-4)/.98 var(--display); font-variation-settings: "wdth" 82; letter-spacing: -.035em; margin: 0 0 28px; text-wrap: balance; }
+.sure { display: inline-block; white-space: nowrap; }
+.sure .glyph { display: inline-block; width: .55em; text-align: center; color: var(--must); transition: color .4s; }
+.sure .word { text-decoration: underline solid var(--must) .07em; text-underline-offset: .12em; transition: text-decoration-color .4s; }
+.sure[data-m="rough"] .glyph { color: var(--rough); }
+.sure[data-m="rough"] .word { text-decoration: underline wavy var(--rough) .05em; }
+.sure[data-m="open"] .glyph { color: var(--open); }
+.sure[data-m="open"] .word { text-decoration: underline dashed var(--open) .06em; }
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
+.lede strong { color: var(--ink); font-weight: 500; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--step--1)/1 var(--body); padding: 12px 18px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:hover { border-color: var(--muted); }
+
+/* code panes */
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--muted); flex-wrap: wrap; }
+.code { margin: 0; padding: 14px 0; overflow-x: auto; background: var(--code-bg); font: 400 13px/1.7 var(--mono); tab-size: 4; }
+.code .ln { display: block; padding-inline: 16px; white-space: pre; min-height: 1.7em; transition: background .15s, opacity .2s; }
+.code .ln.hl { background: var(--hl-strong); box-shadow: inset 3px 0 0 var(--must); }
+.code .ln.src { background: var(--hl); }
+.code .ln[data-map] { cursor: pointer; }
+.kw { font-weight: 600; }
+.str { color: var(--str); }
+.cm { color: var(--muted); font-style: italic; }
+.num { color: var(--rough); }
+
+/* lens */
+.lens { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.chip b { font-weight: 700; margin-right: 4px; }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.chip.must b { color: var(--must); } .chip.rough b { color: var(--rough); } .chip.open b { color: var(--open); } .chip.note b { color: var(--muted); }
+[data-lens] .seg { transition: opacity .2s; }
+[data-lens="must"] .seg:not(.s-must),
+[data-lens="step"] .seg:not(.s-step),
+[data-lens="rough"] .seg:not(.s-rough),
+[data-lens="open"] .seg:not(.s-open),
+[data-lens="note"] .seg:not(.s-note) { opacity: .22; }
+
+/* sections */
+section { padding-block: 72px; border-top: 1px solid var(--line); }
+h2 { font: 700 var(--step-3)/1.05 var(--display); font-variation-settings: "wdth" 88; letter-spacing: -.025em; margin: 0 0 16px; text-wrap: balance; }
+h3 { font: 600 var(--step-1)/1.25 var(--display); margin: 0 0 8px; }
+.sub { color: var(--muted); font-size: var(--step-1); line-height: 1.5; margin: 0 0 40px; max-width: 60ch; }
+
+/* spectrum */
+.spectrum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .8fr); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.spec { padding: 22px 20px 24px; border-right: 1px solid var(--line); min-width: 0; }
+.spec:last-child { border-right: 0; background: var(--code-bg); }
+.spec .sym { font: 600 2.75rem/1 var(--mono); margin-bottom: 14px; height: 2.75rem; }
+.spec .sym.step { color: var(--muted); font-size: 1rem; display: flex; align-items: center; letter-spacing: .1em; }
+.spec h3 { margin-bottom: 6px; }
+.spec p { margin: 0 0 12px; font-size: var(--step--1); color: var(--muted); }
+.spec .eg { font: 400 12.5px/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.scale { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font: 500 12px/1.3 var(--mono); color: var(--muted); max-width: calc(100% * 4 / 4.8); }
+.scale span:nth-child(2) { flex: 1; border-top: 1px dashed var(--line); margin-top: .65em; }
+.prec { margin-top: 28px; font-size: var(--step--1); color: var(--muted); }
+.prec code { font-size: 13px; }
+
+/* anatomy */
+.anatomy { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 36px 28px 28px; overflow-x: auto; }
+.anat-line { font: 400 clamp(15px, 2.2vw, 22px)/1.4 var(--mono); white-space: nowrap; display: flex; gap: 0; }
+.anat-line > span { display: inline-flex; flex-direction: column; gap: 14px; }
+.anat-line .t { white-space: pre; padding-bottom: 6px; }
+.anat-line .lab { font: 500 12px/1.35 var(--body); color: var(--muted); white-space: normal; max-width: 22ch; padding-right: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
+.anat-line .lab b { display: block; color: var(--ink); font-weight: 600; }
+.rule { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.rule p { margin: 0; color: var(--muted); font-size: var(--step--1); }
+.rule p strong { color: var(--ink); font-weight: 600; }
+
+/* bench */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; flex-wrap: wrap; }
+.tab { font: 500 var(--step--1)/1 var(--body); padding: 12px 14px; border: 0; background: none; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tab small { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.hint { font-size: var(--step--1); color: var(--muted); margin: 12px 0 0; min-height: 1.6em; }
+.hint .testtag { color: var(--str); font-weight: 500; }
+.report { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rep { border-top: 2px solid var(--ink); padding-top: 12px; min-width: 0; }
+.rep h4 { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px; color: var(--muted); }
+.rep ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: var(--step--1); }
+.rep li code { white-space: normal; }
+
+/* altitude */
+.alt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
+.alt-ctl label { display: block; font: 500 var(--step--1)/1.3 var(--body); margin-bottom: 10px; }
+.alt-ctl input[type=range] { width: 100%; accent-color: var(--ink); }
+.ticks { display: flex; justify-content: space-between; font: 500 12px/1 var(--mono); color: var(--muted); margin-top: 6px; }
+.meter { margin-top: 28px; }
+.meter .row { display: grid; grid-template-columns: 9ch minmax(0, 1fr) 4ch; gap: 10px; align-items: center; font: 500 12px/1 var(--mono); color: var(--muted); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.meter .track { height: 8px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.meter .fill { height: 100%; background: var(--ink); transition: width .35s ease; }
+.alt-ctl p { color: var(--muted); font-size: var(--step--1); margin: 20px 0 0; }
+
+/* evidence */
+.ev { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.ev-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.ev th, .ev td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ev th { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ev tr:last-child td { border-bottom: 0; }
+.ev td:nth-child(3) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font: 600 11px/1 var(--mono); padding: 4px 7px; border-radius: 99px; border: 1px solid currentColor; color: var(--str); }
+.loop { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.stage { padding: 20px 24px 20px 0; position: relative; min-width: 0; }
+.stage + .stage { padding-left: 24px; border-left: 1px solid var(--line); }
+.stage .verb { font: 600 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+.stage p { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.stage p strong { color: var(--ink); font-weight: 600; }
+.fixed { margin-top: 24px; font: 500 var(--step-1)/1.4 var(--display); max-width: 48ch; }
+
+/* run */
+.run { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.cmd { position: relative; }
+.cmd .btn { position: absolute; top: 8px; right: 8px; padding: 7px 10px; font-size: 12px; }
+.ref { font: 400 13px/1.9 var(--mono); }
+.ref-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 18px; }
+.ref-grid dt { font-weight: 600; }
+.ref-grid dd { margin: 0; color: var(--muted); font-family: var(--body); font-size: var(--step--1); line-height: 1.9; }
+
+footer { border-top: 1px solid var(--line); padding-top: 28px; color: var(--muted); font-size: var(--step--1); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero, .bench, .alt, .run { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 48px 40px; gap: 36px; }
+  .spectrum { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .spec { border-bottom: 1px solid var(--line); }
+  .spec:nth-child(2n) { border-right: 0; }
+  .spec:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .scale { display: none; }
+  .report, .loop { grid-template-columns: minmax(0, 1fr); }
+  .stage + .stage { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  section { padding-block: 56px; }
+}
+@media (max-width: 520px) {
+  body { padding-inline: 16px; }
+  .spectrum { grid-template-columns: minmax(0, 1fr); }
+  .spec { border-right: 0; }
+  .bar nav { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+<style>
+/* Layout: the Ess site's column and bench, with Eng sources set in a serif so the two languages read differently at a glance. */
+html { color-scheme: light; }
+body { margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); --prose: "IBM Plex Serif", Georgia, serif; }
+[hidden] { display: none !important; }
+.bar nav a[aria-current="page"] { color: var(--ink); }
+
+.code.eng { font: 400 14.5px/1.75 var(--prose); }
+.code.eng .kw { font-weight: 500; }
+.code.eng .str { font-family: var(--mono); font-size: 13px; }
+.code.eng .ln { white-space: pre-wrap; padding-left: calc(16px + 2ch); text-indent: -2ch; }
+
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
+.hero h1 em { font-family: var(--prose); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+
+.ladder { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.ladder-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.ladder th, .ladder td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ladder th { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ladder tr:last-child td { border-bottom: 0; }
+.ladder td:first-child { font: 600 1.25rem/1 var(--mono); width: 3.5em; }
+.ladder .say { font-family: var(--prose); font-size: 15px; }
+.ladder .ess { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+.wc-foot { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; min-width: 0; display: grid; gap: 14px; align-content: start; }
+.card .big { font: 700 clamp(2rem, 4vw, 2.75rem)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.card .big small { font: 500 var(--step--1)/1.3 var(--body); color: var(--muted); letter-spacing: 0; display: block; margin-top: 8px; }
+.card p { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.card p strong { color: var(--ink); font-weight: 600; }
+.bar-split { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--code-bg); border: 1px solid var(--line); }
+.bar-split span { display: block; height: 100%; }
+.bar-split .same { background: var(--str); }
+.bar-split .diff { background: var(--rough); }
+
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; }
+.words h3 { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+.words dl { margin: 0; display: grid; gap: 8px; }
+.words dt { font: 500 15px/1.3 var(--prose); }
+.words dd { margin: 0 0 4px; color: var(--muted); font-size: var(--step--1); }
+
+.short { width: 100%; border-collapse: collapse; font: 400 15px/1.5 var(--prose); }
+.short-wrap { overflow-x: auto; }
+.short td, .short th { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.short th { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.short td:first-child { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.short td:last-child { font-weight: 500; }
+
+.lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.lessons li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.lessons .q { font: 400 15px/1.5 var(--prose); }
+.lessons .q span { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.lessons .a { font-size: var(--step--1); color: var(--muted); }
+.lessons .a strong { color: var(--ink); font-weight: 600; }
+
+.files { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-width: 0; }
+.file { font: 500 12px/1 var(--mono); padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.file[aria-selected="true"] { background: var(--code-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+#out-pane .pane-head { flex-wrap: nowrap; }
+#out-pane .pane-head > span { flex: none; }
+.tall { max-height: 520px; overflow: auto; }
+
+@media (max-width: 900px) {
+  .proof { grid-template-columns: minmax(0, 1fr); }
+  .lessons li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="index.html">Ess<span>.</span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Ess</a>
+      <a href="examples.html">Examples</a>
+      <a href="eng.html" aria-current="page">Eng</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Eng 0.1 · Ess's spoken cousin</p>
+      <h1>Plain English with <em>one reading.</em></h1>
+      <p class="lede">Eng says what Ess says, in sentences you could read aloud. The verb carries the certainty: <strong>must</strong> is a rule, a plain command is a step, <strong>should</strong> is a hint, and <strong>choose</strong> leaves a decision open. A short list of reserved words always means one thing.</p>
+      <div class="cta">
+        <a class="btn primary" href="#compare">Compare with Ess</a>
+        <a class="btn" href="#proof">See the blind test</a>
+      </div>
+    </div>
+    <div class="pane" id="hero-pane">
+      <div class="pane-head">
+        <span>slugify.eng</span>
+        <div class="lens" role="group" aria-label="Show only one kind of sentence">
+          <button class="chip must" data-lens="must" aria-pressed="false"><b>!</b>must</button>
+          <button class="chip" data-lens="step" aria-pressed="false"><b>·</b>command</button>
+          <button class="chip rough" data-lens="rough" aria-pressed="false"><b>~</b>should</button>
+          <button class="chip open" data-lens="open" aria-pressed="false"><b>?</b>choose</button>
+          <button class="chip note" data-lens="note" aria-pressed="false"><b>( )</b>note</button>
+        </div>
+      </div>
+      <pre class="code eng" id="hero-code"></pre>
+    </div>
+  </div>
+
+  <section id="verbs">
+    <div class="col">
+      <h2>The verb carries the certainty</h2>
+      <p class="sub">Ess marks how sure a line is with a symbol. Eng uses the words people already use for that. Each sentence states one rule, so its verb describes the whole rule.</p>
+    </div>
+    <div class="ladder-wrap">
+      <table class="ladder">
+        <thead><tr><th>Ess</th><th>Write in Eng</th><th>Example</th><th>The interpreter</th></tr></thead>
+        <tbody>
+          <tr><td class="mk must">!</td><td><strong>must</strong>, <strong>never</strong>, <strong>always</strong></td><td class="say"><span class="m-must">Memory use <span class="mk must">must</span> stay constant.</span></td><td>satisfies it exactly and tests it</td></tr>
+          <tr><td style="color:var(--muted)">·</td><td>a plain command</td><td class="say">Lowercase it.</td><td>does it, choosing how</td></tr>
+          <tr><td class="mk rough">~</td><td><strong>should</strong>, <strong>ideally</strong>, <strong>about</strong></td><td class="say">Fold accents, <span class="m-rough"><span class="mk rough">ideally</span> through unicode normalization.</span></td><td>may do better, and reports it if behavior changes</td></tr>
+          <tr><td class="mk open">?</td><td><strong>choose</strong>, <strong>either … or …</strong></td><td class="say"><span class="m-open"><span class="mk open">Choose</span> whether combined flags like -lw are allowed.</span></td><td>decides, and reports the decision</td></tr>
+          <tr><td class="mk note">#</td><td><em>(parentheses)</em></td><td class="say"><span class="m-note">(A directory opens fine but fails on read.)</span></td><td>treats it as context, never a rule</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="col">
+      <h2>Same program, two spellings</h2>
+      <p class="sub">The Eng examples say what their Ess versions say, sentence for sentence. They come out about the same length. Eng spends its words on grammar where Ess uses symbols.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Programs">
+      <button class="tab" role="tab" data-ex="slugify" aria-selected="true">slugify <small>Python</small></button>
+      <button class="tab" role="tab" data-ex="wc" aria-selected="false">wc <small>Go</small></button>
+    </div>
+    <div class="bench">
+      <div class="pane"><div class="pane-head"><span id="ess-name"></span><span>Ess</span></div><pre class="code tall" id="ess-code"></pre><div class="wc-foot"><span>words</span><span id="ess-count"></span></div></div>
+      <div class="pane"><div class="pane-head"><span id="eng-name"></span><span>Eng</span></div><pre class="code eng tall" id="eng-code"></pre><div class="wc-foot"><span>words</span><span id="eng-count"></span></div></div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="col">
+      <h2>Built blind, then compared</h2>
+      <p class="sub">Each Eng file went to a model that saw only the Eng interpreter prompt and that one file. Its code was then run side by side with the code built from the Ess version.</p>
+    </div>
+    <div class="proof">
+      <div class="card">
+        <div class="big">50,000 <small>random titles through both slugify functions</small></div>
+        <div class="bar-split" aria-hidden="true"><span class="same" style="width:100%"></span></div>
+        <p><strong>Identical results</strong>, refusals included, across ascii, accents, <code>ß</code>, <code>Ø</code>, dashes and <code>İ</code>. They differ only on Unicode compatibility characters like <code>²</code>, <code>ﬁ</code> and full-width letters: the Ess build folds them, the Eng build separates on them. Neither source says which, so the gap is in both languages.</p>
+        <p>14 tests pass in the Eng build.</p>
+      </div>
+      <div class="card">
+        <div class="big">9 of 10 <small>wc runs with identical output and exit code</small></div>
+        <div class="bar-split" aria-hidden="true"><span class="same" style="width:90%"></span><span class="diff" style="width:10%"></span></div>
+        <p>Single and multiple files, <code>-l</code>, <code>-w -c</code>, 200 KB of random bytes, a missing file, a directory and stdin all match. On an unknown flag both print the usage line and exit 2; <strong>the Ess build also prints Go's own warning first</strong>.</p>
+        <p>16 tests pass in the Eng build.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="words">
+    <div class="col">
+      <h2>Reserved words</h2>
+      <p class="sub">These always mean exactly one thing. Everything else is ordinary English, read the way a careful colleague would.</p>
+    </div>
+    <div class="words">
+      <div><h3>Defining</h3><dl>
+        <dt>X means Y.</dt><dd>From then on, X is exactly Y.</dd>
+        <dt>To slugify a title:</dt><dd>Starts a procedure. Indented sentences are its steps, in order.</dd>
+        <dt>it · gives back</dt><dd>The value being worked on · the result.</dd>
+        <dt>refuse with ValueError</dt><dd>Fail with that error, the target's way.</dd>
+      </dl></div>
+      <div><h3>Counting</h3><dl>
+        <dt>at most · at least</dt><dd>≤ and ≥.</dd>
+        <dt>fewer than · more than</dt><dd>Strict.</dd>
+        <dt>between A and B</dt><dd>Inclusive at both ends.</dd>
+        <dt>up to 5 tries</dt><dd>Five in total, counting the first.</dd>
+      </dl></div>
+      <div><h3>Time and order</h3><dl>
+        <dt>before · after</dt><dd>Strictly. <em>By</em> means at or before.</dd>
+        <dt>each</dt><dd>Every item, one at a time, in order.</dd>
+        <dt>in order</dt><dd>Keeping the original order.</dd>
+      </dl></div>
+      <div><h3>Logic and proof</h3><dl>
+        <dt>unless · only if</dt><dd><em>If not</em> · <em>never unless</em>.</dd>
+        <dt>or · either … or …</dt><dd>One or both · exactly one.</dd>
+        <dt>For example, A gives B.</dt><dd>A test.</dd>
+        <dt>For any title, …</dt><dd>A property, tested over many inputs.</dd>
+      </dl></div>
+    </div>
+  </section>
+
+  <section id="short">
+    <div class="col">
+      <h2>Cut until one more cut adds a reading</h2>
+      <p class="sub">The goal is the fewest words that still leave one way to build the program. Stop cutting when the sentence would start to allow a second reading.</p>
+    </div>
+    <div class="short-wrap">
+      <table class="short">
+        <thead><tr><th>Instead of</th><th>Write</th></tr></thead>
+        <tbody>
+          <tr><td>It is required that the result is not empty.</td><td>It must not be empty.</td></tr>
+          <tr><td>In the event that the file cannot be read, an error should be raised.</td><td>Refuse with ReadError if the file can't be read.</td></tr>
+          <tr><td>Retry the request 5 times.</td><td>Try up to 5 times.</td></tr>
+          <tr><td>Expired links should not work.</td><td>Expired links must be refused.</td></tr>
+          <tr><td>Format the number nicely.</td><td>Show 2 decimal places.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <div class="col">
+      <h2>What the first blind run taught us</h2>
+      <p class="sub">Sentences the interpreters had to stop and think about. Each one is a candidate change for v0.2.</p>
+    </div>
+    <ul class="lessons">
+      <li><div class="q"><span>slugify.eng</span>(é becomes e.)</div><div class="a">Read as an example, but parentheses are never rules. <strong>Examples belong in <em>For example</em> sentences.</strong></div></li>
+      <li><div class="q"><span>slugify.eng</span>with a maximum length of 60 unless given … the maximum</div><div class="a">The parameter's name came from guessing. <strong>Name inputs once and reuse the exact words.</strong></div></li>
+      <li><div class="q"><span>slugify.eng</span>If it is longer than the maximum, cut it to the maximum and trim again.</div><div class="a">Read literally, it clashes with the next sentence's <em>must never end mid-word</em>. <strong>Say "to at most the maximum".</strong></div></li>
+      <li><div class="q"><span>slugify.eng</span>Any other character that isn't ascii must separate words.</div><div class="a"><em>Other</em> than what? <strong>Avoid words that point backwards without naming what they mean.</strong></div></li>
+      <li><div class="q"><span>wc.eng</span>A line means a newline character; a last line without one isn't counted.</div><div class="a">A definition and a consequence share one sentence. <strong>A definition should be a single clause.</strong></div></li>
+      <li><div class="q"><span>wc.eng</span>An unknown flag must print the usage line …</div><div class="a"><em>The usage line</em> was never defined. <strong>Define a term before relying on it, even an obvious one.</strong></div></li>
+      <li><div class="q"><span>wc.eng</span>Numbers must be right-aligned to the width of the widest one printed.</div><div class="a">Does the total count? One width for every column, or one each? <strong>Say which values the rule ranges over.</strong></div></li>
+    </ul>
+  </section>
+
+  <section id="built">
+    <div class="col">
+      <h2>What the interpreter built</h2>
+      <p class="sub">The blind lowerings, with their reports. Each report ends with the interpreter's own notes on the sentences it found unclear.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Lowered programs">
+      <button class="tab ltab" role="tab" data-ex="slugify" aria-selected="true">slugify <small>→ Python</small></button>
+      <button class="tab ltab" role="tab" data-ex="wc" aria-selected="false">wc <small>→ Go</small></button>
+    </div>
+    <div class="pane" id="out-pane">
+      <div class="pane-head"><div class="files" role="tablist" id="files" aria-label="Files"></div><span id="out-lang"></span></div>
+      <pre class="code tall" id="out-code"></pre>
+    </div>
+  </section>
+
+  <footer style="margin-top:48px">
+    <span>Eng and Ess are part of <strong>essentials</strong>, a protocol for recursive source reduction.</span>
+    <span>Spec and prompt live in <code>eng/</code></span>
+  </footer>
+</div>
+
+<script type="application/json" id="data">[{"name": "slugify", "ess": "ess 0.2\ntarget python 3.12\nuse stdlib only\nstyle one small function, type hints\n\nterm Slug = lowercase ascii words joined by \"-\", matching [a-z0-9]+(-[a-z0-9]+)*\n\nfn slugify(title: text, max_len?: int = 60) -> Slug\n  fail ValueError \"max_len must be at least 1\" if max_len < 1\n  fold accents to plain ascii ~ via unicode normalization   # \"é\" -> \"e\"\n  ! any character still not ascii acts as a separator, like punctuation   # \"a—b\" -> \"a-b\", not \"ab\"\n  lowercase\n  replace every run of non-alphanumerics with \"-\"\n  trim \"-\" from both ends\n  if longer than max_len: cut at max_len, then trim \"-\" again ! never cut inside a word ? unless the first word alone is too long\n  fail ValueError \"nothing to slugify\" if the result is empty\n\n  eg \"Héllo, World!\" -> \"hello-world\"\n  eg \"  --Already--slugged--  \" -> \"already-slugged\"\n  eg \"C'est déjà l'été\" -> \"c-est-deja-l-ete\"\n  eg \"a\" * 70 -> \"a\" * 60\n  eg (\"quick brown fox\", max_len=12) -> \"quick-brown\"\n  eg \"!!!\" fails ValueError\n  eg \"a—b\" -> \"a-b\"\n  eg (\"ok\", max_len=0) fails ValueError\n\ninvariant for any text t that slugifies: slugify(slugify(t)) == slugify(t)\ninvariant for any text t that slugifies: slugify(t) is a Slug\ninvariant for any text t that slugifies, any max_len n: len(slugify(t, n)) <= n\n", "eng": "Write this in Python 3.12, using only the standard library, as one small function with type hints.\n\nA slug means lowercase ascii letters and digits, in words joined by single hyphens.\n\nTo slugify a title, with a maximum length of 60 unless given:\n  Refuse with ValueError if the maximum is below 1.\n  Fold accents to plain letters, ideally through unicode normalization. (é becomes e.)\n  Any other character that isn't ascii must separate words, like punctuation.\n  Lowercase it.\n  Replace each run of characters that aren't letters or digits with one hyphen.\n  Trim hyphens from both ends.\n  If it is longer than the maximum, cut it to the maximum and trim again.\n  A cut must never end mid-word, unless the first word alone is too long; choose what happens then.\n  Refuse with ValueError if nothing is left.\n  It gives back the slug.\n\n  For example:\n    \"Héllo, World!\" gives \"hello-world\".\n    \"  --Already--slugged--  \" gives \"already-slugged\".\n    \"C'est déjà l'été\" gives \"c-est-deja-l-ete\".\n    70 a's give 60 a's.\n    \"quick brown fox\" with a maximum of 12 gives \"quick-brown\".\n    \"a—b\" gives \"a-b\".\n    \"!!!\" is refused.\n    A maximum of 0 is refused.\n\nFor any title that can be slugified:\n  Slugifying the slug gives the same slug.\n  The result is a slug, at most the maximum long.\n", "files": [{"path": "slugify/slugify.py", "lang": "py", "text": "import re\nimport unicodedata\n\n\ndef slugify(title: str, maximum: int = 60) -> str:\n    \"\"\"Turn a title into a slug of at most `maximum` characters.\"\"\"\n    if maximum < 1:\n        raise ValueError(f\"maximum must be at least 1, got {maximum}\")\n    # Fold accents: decompose, then drop the combining marks (é -> e).\n    text = \"\".join(\n        ch for ch in unicodedata.normalize(\"NFD\", title)\n        if unicodedata.category(ch) != \"Mn\"\n    )\n    # Any other non-ascii character separates words, like punctuation.\n    text = re.sub(r\"[^\\x00-\\x7f]\", \"-\", text)\n    text = text.lower()\n    text = re.sub(r\"[^a-z0-9]+\", \"-\", text)\n    text = text.strip(\"-\")\n    if len(text) > maximum:\n        cut = text[:maximum]\n        if text[maximum] != \"-\":\n            # The cut would end mid-word: back off to the last word boundary,\n            # unless the first word alone is too long, which is cut hard.\n            boundary = cut.rfind(\"-\")\n            if boundary != -1:\n                cut = cut[:boundary]\n        text = cut.strip(\"-\")\n    if not text:\n        raise ValueError(f\"nothing left to slugify in {title!r}\")\n    return text\n"}, {"path": "slugify/test_slugify.py", "lang": "py", "text": "import random\nimport re\nimport unittest\n\nfrom slugify import slugify\n\nSLUG = re.compile(r\"[a-z0-9]+(-[a-z0-9]+)*\")\n\n\nclass Examples(unittest.TestCase):\n    def test_accents_and_punctuation(self):\n        self.assertEqual(slugify(\"Héllo, World!\"), \"hello-world\")\n\n    def test_already_slugged_with_spaces_and_hyphens(self):\n        self.assertEqual(slugify(\"  --Already--slugged--  \"), \"already-slugged\")\n\n    def test_apostrophes_and_accents(self):\n        self.assertEqual(slugify(\"C'est déjà l'été\"), \"c-est-deja-l-ete\")\n\n    def test_70_as_give_60_as(self):\n        self.assertEqual(slugify(\"a\" * 70), \"a\" * 60)\n\n    def test_maximum_12(self):\n        self.assertEqual(slugify(\"quick brown fox\", 12), \"quick-brown\")\n\n    def test_em_dash_separates(self):\n        self.assertEqual(slugify(\"a—b\"), \"a-b\")\n\n    def test_only_punctuation_is_refused(self):\n        with self.assertRaises(ValueError):\n            slugify(\"!!!\")\n\n    def test_maximum_0_is_refused(self):\n        with self.assertRaises(ValueError):\n            slugify(\"anything\", 0)\n\n\nclass Musts(unittest.TestCase):\n    def test_non_ascii_must_separate_words(self):\n        # Characters with no accent folding separate words like punctuation.\n        self.assertEqual(slugify(\"fooßbar\"), \"foo-bar\")  # ß\n        self.assertEqual(slugify(\"x中y\"), \"x-y\")\n        self.assertEqual(slugify(\"中文a\"), \"a\")\n\n    def test_cut_never_ends_mid_word(self):\n        self.assertEqual(slugify(\"hello world\", 8), \"hello\")\n        self.assertEqual(slugify(\"hello world\", 5), \"hello\")\n        self.assertEqual(slugify(\"hello world\", 6), \"hello\")\n        self.assertEqual(slugify(\"ab cd ef\", 7), \"ab-cd\")\n\n    def test_first_word_too_long_is_cut_hard(self):\n        self.assertEqual(slugify(\"abcdefgh ij\", 4), \"abcd\")\n\n    def test_cut_never_ends_mid_word_sampled(self):\n        rng = random.Random(1)\n        for _ in range(500):\n            words = [\"\".join(rng.choice(\"abc1\") for _ in range(rng.randint(1, 6)))\n                     for _ in range(rng.randint(1, 6))]\n            title = \" \".join(words)\n            maximum = rng.randint(1, 20)\n            full = \"-\".join(words)\n            result = slugify(title, maximum)\n            if len(full) <= maximum:\n                self.assertEqual(result, full)\n            elif len(words[0]) > maximum:\n                self.assertEqual(result, words[0][:maximum])\n            else:\n                # Every word in the result is a whole word of the full slug.\n                self.assertTrue(full.startswith(result))\n                self.assertEqual(full[len(result)], \"-\")\n\n\ndef random_title(rng: random.Random) -> str:\n    alphabet = (\n        \"abcXYZ019 -_.,!'\\t\"\n        \"éèüñÇ\"   # foldable accents\n        \"ßø—中́\"   # non-foldable, dash, CJK, bare combining mark\n    )\n    return \"\".join(rng.choice(alphabet) for _ in range(rng.randint(0, 40)))\n\n\nclass Properties(unittest.TestCase):\n    def samples(self):\n        rng = random.Random(20261007)\n        for _ in range(2000):\n            title = random_title(rng)\n            maximum = rng.choice([None, rng.randint(1, 30)])\n            try:\n                result = slugify(title) if maximum is None else slugify(title, maximum)\n            except ValueError:\n                continue\n            yield title, (60 if maximum is None else maximum), result\n\n    def test_slugifying_the_slug_gives_the_same_slug(self):\n        for title, maximum, result in self.samples():\n            with self.subTest(title=title, maximum=maximum):\n                self.assertEqual(slugify(result, maximum), result)\n\n    def test_result_is_a_slug_at_most_the_maximum_long(self):\n        for title, maximum, result in self.samples():\n            with self.subTest(title=title, maximum=maximum):\n                self.assertTrue(SLUG.fullmatch(result))\n                self.assertLessEqual(len(result), maximum)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"}, {"path": "slugify/REPORT.md", "lang": "txt", "text": "# Report for `slugify.eng`\n\nLowered blind from `eng/INTERPRETER.md` and `slugify.eng` alone. 14 tests pass (`python3 -m unittest`): 8 examples, 4 for the two *must* sentences, 2 properties over 2,000 seeded titles. Signature chosen: `slugify(title: str, maximum: int = 60) -> str`.\n\n**Decisions**\n- Parameter named `maximum`, after the later references to \"the maximum\".\n- *Choose* (first word alone too long): cut hard at the maximum, the only reading consistent with \"70 a's give 60 a's\".\n- Accent folding: NFD, then drop combining marks. Not NFKD, which also rewrites non-accents (`²`→`2`, `ﬁ`→`fi`).\n- Letters that don't decompose (`ß`, `ø`) separate words; no transliteration.\n- Error messages invented: \"maximum must be at least 1, got N\" and \"nothing left to slugify in '<title>'\".\n- Properties sampled with a seeded generator, mixing the default maximum with values 1–30.\n\n**Deviations**\n- none\n\n**Conflicts**\n- none (\"cut it to the maximum\" and \"a cut must never end mid-word\" were read together as \"cut to at most the maximum\").\n\n**Coverage**\n- Each example: one test in `Examples`.\n- *must* separate words: `Musts.test_non_ascii_must_separate_words`.\n- *must never* end mid-word: three tests in `Musts`, including 500 seeded random cases.\n- Both properties: `Properties`.\n\n## Compared with the Ess lowering\n\nOn 50,000 random titles drawn from ascii, accented letters, `ß`, `Ø`, dashes and `İ`, this implementation and `ess/examples/lowered/slugify.py` (lowered from `slugify.ess`) return identical results, refusals included. They differ only on Unicode compatibility characters (`²`, `ﬁ`, full-width `Ｆ`), which the Ess lowering folds (NFKD) and this one treats as separators (NFD). Neither source pins that down.\n\n## Interpreter feedback\n1. \"with a maximum length of 60 unless given\": the name (\"maximum length\" vs. \"the maximum\") and the optional-parameter reading are both implicit.\n2. \"(é becomes e.)\" works like an example but parentheses are never requirements; it should be a *For example*. Which normalization form is meant is unstated.\n3. \"Any other character that isn't ascii\": \"other\" than what? Read as \"still present after folding\".\n4. \"letters or digits\": Unicode or ascii? Read as ascii, from the slug definition.\n5. \"cut it to the maximum\" nearly conflicts with the *must* that follows; \"cut it to at most the maximum\" would be exact. The *choose* is forced by an example and could just be stated.\n6. \"70 a's give 60 a's.\" isn't in the reserved `\"A\" gives \"B\"` form; easy for people, not for a strict reader.\n7. \"A maximum of 0 is refused.\" names no title.\n8. The idempotence property doesn't say which maximum the second call uses.\n9. \"one small function\": does it forbid module-level constants?\n10. \"It\" as the running value worked well throughout.\n"}]}, {"name": "wc", "ess": "ess 0.2\ntarget go 1.23\nuse stdlib only\n\nterm whitespace = space, \\t, \\n, \\v, \\f, \\r   # C locale; no unicode spaces\nterm word = a maximal run of bytes that are not whitespace\n\non cli `wc [-l] [-w] [-c] [file…]`\n  # with no flags, show all three counts; with no files, read stdin\n  each file (or stdin)\n    count lines, words, bytes in one streaming pass ! constant memory\n    print the selected counts, always in the order lines, words, bytes, then the filename\n    ! numbers are right-aligned to the width of the widest number printed\n  if more than one file was named, readable or not: print a \"total\" line\n  ! exit 1 if any file could not be read, but still count the rest\n  ! an unreadable file prints \"wc: <name>: <reason>\" on stderr and nothing on stdout\n  ! an unknown flag prints the usage line on stderr and exits 2\n  ? support combined flags like -lw | reject them\n\nfn count(r: reader) -> (lines: int, words: int, bytes: int)\n  fail ReadError if reading fails   # a directory opens fine and fails on read\n  ! a line is a \"\\n\"; a final line without \"\\n\" is not counted   # POSIX wc does the same, on this point only\n  eg \"\" -> (0, 0, 0)\n  eg \"one two\\nthree\\n\" -> (2, 3, 14)\n  eg \"no newline\" -> (0, 2, 10)\n  eg \"a\\tb\\vc\" -> (0, 3, 5)\n", "eng": "Write this in Go 1.23, using only the standard library.\n\nWhitespace means space, tab, newline, vertical tab, form feed and carriage return. (C locale; no unicode spaces.)\nA word means a run of bytes that aren't whitespace, as long as it can be.\nA line means a newline character; a last line without one isn't counted.\n\nWhen run as `wc [-l] [-w] [-c] [file…]`:\n  With no flags, show all three counts. With no files, read standard input.\n  For each file, count lines, words and bytes in one pass. Memory use must stay constant.\n  Print the chosen counts in the order lines, words, bytes, then the file name.\n  Numbers must be right-aligned to the width of the widest one printed.\n  If more than one file was named, readable or not, print a total line.\n  A file that can't be read must print \"wc: <name>: <reason>\" on standard error, and nothing on standard output.\n  If any file can't be read, the rest must still be counted, and the exit code must be 1.\n  An unknown flag must print the usage line on standard error and exit with 2.\n  Choose whether combined flags like -lw are allowed.\n\nTo count a stream:\n  Refuse with a read error if reading fails. (A directory opens fine but fails on read.)\n  It gives back the lines, words and bytes.\n  For example:\n    Empty input gives 0, 0, 0.\n    \"one two\\nthree\\n\" gives 2, 3, 14.\n    \"no newline\" gives 0, 2, 10.\n    \"a\\tb\\vc\" gives 0, 3, 5.\n", "files": [{"path": "wc/count.go", "lang": "go", "text": "package main\n\nimport \"io\"\n\n// Counts holds the lines, words and bytes of a stream.\ntype Counts struct {\n\tLines, Words, Bytes int64\n}\n\n// isWhitespace reports whether b is space, tab, newline, vertical tab,\n// form feed or carriage return (C locale; no unicode spaces).\nfunc isWhitespace(b byte) bool {\n\tswitch b {\n\tcase ' ', '\\t', '\\n', '\\v', '\\f', '\\r':\n\t\treturn true\n\t}\n\treturn false\n}\n\n// bufSize is the fixed read buffer; memory use stays constant regardless of input size.\nconst bufSize = 32 * 1024\n\n// Count counts lines, words and bytes of r in one pass. A line is a newline\n// character; a word is a maximal run of non-whitespace bytes. If reading\n// fails, it returns the counts so far and the read error.\nfunc Count(r io.Reader) (Counts, error) {\n\tvar c Counts\n\tvar buf [bufSize]byte\n\tinWord := false\n\tfor {\n\t\tn, err := r.Read(buf[:])\n\t\tfor _, b := range buf[:n] {\n\t\t\tif isWhitespace(b) {\n\t\t\t\tif b == '\\n' {\n\t\t\t\t\tc.Lines++\n\t\t\t\t}\n\t\t\t\tinWord = false\n\t\t\t} else if !inWord {\n\t\t\t\tc.Words++\n\t\t\t\tinWord = true\n\t\t\t}\n\t\t}\n\t\tc.Bytes += int64(n)\n\t\tif err == io.EOF {\n\t\t\treturn c, nil\n\t\t}\n\t\tif err != nil {\n\t\t\treturn c, err\n\t\t}\n\t}\n}\n"}, {"path": "wc/go.mod", "lang": "txt", "text": "module wc\n\ngo 1.23\n"}, {"path": "wc/main.go", "lang": "go", "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nconst usage = \"usage: wc [-l] [-w] [-c] [file…]\"\n\nfunc main() {\n\tos.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))\n}\n\ntype result struct {\n\tcounts Counts\n\tname   string\n}\n\n// run is the entry point for `wc [-l] [-w] [-c] [file…]`; it returns the exit code.\nfunc run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {\n\tvar showLines, showWords, showBytes bool\n\tvar files []string\n\tfor _, a := range args {\n\t\tif len(a) > 1 && a[0] == '-' {\n\t\t\t// Combined flags such as -lw are allowed.\n\t\t\tfor _, f := range a[1:] {\n\t\t\t\tswitch f {\n\t\t\t\tcase 'l':\n\t\t\t\t\tshowLines = true\n\t\t\t\tcase 'w':\n\t\t\t\t\tshowWords = true\n\t\t\t\tcase 'c':\n\t\t\t\t\tshowBytes = true\n\t\t\t\tdefault:\n\t\t\t\t\tfmt.Fprintln(stderr, usage)\n\t\t\t\t\treturn 2\n\t\t\t\t}\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tfiles = append(files, a)\n\t}\n\tif !showLines && !showWords && !showBytes {\n\t\tshowLines, showWords, showBytes = true, true, true\n\t}\n\n\tvar results []result\n\texit := 0\n\tif len(files) == 0 {\n\t\tc, err := Count(stdin)\n\t\tif err != nil {\n\t\t\tfmt.Fprintf(stderr, \"wc: %s: %s\\n\", \"standard input\", reason(err))\n\t\t\texit = 1\n\t\t} else {\n\t\t\tresults = append(results, result{c, \"\"})\n\t\t}\n\t}\n\tvar total Counts\n\tfor _, name := range files {\n\t\tc, err := countFile(name)\n\t\tif err != nil {\n\t\t\tfmt.Fprintf(stderr, \"wc: %s: %s\\n\", name, reason(err))\n\t\t\texit = 1\n\t\t\tcontinue\n\t\t}\n\t\ttotal.Lines += c.Lines\n\t\ttotal.Words += c.Words\n\t\ttotal.Bytes += c.Bytes\n\t\tresults = append(results, result{c, name})\n\t}\n\tif len(files) > 1 {\n\t\tresults = append(results, result{total, \"total\"})\n\t}\n\n\tpick := func(c Counts) []int64 {\n\t\tvar v []int64\n\t\tif showLines {\n\t\t\tv = append(v, c.Lines)\n\t\t}\n\t\tif showWords {\n\t\t\tv = append(v, c.Words)\n\t\t}\n\t\tif showBytes {\n\t\t\tv = append(v, c.Bytes)\n\t\t}\n\t\treturn v\n\t}\n\twidth := 0\n\tfor _, r := range results {\n\t\tfor _, n := range pick(r.counts) {\n\t\t\tif w := len(strconv.FormatInt(n, 10)); w > width {\n\t\t\t\twidth = w\n\t\t\t}\n\t\t}\n\t}\n\tfor _, r := range results {\n\t\tvar parts []string\n\t\tfor _, n := range pick(r.counts) {\n\t\t\tparts = append(parts, fmt.Sprintf(\"%*d\", width, n))\n\t\t}\n\t\tif r.name != \"\" {\n\t\t\tparts = append(parts, r.name)\n\t\t}\n\t\tfmt.Fprintln(stdout, strings.Join(parts, \" \"))\n\t}\n\treturn exit\n}\n\nfunc countFile(name string) (Counts, error) {\n\tf, err := os.Open(name)\n\tif err != nil {\n\t\treturn Counts{}, err\n\t}\n\tdefer f.Close()\n\treturn Count(f)\n}\n\n// reason strips the operation and path from an OS error, leaving e.g. \"no such file or directory\".\nfunc reason(err error) string {\n\tvar pe *os.PathError\n\tif errors.As(err, &pe) {\n\t\treturn pe.Err.Error()\n\t}\n\treturn err.Error()\n}\n"}, {"path": "wc/count_test.go", "lang": "go", "text": "package main\n\nimport (\n\t\"errors\"\n\t\"io\"\n\t\"os\"\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc TestCountExamples(t *testing.T) {\n\tcases := []struct {\n\t\tin   string\n\t\twant Counts\n\t}{\n\t\t{\"\", Counts{0, 0, 0}},\n\t\t{\"one two\\nthree\\n\", Counts{2, 3, 14}},\n\t\t{\"no newline\", Counts{0, 2, 10}},\n\t\t{\"a\\tb\\vc\", Counts{0, 3, 5}},\n\t}\n\tfor _, c := range cases {\n\t\tgot, err := Count(strings.NewReader(c.in))\n\t\tif err != nil {\n\t\t\tt.Fatalf(\"Count(%q): %v\", c.in, err)\n\t\t}\n\t\tif got != c.want {\n\t\t\tt.Errorf(\"Count(%q) = %v, want %v\", c.in, got, c.want)\n\t\t}\n\t}\n}\n\nfunc TestCountAllWhitespaceKinds(t *testing.T) {\n\tgot, _ := Count(strings.NewReader(\"a b\\tc\\nd\\ve\\ff\\rg\"))\n\tif got.Words != 7 || got.Lines != 1 {\n\t\tt.Errorf(\"got %v\", got)\n\t}\n\t// Non-ASCII spaces (U+00A0) are not whitespace.\n\tgot, _ = Count(strings.NewReader(\"a b\"))\n\tif got.Words != 1 {\n\t\tt.Errorf(\"NBSP split word: %v\", got)\n\t}\n}\n\n// oneByteReader forces words to span read boundaries.\ntype oneByteReader struct{ r io.Reader }\n\nfunc (o oneByteReader) Read(p []byte) (int, error) { return o.r.Read(p[:1]) }\n\nfunc TestCountWordAcrossReads(t *testing.T) {\n\tgot, _ := Count(oneByteReader{strings.NewReader(\"one two\\nthree\\n\")})\n\tif got != (Counts{2, 3, 14}) {\n\t\tt.Errorf(\"got %v\", got)\n\t}\n}\n\ntype failReader struct{}\n\nfunc (failReader) Read([]byte) (int, error) { return 0, errors.New(\"boom\") }\n\nfunc TestCountRefusesOnReadError(t *testing.T) {\n\tif _, err := Count(failReader{}); err == nil {\n\t\tt.Fatal(\"expected read error\")\n\t}\n\td, err := os.Open(t.TempDir())\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tdefer d.Close()\n\tif _, err := Count(d); err == nil {\n\t\tt.Fatal(\"expected read error on directory\")\n\t}\n}\n\n// zeroReader yields n bytes of \"ab \\n\" repeated.\ntype patternReader struct{ left int }\n\nfunc (p *patternReader) Read(b []byte) (int, error) {\n\tif p.left == 0 {\n\t\treturn 0, io.EOF\n\t}\n\tn := min(len(b), p.left)\n\tfor i := range n {\n\t\tb[i] = \"ab \\n\"[i%4]\n\t}\n\tp.left -= n\n\treturn n, nil\n}\n\n// Memory use must stay constant: allocations do not grow with input size.\nfunc TestCountConstantMemory(t *testing.T) {\n\tsmall := testing.AllocsPerRun(5, func() { Count(&patternReader{left: 1 << 10}) })\n\tlarge := testing.AllocsPerRun(5, func() { Count(&patternReader{left: 64 << 20}) })\n\tif large > small {\n\t\tt.Errorf(\"allocations grew with input: %v -> %v\", small, large)\n\t}\n}\n"}, {"path": "wc/main_test.go", "lang": "go", "text": "package main\n\nimport (\n\t\"bytes\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc runWC(t *testing.T, stdin string, args ...string) (string, string, int) {\n\tt.Helper()\n\tvar out, errb bytes.Buffer\n\tcode := run(args, strings.NewReader(stdin), &out, &errb)\n\treturn out.String(), errb.String(), code\n}\n\nfunc writeFile(t *testing.T, dir, name, content string) string {\n\tt.Helper()\n\tp := filepath.Join(dir, name)\n\tif err := os.WriteFile(p, []byte(content), 0o644); err != nil {\n\t\tt.Fatal(err)\n\t}\n\treturn p\n}\n\nfunc TestStdinAllCounts(t *testing.T) {\n\tout, errs, code := runWC(t, \"one two\\nthree\\n\")\n\tif out != \" 2  3 14\\n\" || errs != \"\" || code != 0 {\n\t\tt.Errorf(\"got %q %q %d\", out, errs, code)\n\t}\n}\n\nfunc TestFlagOrderIsFixed(t *testing.T) {\n\tout, _, _ := runWC(t, \"one two\\nthree\\n\", \"-c\", \"-l\")\n\tif out != \" 2 14\\n\" {\n\t\tt.Errorf(\"got %q\", out)\n\t}\n\tout, _, _ = runWC(t, \"one two\\nthree\\n\", \"-w\")\n\tif out != \"3\\n\" {\n\t\tt.Errorf(\"got %q\", out)\n\t}\n}\n\nfunc TestCombinedFlags(t *testing.T) {\n\tout, _, code := runWC(t, \"one two\\nthree\\n\", \"-lw\")\n\tif out != \"2 3\\n\" || code != 0 {\n\t\tt.Errorf(\"got %q %d\", out, code)\n\t}\n}\n\nfunc TestRightAlignedToWidest(t *testing.T) {\n\tdir := t.TempDir()\n\ta := writeFile(t, dir, \"a\", \"x\\n\")\n\tb := writeFile(t, dir, \"b\", strings.Repeat(\"word \", 300)+\"\\n\")\n\tout, _, code := runWC(t, \"\", a, b)\n\twant := \"   1    1    2 \" + a + \"\\n\" +\n\t\t\"   1  300 1501 \" + b + \"\\n\" +\n\t\t\"   2  301 1503 total\\n\"\n\tif out != want || code != 0 {\n\t\tt.Errorf(\"got\\n%s\\nwant\\n%s\", out, want)\n\t}\n}\n\nfunc TestSingleFileNoTotal(t *testing.T) {\n\tdir := t.TempDir()\n\ta := writeFile(t, dir, \"a\", \"no newline\")\n\tout, _, _ := runWC(t, \"\", a)\n\tif out != \" 0  2 10 \"+a+\"\\n\" {\n\t\tt.Errorf(\"got %q\", out)\n\t}\n}\n\nfunc TestUnreadableFile(t *testing.T) {\n\tdir := t.TempDir()\n\tmissing := filepath.Join(dir, \"missing\")\n\tout, errs, code := runWC(t, \"\", missing)\n\tif out != \"\" {\n\t\tt.Errorf(\"stdout should be empty, got %q\", out)\n\t}\n\tif errs != \"wc: \"+missing+\": no such file or directory\\n\" {\n\t\tt.Errorf(\"stderr %q\", errs)\n\t}\n\tif code != 1 {\n\t\tt.Errorf(\"exit %d\", code)\n\t}\n}\n\nfunc TestDirectoryFailsOnRead(t *testing.T) {\n\tdir := t.TempDir()\n\tout, errs, code := runWC(t, \"\", dir)\n\tif out != \"\" || errs != \"wc: \"+dir+\": is a directory\\n\" || code != 1 {\n\t\tt.Errorf(\"got %q %q %d\", out, errs, code)\n\t}\n}\n\nfunc TestRestStillCountedAndTotal(t *testing.T) {\n\tdir := t.TempDir()\n\ta := writeFile(t, dir, \"a\", \"one two\\nthree\\n\")\n\tmissing := filepath.Join(dir, \"missing\")\n\tb := writeFile(t, dir, \"b\", \"x\\n\")\n\tout, errs, code := runWC(t, \"\", a, missing, b)\n\twant := \" 2  3 14 \" + a + \"\\n\" +\n\t\t\" 1  1  2 \" + b + \"\\n\" +\n\t\t\" 3  4 16 total\\n\"\n\tif out != want {\n\t\tt.Errorf(\"got\\n%s\\nwant\\n%s\", out, want)\n\t}\n\tif !strings.HasPrefix(errs, \"wc: \"+missing+\": \") || code != 1 {\n\t\tt.Errorf(\"got %q %d\", errs, code)\n\t}\n}\n\nfunc TestTotalEvenIfNoneReadable(t *testing.T) {\n\tdir := t.TempDir()\n\tout, _, code := runWC(t, \"\", filepath.Join(dir, \"x\"), filepath.Join(dir, \"y\"))\n\tif out != \"0 0 0 total\\n\" || code != 1 {\n\t\tt.Errorf(\"got %q %d\", out, code)\n\t}\n}\n\nfunc TestUnknownFlag(t *testing.T) {\n\tout, errs, code := runWC(t, \"abc\", \"-x\")\n\tif out != \"\" || errs != usage+\"\\n\" || code != 2 {\n\t\tt.Errorf(\"got %q %q %d\", out, errs, code)\n\t}\n\t_, _, code = runWC(t, \"abc\", \"-lx\")\n\tif code != 2 {\n\t\tt.Errorf(\"combined unknown flag exit %d\", code)\n\t}\n}\n"}, {"path": "wc/REPORT.md", "lang": "txt", "text": "# Report for `wc.eng`\n\nLowered blind from `eng/INTERPRETER.md` and `wc.eng` alone. `gofmt`, `go vet` clean; `go test` passes (16 tests).\n\n**Decisions**\n- *Choose* combined flags: allowed (`-lw`); each letter must be l, w or c. Flags are recognized anywhere in the arguments.\n- `-` and `--` are not special: `-` is a file name, `--` an unknown flag.\n- Usage line: `usage: wc [-l] [-w] [-c] [file…]`, from the *When run as* line.\n- One width for all columns, computed over every printed number including the total, so output waits until all files are counted (memory grows with the number of files, not their size).\n- Total line named `total`; sums readable files only; printed whenever more than one file is named.\n- Reason text is Go's errno text with the operation and path removed. A failed stdin read prints `wc: standard input: <reason>`.\n- Exit codes: 0, 1 for any unreadable file, 2 for an unknown flag.\n\n**Deviations**\n- none (the text has no *should*).\n\n**Conflicts**\n- none.\n\n**Coverage**\n- Examples: `TestCountExamples`; words across read boundaries: `TestCountWordAcrossReads`.\n- Read errors: `TestCountRefusesOnReadError`, `TestDirectoryFailsOnRead`.\n- *Memory must stay constant*: `TestCountConstantMemory` (allocations equal for 64 MiB and 1 KiB); guaranteed by a fixed buffer.\n- *Right-aligned to the widest*: `TestRightAlignedToWidest`, `TestStdinAllCounts`, `TestRestStillCountedAndTotal`.\n- *Unreadable file message*: `TestUnreadableFile`, `TestDirectoryFailsOnRead`.\n- *Rest still counted, exit 1*: `TestRestStillCountedAndTotal`, `TestTotalEvenIfNoneReadable`.\n- *Unknown flag*: `TestUnknownFlag`.\n\n## Compared with the Ess lowering\n\nRun side by side with `ess/examples/lowered/wc` on single and multiple files, `-l`, `-w -c`, 200 KB of random bytes, a missing file, a directory, and stdin: stdout, stderr and exit code are identical. The only difference is an unknown flag, where both print the usage line and exit 2, and the Ess lowering also prints Go's own `flag provided but not defined` line first.\n\n## Interpreter feedback\n1. \"right-aligned to the width of the widest one printed\": does the total count, and is the width per column or shared? It also forces buffering all output, which sits uneasily with \"memory use must stay constant\".\n2. \"Memory use must stay constant\": constant in what? Read as file size.\n3. \"readable or not\" could attach to \"named\" or \"print\"; the total's contents and label are unstated.\n4. `<reason>`: strerror text or the runtime's?\n5. Standard input has no display name, and `-` isn't addressed.\n6. \"the usage line\" is used without being defined.\n7. Whether flags may follow files is unstated.\n8. \"A line means a newline character; a last line without one isn't counted\": a definition and a consequence in one sentence.\n9. \"(C locale; no unicode spaces.)\" reads like a requirement inside a note.\n10. Word definition followed literally; it differs from GNU 9.x, which requires a printable character.\n11. \"a read error\" isn't a named type like `BadRequest`.\n12. No column separator given.\n"}]}]</script>
+<script>
+// Shared syntax highlighting for the Ess site: Ess lines are split into certainty-marked segments.
+window.EssHL = (() => {
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/* ---------- Ess highlighter: splits each line into marked segments ---------- */
+const ESS_KW = new Set("ess target use style term shape fn on module test invariant eg let each if else when is give fail try recover".split(" "));
+function essTokens(text, atStart) {
+  let out = "";
+  const re = /"[^"]*"|`[^`]*`|[A-Za-z_]+|[^"`A-Za-z_]+/g;
+  let m, first = atStart;
+  while ((m = re.exec(text))) {
+    const t = m[0];
+    if (t[0] === '"' || t[0] === "`") out += `<span class="str">${esc(t)}</span>`;
+    else if (/^[A-Za-z_]+$/.test(t) && first && ESS_KW.has(t)) out += `<span class="kw">${t}</span>`;
+    else out += esc(t);
+    if (/\S/.test(t)) first = false;
+  }
+  return out;
+}
+function essLine(line) {
+  const indent = line.match(/^\s*/)[0];
+  let body = line.slice(indent.length);
+  // split off the note (# outside strings)
+  let note = "";
+  let inStr = false, q = "";
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (inStr) { if (c === q) inStr = false; continue; }
+    if (c === '"' || c === "`") { inStr = true; q = c; continue; }
+    if (c === "#" && (i === 0 || body[i - 1] === " ")) { note = body.slice(i); body = body.slice(0, i); break; }
+  }
+  // split on standalone markers
+  const parts = [];
+  let kind = "step", buf = "", start = true;
+  inStr = false;
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (inStr) { buf += c; if (c === q) inStr = false; continue; }
+    if (c === '"' || c === "`") { inStr = true; q = c; buf += c; continue; }
+    const standalone = (i === 0 || body[i - 1] === " ") && (i + 1 === body.length || body[i + 1] === " ");
+    if (standalone && (c === "!" || c === "~" || c === "?")) {
+      if (buf) parts.push([kind, buf]);
+      kind = c === "!" ? "must" : c === "~" ? "rough" : "open";
+      parts.push([kind, null, c]);
+      buf = "";
+      continue;
+    }
+    buf += c;
+  }
+  if (buf) parts.push([kind, buf]);
+  let html = esc(indent), firstText = true;
+  for (const [k, t, mark] of parts) {
+    if (mark) { html += `<span class="seg s-${k}"><span class="mk ${k}">${mark}</span></span>`; continue; }
+    const lead = t.match(/^\s*/)[0], trail = t.match(/\s*$/)[0];
+    const core = t.slice(lead.length, t.length - trail.length || undefined);
+    const cls = k === "step" ? "" : ` m-${k}`;
+    html += esc(lead) + (core ? `<span class="seg s-${k}${cls}">${essTokens(core, firstText && k === "step")}</span>` : "") + esc(trail);
+    if (core) firstText = false;
+  }
+  if (note) html += `<span class="seg s-note m-note">${esc(note)}</span>`;
+  return html;
+}
+
+/* ---------- target-language highlighter ---------- */
+const KW = {
+  rs: "fn let mut match if else return pub struct enum impl use self Self Some None Ok Err true false for in".split(" "),
+  json: [], txt: [],
+  py: "def return if not and or in import from raise for while class None True False with as".split(" "),
+  go: "func return if else for range switch case var const type package import nil true false".split(" "),
+  ts: "function const let return if throw new for continue export import type interface undefined true false".split(" "),
+  sh: "pip python".split(" "),
+};
+function codeLine(line, lang) {
+  const kw = new Set(KW[lang]);
+  if (lang === "txt") return /^#|^\*\*/.test(line) ? `<span class="kw">${esc(line)}</span>` : esc(line);
+  const cm = { py: "#", sh: "#", json: "(?!)" }[lang] || "\\/\\/|\\/\\*|^\\s*\\*(?!\\w)";
+  const re = new RegExp(`((?:${cm}).*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b(\\d[\\d_*]*)\\b|\\b([A-Za-z_]+)\\b`, "g");
+  let out = "", last = 0, m;
+  while ((m = re.exec(line))) {
+    out += esc(line.slice(last, m.index));
+    if (m[1]) out += `<span class="cm">${esc(m[1])}</span>`;
+    else if (m[2]) out += `<span class="str">${esc(m[2])}</span>`;
+    else if (m[3]) out += `<span class="num">${esc(m[3])}</span>`;
+    else out += kw.has(m[4]) ? `<span class="kw">${m[4]}</span>` : esc(m[4]);
+    last = re.lastIndex;
+  }
+  return out + esc(line.slice(last));
+}
+
+function render(pre, src, fn) {
+  pre.innerHTML = src.split("\n").map((l, i) => `<span class="ln" data-i="${i}">${fn(l)}</span>`).join("");
+}
+
+
+/* ---------- Eng highlighter: each sentence is styled by the certainty of its verb ---------- */
+const ENG_KIND = [
+  ["must", /\b(must|never|always)\b/i],
+  ["open", /\b(choose|either)\b/i],
+  ["rough", /\b(should|ideally|about)\b/i],
+];
+const ENG_RESERVED = /\b(means|gives back|gives|give|refuse with|is refused|are refused|For example|For any|at most|at least|up to|fewer than|more than|exactly|between|each|unless|only if|otherwise|When|Every|To)\b/g;
+function engWords(text) {
+  let out = "", last = 0, m;
+  const re = /"[^"]*"|`[^`]*`/g;
+  const words = t => esc(t)
+    .replace(ENG_RESERVED, w => `<span class="kw">${w}</span>`)
+    .replace(/\b(must|never|always|choose|either|should|ideally|about)\b/gi, w => {
+      const k = ENG_KIND.find(([, r]) => r.test(w));
+      return k ? `<span class="mk ${k[0]}">${w}</span>` : w;
+    });
+  while ((m = re.exec(text))) {
+    out += words(text.slice(last, m.index)) + `<span class="str">${esc(m[0])}</span>`;
+    last = re.lastIndex;
+  }
+  return out + words(text.slice(last));
+}
+function engLine(line) {
+  const indent = line.match(/^\s*/)[0];
+  const body = line.slice(indent.length);
+  let html = esc(indent);
+  // split into parenthetical notes and sentences
+  const parts = body.split(/(\([^)]*\))/);
+  for (const part of parts) {
+    if (!part) continue;
+    if (/^\(.*\)$/.test(part)) { html += `<span class="seg s-note m-note">${esc(part)}</span>`; continue; }
+    for (const sent of part.split(/(?<=[.;:])(\s+)/)) {
+      if (!sent.trim()) { html += esc(sent); continue; }
+      const k = (ENG_KIND.find(([, r]) => r.test(sent)) || ["step"])[0];
+      const lead = sent.match(/^\s*/)[0], trail = sent.match(/\s*$/)[0];
+      let core = sent.slice(lead.length, sent.length - trail.length);
+      html += esc(lead);
+      // a hint or an open choice covers the words from its keyword on; a must covers the sentence
+      if (k === "rough" || k === "open") {
+        const at = core.search(ENG_KIND.find(([n]) => n === k)[1]);
+        const head = core.slice(0, at), gap = head.match(/\s*$/)[0];
+        if (head.trim()) html += `<span class="seg s-step">${engWords(head.slice(0, head.length - gap.length))}</span>` + esc(gap);
+        core = core.slice(at);
+      }
+      html += `<span class="seg s-${k}${k === "step" ? "" : " m-" + k}">${engWords(core)}</span>` + esc(trail);
+    }
+  }
+  return html;
+}
+
+return { esc, essLine, engLine, codeLine, render };
+})();
+</script>
+<script>
+(() => {
+  const { essLine, engLine, codeLine, render } = window.EssHL;
+  const EX = Object.fromEntries(JSON.parse(document.getElementById("data").textContent).map(e => [e.name, e]));
+  const words = s => (s.match(/\S+/g) || []).length;
+
+  // hero: the slugify procedure, with a certainty lens
+  const slugLines = EX.slugify.eng.split("\n");
+  const from = slugLines.findIndex(l => l.startsWith("To slugify"));
+  render(document.getElementById("hero-code"), slugLines.slice(from, from + 11).join("\n"), engLine);
+  const heroPane = document.getElementById("hero-pane");
+  heroPane.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+    const on = chip.getAttribute("aria-pressed") !== "true";
+    heroPane.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+    chip.setAttribute("aria-pressed", String(on));
+    if (on) heroPane.dataset.lens = chip.dataset.lens; else delete heroPane.dataset.lens;
+  }));
+
+  // compare
+  function compare(name) {
+    const e = EX[name];
+    document.querySelectorAll(".tab:not(.ltab)").forEach(t => t.setAttribute("aria-selected", String(t.dataset.ex === name)));
+    document.getElementById("ess-name").textContent = name + ".ess";
+    document.getElementById("eng-name").textContent = name + ".eng";
+    render(document.getElementById("ess-code"), e.ess.replace(/\n$/, ""), essLine);
+    render(document.getElementById("eng-code"), e.eng.replace(/\n$/, ""), engLine);
+    document.getElementById("ess-count").textContent = words(e.ess);
+    document.getElementById("eng-count").textContent = words(e.eng);
+  }
+  document.querySelectorAll(".tab:not(.ltab)").forEach(t => t.addEventListener("click", () => compare(t.dataset.ex)));
+  compare("slugify");
+
+  // lowered files
+  const LANGNAME = { go: "Go", py: "Python", txt: "Text" };
+  function lowered(name) {
+    const e = EX[name];
+    document.querySelectorAll(".ltab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.ex === name)));
+    const tabs = document.getElementById("files");
+    tabs.innerHTML = e.files.map((f, i) => `<button class="file" role="tab" data-i="${i}" aria-selected="false">${f.path.split("/").pop()}</button>`).join("");
+    const show = i => {
+      tabs.querySelectorAll(".file").forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+      const f = e.files[i], pre = document.getElementById("out-code");
+      render(pre, f.text.replace(/\n$/, ""), l => codeLine(l, f.lang));
+      pre.scrollTop = 0;
+      document.getElementById("out-lang").textContent = LANGNAME[f.lang] || "";
+    };
+    tabs.querySelectorAll(".file").forEach(b => b.addEventListener("click", () => show(+b.dataset.i)));
+    show(0);
+  }
+  document.querySelectorAll(".ltab").forEach(t => t.addEventListener("click", () => lowered(t.dataset.ex)));
+  lowered("slugify");
+})();
+</script>
+</body>
+</html>

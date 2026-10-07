@@ -92,5 +92,55 @@ function render(pre, src, fn) {
 }
 
 
-return { esc, essLine, codeLine, render };
+/* ---------- Eng highlighter: each sentence is styled by the certainty of its verb ---------- */
+const ENG_KIND = [
+  ["must", /\b(must|never|always)\b/i],
+  ["open", /\b(choose|either)\b/i],
+  ["rough", /\b(should|ideally|about)\b/i],
+];
+const ENG_RESERVED = /\b(means|gives back|gives|give|refuse with|is refused|are refused|For example|For any|at most|at least|up to|fewer than|more than|exactly|between|each|unless|only if|otherwise|When|Every|To)\b/g;
+function engWords(text) {
+  let out = "", last = 0, m;
+  const re = /"[^"]*"|`[^`]*`/g;
+  const words = t => esc(t)
+    .replace(ENG_RESERVED, w => `<span class="kw">${w}</span>`)
+    .replace(/\b(must|never|always|choose|either|should|ideally|about)\b/gi, w => {
+      const k = ENG_KIND.find(([, r]) => r.test(w));
+      return k ? `<span class="mk ${k[0]}">${w}</span>` : w;
+    });
+  while ((m = re.exec(text))) {
+    out += words(text.slice(last, m.index)) + `<span class="str">${esc(m[0])}</span>`;
+    last = re.lastIndex;
+  }
+  return out + words(text.slice(last));
+}
+function engLine(line) {
+  const indent = line.match(/^\s*/)[0];
+  const body = line.slice(indent.length);
+  let html = esc(indent);
+  // split into parenthetical notes and sentences
+  const parts = body.split(/(\([^)]*\))/);
+  for (const part of parts) {
+    if (!part) continue;
+    if (/^\(.*\)$/.test(part)) { html += `<span class="seg s-note m-note">${esc(part)}</span>`; continue; }
+    for (const sent of part.split(/(?<=[.;:])(\s+)/)) {
+      if (!sent.trim()) { html += esc(sent); continue; }
+      const k = (ENG_KIND.find(([, r]) => r.test(sent)) || ["step"])[0];
+      const lead = sent.match(/^\s*/)[0], trail = sent.match(/\s*$/)[0];
+      let core = sent.slice(lead.length, sent.length - trail.length);
+      html += esc(lead);
+      // a hint or an open choice covers the words from its keyword on; a must covers the sentence
+      if (k === "rough" || k === "open") {
+        const at = core.search(ENG_KIND.find(([n]) => n === k)[1]);
+        const head = core.slice(0, at), gap = head.match(/\s*$/)[0];
+        if (head.trim()) html += `<span class="seg s-step">${engWords(head.slice(0, head.length - gap.length))}</span>` + esc(gap);
+        core = core.slice(at);
+      }
+      html += `<span class="seg s-${k}${k === "step" ? "" : " m-" + k}">${engWords(core)}</span>` + esc(trail);
+    }
+  }
+  return html;
+}
+
+return { esc, essLine, engLine, codeLine, render };
 })();
