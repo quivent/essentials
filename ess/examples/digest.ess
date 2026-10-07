@@ -1,0 +1,32 @@
+ess 0.2
+target python 3.12
+use stdlib only
+style one module, dataclasses for data
+
+term subscriber = someone with an email address and digest = daily
+term fresh post = a post published strictly after the subscriber's last digest
+
+shape Post
+  title: text
+  url: text
+  published: time
+
+on every day at 07:00 ~ in each subscriber's own time zone
+  each subscriber
+    let posts = their fresh posts, newest first ! at most 10
+    if posts is empty: skip them ! and do not update their last digest
+    send one email: subject "Your digest: {count} new posts", body a plain-text list of titles and urls
+    set their last digest to now
+  ? send emails via smtplib | write .eml files to an outbox folder
+  ! one subscriber's failed send never stops the others; log it and carry on
+
+test only fresh posts are sent
+  a subscriber last got a digest yesterday at 07:00
+  posts were published yesterday at 06:59 and today at 06:00
+  run the job today at 07:00 ~ inject the clock
+  ! the email lists only today's post
+
+test quiet days send nothing
+  a subscriber with no fresh posts
+  run the job
+  ! no email is sent, and their last digest is unchanged

@@ -1,0 +1,30 @@
+ess 0.2
+target rust 1.80
+use stdlib only
+style enums for states, no panics outside tests
+
+term live = placed or shipped
+
+shape Item
+  sku: text ! not empty
+  quantity: int ! > 0
+
+shape Order
+  id: id
+  status: one of draft | placed | shipped | cancelled = draft
+  items: list of Item = []
+
+fn advance(order: Order, event: one of place | ship | cancel) -> Order
+  when (order.status, event) is
+    is (draft, place): fail EmptyOrder if items is empty, else status becomes placed
+    is (placed, ship): status becomes shipped
+    is (draft or placed, cancel): status becomes cancelled
+    is anything else: fail InvalidTransition "cannot {event} a {status} order"
+  ! never mutates the order passed in; give a new one
+  eg (draft order with 1 item, place) -> placed order
+  eg (draft order with no items, place) fails EmptyOrder
+  eg (shipped order, cancel) fails InvalidTransition
+  eg (cancelled order, place) fails InvalidTransition
+
+invariant for any order o and event e: once cancelled, advance(o, e) always fails
+invariant for any order o and event e: advance never changes o.id or o.items
