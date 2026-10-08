@@ -620,7 +620,20 @@
   }
 
   // ---------- x86-64 (System V, Intel syntax): the same stack machine, held in registers ----------
-  function toX86(ir) {
+  const X86_HELPERS = {
+    factorial: ["eng_factorial:", "    mov rax, 1", ".Lfact:", "    cmp rdi, 1", "    jle .Lfact_done", "    imul rax, rdi", "    dec rdi", "    jmp .Lfact", ".Lfact_done:", "    ret"],
+    fib: ["eng_fib:", "    xor eax, eax", "    mov rdx, 1", ".Lfib:", "    test rdi, rdi", "    jz .Lfib_done", "    lea rcx, [rax + rdx]", "    mov rax, rdx", "    mov rdx, rcx", "    dec rdi", "    jmp .Lfib", ".Lfib_done:", "    ret"],
+    gcd: ["eng_gcd:", "    mov rax, rdi", ".Lgcd:", "    test rsi, rsi", "    jz .Lgcd_done", "    cqo", "    idiv rsi", "    mov rax, rsi", "    mov rsi, rdx", "    jmp .Lgcd", ".Lgcd_done:", "    ret"],
+    lcm: ["eng_lcm:", "    push rdi", "    push rsi", "    call eng_gcd", "    mov rcx, rax", "    pop rsi", "    pop rax", "    cqo", "    idiv rcx", "    imul rax, rsi", "    ret"],
+    isprime: ["eng_isprime:", "    xor eax, eax", "    cmp rdi, 2", "    jl .Lprime_done", "    mov rcx, 2", ".Lprime:", "    mov rax, rcx", "    imul rax, rcx", "    cmp rax, rdi", "    jg .Lprime_yes", "    mov rax, rdi", "    cqo", "    idiv rcx", "    test rdx, rdx", "    jz .Lprime_no", "    inc rcx", "    jmp .Lprime", ".Lprime_yes:", "    mov eax, 1", "    ret", ".Lprime_no:", "    xor eax, eax", ".Lprime_done:", "    ret"],
+    sumto: ["eng_sumto:", "    xor eax, eax", ".Lsum:", "    cmp rdi, rsi", "    jg .Lsum_done", "    add rax, rdi", "    inc rdi", "    jmp .Lsum", ".Lsum_done:", "    ret"],
+    prodto: ["eng_prodto:", "    mov rax, 1", ".Lprod:", "    cmp rdi, rsi", "    jg .Lprod_done", "    imul rax, rdi", "    inc rdi", "    jmp .Lprod", ".Lprod_done:", "    ret"],
+  };
+  const helperClosure = hs => [...new Set(hs.flatMap(h => (h === "lcm" ? ["gcd", "lcm"] : [h])))];
+
+  // toX86(ir) is a complete assembly file. toX86(ir, { prefix }) returns its parts instead, with local
+  // labels prefixed, so several functions can share one program (see metal.js).
+  function toX86(ir, opts) {
     const m = lower(ir);
     const lines = [], slot = new Map();
     let frame = 0;
@@ -693,25 +706,23 @@
     const size = Math.ceil(frame / 16) * 16;
     const fn = ir.name;
     const out = [".intel_syntax noprefix", ".text", `.globl ${fn}`, `${fn}:`, "    push rbp", "    mov rbp, rsp", ...(size ? [`    sub rsp, ${size}`] : []), ...entry.map(s => "    " + s), ...lines, "    leave", "    ret"];
-    const X86_HELPERS = {
-      factorial: ["eng_factorial:", "    mov rax, 1", ".Lfact:", "    cmp rdi, 1", "    jle .Lfact_done", "    imul rax, rdi", "    dec rdi", "    jmp .Lfact", ".Lfact_done:", "    ret"],
-      fib: ["eng_fib:", "    xor eax, eax", "    mov rdx, 1", ".Lfib:", "    test rdi, rdi", "    jz .Lfib_done", "    lea rcx, [rax + rdx]", "    mov rax, rdx", "    mov rdx, rcx", "    dec rdi", "    jmp .Lfib", ".Lfib_done:", "    ret"],
-      gcd: ["eng_gcd:", "    mov rax, rdi", ".Lgcd:", "    test rsi, rsi", "    jz .Lgcd_done", "    cqo", "    idiv rsi", "    mov rax, rsi", "    mov rsi, rdx", "    jmp .Lgcd", ".Lgcd_done:", "    ret"],
-      lcm: ["eng_lcm:", "    push rdi", "    push rsi", "    call eng_gcd", "    mov rcx, rax", "    pop rsi", "    pop rax", "    cqo", "    idiv rcx", "    imul rax, rsi", "    ret"],
-      isprime: ["eng_isprime:", "    xor eax, eax", "    cmp rdi, 2", "    jl .Lprime_done", "    mov rcx, 2", ".Lprime:", "    mov rax, rcx", "    imul rax, rcx", "    cmp rax, rdi", "    jg .Lprime_yes", "    mov rax, rdi", "    cqo", "    idiv rcx", "    test rdx, rdx", "    jz .Lprime_no", "    inc rcx", "    jmp .Lprime", ".Lprime_yes:", "    mov eax, 1", "    ret", ".Lprime_no:", "    xor eax, eax", ".Lprime_done:", "    ret"],
-      sumto: ["eng_sumto:", "    xor eax, eax", ".Lsum:", "    cmp rdi, rsi", "    jg .Lsum_done", "    add rax, rdi", "    inc rdi", "    jmp .Lsum", ".Lsum_done:", "    ret"],
-      prodto: ["eng_prodto:", "    mov rax, 1", ".Lprod:", "    cmp rdi, rsi", "    jg .Lprod_done", "    imul rax, rdi", "    inc rdi", "    jmp .Lprod", ".Lprod_done:", "    ret"],
-    };
-    const helpers = [...new Set(m.helpers.flatMap(h => (h === "lcm" ? ["gcd", "lcm"] : [h])))];
-    for (const h of helpers) out.push("", ...X86_HELPERS[h]);
+
+    const helpers = helperClosure(m.helpers);
+    const constLines = [];
     if (consts.size) {
-      out.push("", "# constants, placed after the code so the machine code below is one self-contained image");
+      constLines.push("", "# constants, placed after the code so the machine code below is one self-contained image");
       for (const [k, l] of consts) {
-        if (k === "absmask") out.push(`${l}:`, "    .quad 0x7fffffffffffffff");
-        else if (k === "signbit") out.push(`${l}:`, "    .quad 0x8000000000000000");
-        else { const bits = new DataView(new ArrayBuffer(8)); bits.setFloat64(0, +k, true); out.push(`${l}:`, `    .quad 0x${bits.getBigUint64(0, true).toString(16).padStart(16, "0")}   # ${k}`); }
+        if (k === "absmask") constLines.push(`${l}:`, "    .quad 0x7fffffffffffffff");
+        else if (k === "signbit") constLines.push(`${l}:`, "    .quad 0x8000000000000000");
+        else { const bits = new DataView(new ArrayBuffer(8)); bits.setFloat64(0, +k, true); constLines.push(`${l}:`, `    .quad 0x${bits.getBigUint64(0, true).toString(16).padStart(16, "0")}   # ${k}`); }
       }
     }
+    if (opts && opts.prefix) {
+      const body = [...out.slice(2).filter(l => !l.startsWith(".globl")), ...constLines].map(l => l.replace(/\.L(?=[A-Za-z])/g, `.L${opts.prefix}`));
+      return { body, helpers, params: m.params, result: m.result };
+    }
+    for (const h of helpers) out.push("", ...X86_HELPERS[h]);
+    out.push(...constLines);
     out.push("", '.section .note.GNU-stack,"",@progbits');
     return out.join("\n") + "\n";
   }
@@ -767,7 +778,7 @@
     const [a, b] = ops;
     const enc = (prefix, w, reg, rm, opcode, force8) => {
       const m = modrm(reg, rm);
-      const force = force8 && ((rm.k === "r" && rm.w === 8 && rm.r >= 4) || false);
+      const force = force8 && ((rm.k === "r" && rm.w === 8 && rm.r >= 4) || (reg >= 4 && reg < 8 && force8 === "reg8"));
       const bytes = [...prefix, ...rex(w, reg >> 3, m.rexX, m.rexB, force), ...opcode, ...m.bytes];
       return m.rip ? { bytes, fix: { at: bytes.length - 4, label: m.rip, rel: "rip" } } : { bytes };
     };
@@ -779,12 +790,15 @@
     }
     if (mn === "cvtsi2sd") return enc([0xf2], 1, a.r, b, [0x0f, 0x2a]);
     if (mn === "cvttsd2si") return enc([0xf2], 1, a.r, b, [0x0f, 0x2c]);
+    if (mn === "cvtsd2si") return enc([0xf2], 1, a.r, b, [0x0f, 0x2d]);
+    if (mn === "syscall") return { bytes: [0x0f, 0x05] };
     if (mn === "mov") {
       if (a.k === "r" && b.k === "i") {
         if (a.w === 32) return { bytes: [...rex(0, 0, 0, a.r >> 3), 0xb8 + (a.r & 7), ...le32(b.v)] };
         return enc([], 1, 0, a, [0xc7]).bytes ? { bytes: [...enc([], 1, 0, a, [0xc7]).bytes, ...le32(b.v)] } : null;
       }
       if (a.k === "m" && b.k === "i") { const e = enc([], 1, 0, a, [0xc7]); return { bytes: [...e.bytes, ...le32(b.v)] }; }
+      if (b.k === "r" && b.w === 8) return enc([], 0, b.r, a, [0x88], b.r >= 4 && b.r < 8 ? "reg8" : false);
       if (b.k === "r") return enc([], a.w !== 32 ? 1 : 0, b.r, a, [0x89]);
       return enc([], a.w !== 32 ? 1 : 0, a.r, b, [0x8b]);
     }
@@ -801,7 +815,7 @@
     if (mn === "xchg") return enc([], 1, b.r, a, [0x87]);
     if (mn === "movzx") return enc([], 1, a.r, b, [0x0f, 0xb6], true);
     if (/^set/.test(mn)) return enc([], 0, 0, a, [0x0f, 0x90 | CC[mn.slice(3)]], true);
-    const unary = { idiv: [0xf7, 7], neg: [0xf7, 3], inc: [0xff, 0], dec: [0xff, 1] }[mn];
+    const unary = { idiv: [0xf7, 7], div: [0xf7, 6], neg: [0xf7, 3], inc: [0xff, 0], dec: [0xff, 1] }[mn];
     if (unary) return enc([], 1, unary[1], a, [unary[0]]);
     if (mn === "push") return { bytes: [...rex(0, 0, 0, a.r >> 3), 0x50 + (a.r & 7)] };
     if (mn === "pop") return { bytes: [...rex(0, 0, 0, a.r >> 3), 0x58 + (a.r & 7)] };
@@ -823,6 +837,11 @@
       if (!line) { items.push({ text: raw, kind: "blank" }); continue; }
       if (/^\.section/.test(line)) break;
       if (/^[\w.]+:$/.test(line)) { items.push({ text: raw, kind: "label", name: line.slice(0, -1) }); continue; }
+      if (/^\.ascii /.test(line)) {
+        const str = JSON.parse(line.slice(7).trim());
+        items.push({ text: raw, kind: "data", bytes: [...new TextEncoder().encode(str)] });
+        continue;
+      }
       if (/^\.quad /.test(line)) { const v = BigInt(line.split(/\s+/)[1]); const b = []; for (let k = 0n; k < 8n; k++) b.push(Number((v >> (8n * k)) & 255n)); items.push({ text: raw, kind: "data", bytes: b }); continue; }
       if (/^\./.test(line)) { items.push({ text: raw, kind: "directive" }); continue; }
       const sp = line.indexOf(" ");
@@ -835,7 +854,7 @@
         it.at = pc;
         if (it.kind === "label") labels[it.name] = pc;
         if (it.kind === "ins") { it.enc = encodeOne(it.mn, it.args, it.long); pc += it.enc.bytes.length; }
-        if (it.kind === "data") pc += 8;
+        if (it.kind === "data") pc += it.bytes.length;
       }
       let grew = false;
       for (const it of items) {
@@ -875,7 +894,7 @@
     catch (e) { if (e instanceof Unsupported) return { ok: false, error: e.message }; throw e; }
   }
 
-  const Targets = { generate, TARGETS, infer, Unsupported, encodeX86 };
+  const Targets = { generate, TARGETS, infer, Unsupported, encodeX86, toX86, X86_HELPERS, helperClosure };
   if (typeof module !== "undefined" && module.exports) module.exports = Targets;
   else root.EngTargets = Targets;
 })(typeof window !== "undefined" ? window : globalThis);
