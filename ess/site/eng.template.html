@@ -43,6 +43,10 @@ body { margin: 0; }
 .status.err { border-color: var(--bad); color: var(--bad); }
 .status.ok { color: var(--muted); }
 .status b { font-weight: 600; color: var(--ink); }
+.ideas { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.ideas span { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 2px; }
+.idea { font: 400 14px/1.3 var(--prose); padding: 6px 10px; border-radius: 99px; border: 1px solid var(--must); background: var(--surface); color: var(--must); cursor: pointer; }
+.idea:hover { background: var(--hl); }
 .output .code { min-height: 220px; }
 .langs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-width: 0; }
 .lang { font: 500 12px/1 var(--mono); padding: 7px 9px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
@@ -220,6 +224,7 @@ body { margin: 0; }
 <script src="highlight.js"></script>
 <script src="eng.js"></script>
 <script src="targets.js"></script>
+<script src="decompile.js"></script>
 <script>
 (() => {
   const { esc, codeLine, render } = window.EssHL;
@@ -251,6 +256,14 @@ body { margin: 0; }
     if (!r.ok) {
       status.className = "status err";
       status.textContent = r.error;
+      const ideas = r.clause ? Eng.suggest(text, r.clause, PHRASES) : [];
+      if (ideas.length) {
+        const row = document.createElement("div");
+        row.className = "ideas";
+        row.innerHTML = `<span>Did you mean</span>` + ideas.map((x, k) => `<button type="button" class="idea" data-k="${k}">${esc(x.phrase)}</button>`).join("");
+        row.querySelectorAll(".idea").forEach(b => b.addEventListener("click", () => { box.value = ideas[+b.dataset.k].sentence; compileNow(); box.focus(); }));
+        status.appendChild(row);
+      }
       clauses.innerHTML = (r.steps || []).map((s, i) => `<li class="${s.input ? "input" : ""}"><span class="n">${i + 1}</span><span>${esc(s.clause)}</span></li>`).join("");
       return;
     }
@@ -329,6 +342,8 @@ body { margin: 0; }
     "Take a sentence, split it into words, reverse them, and join them with spaces.",
   ];
   const all = TABLE.flatMap(f => f.phrasings.map(p => p.english));
+  // every clause the language is known to understand, for "did you mean"
+  const PHRASES = [...TABLE.flatMap(f => f.phrasings.flatMap(p => (p.steps || []).filter(s => !s.input).map(s => s.clause))), ...EngDecompile.VOCAB];
   $("tries").innerHTML = TRIES.map(s => `<button class="try" type="button">${esc(s)}</button>`).join("") + `<button class="try shuffle" type="button" id="shuffle">↻ Random from the table</button>`;
   $("tries").querySelectorAll(".try:not(.shuffle)").forEach(b => b.addEventListener("click", () => { box.value = b.textContent; compileNow(); }));
   $("shuffle").addEventListener("click", () => { box.value = all[Math.floor(Math.random() * all.length)]; compileNow(); });
@@ -339,14 +354,15 @@ body { margin: 0; }
   compileNow();
 
   /* ---------- facts ---------- */
-  const sentences = TABLE.reduce((n, f) => n + f.phrasings.length, 0);
-  const verified = TABLE.reduce((n, f) => n + f.phrasings.filter(p => p.ok).length, 0);
+  const CORPUS = TABLE.filter(f => f.kind !== "definitions");
+  const sentences = CORPUS.reduce((n, f) => n + f.phrasings.length, 0);
+  const verified = CORPUS.reduce((n, f) => n + f.phrasings.filter(p => p.ok).length, 0);
   const held = TABLE.filter(f => f.heldout);
   const heldOk = held.filter(f => f.heldout.ok).length;
   const LANG_COUNTS = [["js", "JavaScript"], ["c", "C"], ["rust", "Rust"], ["go", "Go"], ["x86", "x86-64"], ["wasm", "WebAssembly"]].map(([k, n]) =>
     [TABLE.reduce((t, f) => t + f.phrasings.filter(p => p.targets && p.targets[k] === "ok").length, 0), n]);
   $("facts").innerHTML = `<div class="facts-main">${[
-    [TABLE.length, "functions in the table"],
+    [CORPUS.length, "functions in the table"],
     [sentences, "English sentences, three per function"],
     [`${verified}/${sentences}`, "compile to Python and match the reference"],
     held.length ? [`${heldOk}/${held.length}`, "unseen sentences that work unchanged"] : ["–", "held-out test pending"],

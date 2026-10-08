@@ -101,11 +101,13 @@ def inline(html: str) -> str:
     js = (SITE / "highlight.js").read_text()
     eng = (ENG_DIR / "eng.js").read_text()
     targets = (ENG_DIR / "targets.js").read_text()
+    extra = {name: (ENG_DIR / name).read_text() for name in ("decompile.js", "equiv.js", "shader.js", "metal.js") if (ENG_DIR / name).exists()}
     for tag, body in (('<link rel="stylesheet" href="style.css">', f"<style>\n{css}</style>"),
                       ('<script src="highlight.js"></script>', f"<script>\n{js}</script>"),
                       ('<script src="eng.js"></script>', f"<script>\n{eng}</script>"),
-                      ('<script src="targets.js"></script>', f"<script>\n{targets}</script>")):
-        if tag in ('<script src="eng.js"></script>', '<script src="targets.js"></script>') and tag not in html:
+                      ('<script src="targets.js"></script>', f"<script>\n{targets}</script>"),
+                      *[(f'<script src="{n}"></script>', f"<script>\n{body}</script>") for n, body in extra.items()]):
+        if tag != '<link rel="stylesheet" href="style.css">' and tag != '<script src="highlight.js"></script>' and tag not in html:
             continue
         assert tag in html, tag
         html = html.replace(tag, body)

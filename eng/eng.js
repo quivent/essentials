@@ -773,7 +773,41 @@
     return { ok: true, code, name, ir, irWhy, defs: Object.keys(defs), params: f.params, steps: steps.map(s => ({ clause: s.clause, lines: s.lines, input: !!s.input })), returns: f.cur && !f.cur.pair ? f.cur.v : null };
   }
 
-  const Eng = { compile, splitClauses, version: "0.4" };
+  // ---------- did you mean ----------
+  // Rank known clauses by character-trigram similarity to the clause that failed, then keep only the
+  // ones that make the whole sentence compile when swapped in.
+  const grams = t => {
+    const g = new Map(), w = ` ${t.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim()} `;
+    for (let i = 0; i < w.length - 2; i++) g.set(w.slice(i, i + 3), (g.get(w.slice(i, i + 3)) || 0) + 1);
+    return g;
+  };
+  const cosine = (a, b) => {
+    let dot = 0, na = 0, nb = 0;
+    for (const [k, v] of a) { na += v * v; if (b.has(k)) dot += v * b.get(k); }
+    for (const v of b.values()) nb += v * v;
+    return dot / Math.sqrt(na * nb || 1);
+  };
+  function suggest(sentence, clause, phrases, limit = 3) {
+    // "Take a list and figure out the biggest one": the inputs read fine, the part after them doesn't
+    let bad = clause.replace(/[.!]+$/, "");
+    for (const m of bad.matchAll(/\s+and\s+/gi)) {
+      if (parseInputs(bad.slice(0, m.index))) { bad = bad.slice(m.index + m[0].length); break; }
+    }
+    const target = grams(bad);
+    const seen = new Set();
+    const unique = phrases.filter(p => { const k = p.toLowerCase().replace(/[.]$/, ""); if (seen.has(k)) return false; seen.add(k); return true; });
+    const ranked = unique.map(p => [p.replace(/[.]$/, ""), cosine(target, grams(p))]).filter(([, s]) => s > 0.25).sort((a, b) => b[1] - a[1]).slice(0, 40);
+    const out = [];
+    for (const [p] of ranked) {
+      const phrase = /^[A-Z]/.test(bad) ? p[0].toUpperCase() + p.slice(1) : p[0].toLowerCase() + p.slice(1);
+      const fixed = sentence.replace(bad, phrase);
+      if (fixed !== sentence && compile(fixed).ok && !out.some(o => o.sentence === fixed)) out.push({ phrase, sentence: fixed, replaces: bad });
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+
+  const Eng = { compile, splitClauses, suggest, version: "0.4" };
   if (typeof module !== "undefined" && module.exports) module.exports = Eng;
   else root.Eng = Eng;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -598,7 +598,12 @@
     return { name: fname, params: params.map(p => ({ name: p, t: kinds[p] })), steps: kept, ret: ret.n };
   }
 
-  const Decompile = { toEnglish, fromPython, Unreadable };
+  // phrases this module writes, offered as suggestions when a clause isn't understood
+  const VOCAB = [...Object.values(REDUCE), ...Object.values(VEC).map(f => f(3)), "square each", "take the square root", "take the absolute value of each",
+    "keep the ones greater than 0", "keep the even ones", "keep the odd ones", "add them", "multiply them", "find their average",
+    "divide the first by the second", "find their greatest common divisor", "find the hypotenuse", "find their dot product",
+    "find the distance between them", "multiply them element by element", "combine them", "normalize them", "standardize them"];
+  const Decompile = { toEnglish, fromPython, Unreadable, VOCAB };
   if (typeof module !== "undefined" && module.exports) module.exports = Decompile;
   else root.EngDecompile = Decompile;
 })(typeof window !== "undefined" ? window : globalThis);
