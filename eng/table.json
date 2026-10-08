@@ -138,7 +138,7 @@
   "heldout": {
    "english": "Given some numbers, multiply each one by itself, average those squares, and return the square root of the average.",
    "ok": false,
-   "detail": "I don't know how to \"multiply each one by itself\": \"itself\" is not a number or something I can measure",
+   "detail": "I don't know how to \"average those squares\".",
    "code": null
   }
  },
@@ -10551,5 +10551,228 @@
    "detail": "I don't know how to \"Pick a random whole number from 1 to 6\".",
    "code": null
   }
+ },
+ {
+  "name": "mean_of_normalized",
+  "kind": "definitions",
+  "reference": "def mean_of_normalized(v):\n    lo, hi = min(v), max(v)\n    return sum((x - lo) / (hi - lo) for x in v) / len(v)\n",
+  "phrasings": [
+   {
+    "english": "To normalize a vector: subtract the minimum from each, and divide each by the range. Take a vector, normalize it, and find the mean.",
+    "ok": true,
+    "detail": "matches the reference on 2 inputs",
+    "code": "import statistics\n\n\ndef mean_normalize(vector):\n    # normalize\n    minimum = min(vector)\n    difference = [x - minimum for x in vector]\n    spread = max(difference) - min(difference)\n    ratio = [x / spread for x in difference]\n    mean = statistics.mean(ratio)\n    return mean\n",
+    "steps": [
+     {
+      "clause": "Take a vector",
+      "lines": [],
+      "input": true
+     },
+     {
+      "clause": "normalize it",
+      "lines": [
+       "# normalize",
+       "minimum = min(vector)",
+       "difference = [x - minimum for x in vector]",
+       "spread = max(difference) - min(difference)",
+       "ratio = [x / spread for x in difference]"
+      ],
+      "input": false
+     },
+     {
+      "clause": "find the mean.",
+      "lines": [
+       "mean = statistics.mean(ratio)"
+      ],
+      "input": false
+     }
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "x86bytes": "ok",
+     "wasm": "ok"
+    }
+   }
+  ],
+  "verified": "run"
+ },
+ {
+  "name": "sum_of_fourth_powers",
+  "kind": "definitions",
+  "reference": "def sum_of_fourth_powers(v):\n    return sum((x * x) * (x * x) for x in v)\n",
+  "phrasings": [
+   {
+    "english": "To quad a number: multiply it by itself, and multiply that by itself again. Take some numbers, quad each, and add them up.",
+    "ok": true,
+    "detail": "matches the reference on 2 inputs",
+    "code": "def total_quad(numbers):\n    quad = [(x * x) * (x * x) for x in numbers]\n    total = sum(quad)\n    return total\n",
+    "steps": [
+     {
+      "clause": "Take some numbers",
+      "lines": [],
+      "input": true
+     },
+     {
+      "clause": "quad each",
+      "lines": [
+       "quad = [(x * x) * (x * x) for x in numbers]"
+      ],
+      "input": false
+     },
+     {
+      "clause": "add them up.",
+      "lines": [
+       "total = sum(quad)"
+      ],
+      "input": false
+     }
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "x86bytes": "ok",
+     "wasm": "ok"
+    }
+   }
+  ],
+  "verified": "run"
+ },
+ {
+  "name": "fahrenheit_spread",
+  "kind": "definitions",
+  "reference": "def fahrenheit_spread(v):\n    f = [x * 9 / 5 + 32 for x in v]\n    return max(f) - min(f)\n",
+  "phrasings": [
+   {
+    "english": "To warm a number: convert it to fahrenheit. Take some numbers, warm each, and find the range.",
+    "ok": true,
+    "detail": "matches the reference on 2 inputs",
+    "code": "def spread_warm(numbers):\n    warm = [x * 9 / 5 + 32 for x in numbers]\n    spread = max(warm) - min(warm)\n    return spread\n",
+    "steps": [
+     {
+      "clause": "Take some numbers",
+      "lines": [],
+      "input": true
+     },
+     {
+      "clause": "warm each",
+      "lines": [
+       "warm = [x * 9 / 5 + 32 for x in numbers]"
+      ],
+      "input": false
+     },
+     {
+      "clause": "find the range.",
+      "lines": [
+       "spread = max(warm) - min(warm)"
+      ],
+      "input": false
+     }
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "x86bytes": "ok",
+     "wasm": "ok"
+    }
+   }
+  ],
+  "verified": "run"
+ },
+ {
+  "name": "layered",
+  "kind": "definitions",
+  "reference": "def layered(n):\n    return (n * 2 + 1) / 2\n",
+  "phrasings": [
+   {
+    "english": "To tidy a number: double it, and add 1. To finish a number: tidy it, and halve it. Take a number and finish it.",
+    "ok": true,
+    "detail": "matches the reference on 3 inputs",
+    "code": "def finish(n):\n    # finish\n    # tidy\n    doubled = n * 2\n    plus = doubled + 1\n    halved = plus / 2\n    return halved\n",
+    "steps": [
+     {
+      "clause": "Take a number",
+      "lines": [],
+      "input": true
+     },
+     {
+      "clause": "finish it.",
+      "lines": [
+       "# finish",
+       "# tidy",
+       "doubled = n * 2",
+       "plus = doubled + 1",
+       "halved = plus / 2"
+      ],
+      "input": false
+     }
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "x86bytes": "ok",
+     "wasm": "ok"
+    }
+   }
+  ],
+  "verified": "run"
+ },
+ {
+  "name": "rms_by_definition",
+  "kind": "definitions",
+  "reference": "import math\ndef rms_by_definition(v):\n    return math.sqrt(sum(x * x for x in v) / len(v))\n",
+  "phrasings": [
+   {
+    "english": "To square-average a vector: square each element, and find the mean. Take a vector, square-average it, and take the square root.",
+    "ok": true,
+    "detail": "matches the reference on 2 inputs",
+    "code": "import math\nimport statistics\n\n\ndef root_square_average(vector):\n    # square-average\n    squares = [x ** 2 for x in vector]\n    mean = statistics.mean(squares)\n    root = math.sqrt(mean)\n    return root\n",
+    "steps": [
+     {
+      "clause": "Take a vector",
+      "lines": [],
+      "input": true
+     },
+     {
+      "clause": "square-average it",
+      "lines": [
+       "# square-average",
+       "squares = [x ** 2 for x in vector]",
+       "mean = statistics.mean(squares)"
+      ],
+      "input": false
+     },
+     {
+      "clause": "take the square root.",
+      "lines": [
+       "root = math.sqrt(mean)"
+      ],
+      "input": false
+     }
+    ],
+    "targets": {
+     "js": "ok",
+     "c": "ok",
+     "rust": "ok",
+     "go": "ok",
+     "x86": "ok",
+     "x86bytes": "ok",
+     "wasm": "ok"
+    }
+   }
+  ],
+  "verified": "run"
  }
 ]

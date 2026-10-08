@@ -66,6 +66,17 @@ The full vocabulary lives in [`eng.js`](eng.js), grouped as:
 
 Quoted text (`'cat'`, `"HOME"`) is taken literally.
 
+## 3a. Defining new words
+
+A sentence of the form *To \<verb\> a \<noun\>: \<steps\>.* defines a new verb instead of running anything:
+
+```
+To normalize a vector: subtract the minimum from each, and divide each by the range.
+Take a vector, normalize it, and find the mean.
+```
+
+*normalize it* expands the definition's steps in place, so a defined word works in every target language. *normalize each* applies it to every element; that works when the definition's steps all act on one value. Definitions can use other definitions, and a defined word takes precedence over a built-in one with the same name.
+
 ## 4. What a word means is fixed
 
 Precision comes from each phrase having one meaning, chosen once:

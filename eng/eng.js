@@ -95,7 +95,7 @@
     c = c.replace(/\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|zero|hundred)\b/gi, w => String(NUMBER_WORDS[w.toLowerCase()]));
     c = c.replace(/’/g, "'");
     // filler and references to the running value
-    c = c.replace(/\s(?:the|a|an|its|their|all|then|finally|also|just|that|which|they|it|them|this|these|those|result|results)(?=\s)/gi, " ");
+    c = c.replace(/\s(?:the|a|an|its|their|all|then|finally|also|just|that|which|they|it|them|this|these|those|result|results|again)(?=\s)/gi, " ");
     c = c.replace(/^\s*(?:and|so)\s+/i, " ");
     c = c.replace(/,/g, " ").replace(/\s+/g, " ").trim();
     // trailing prepositions left behind by removed references
@@ -164,6 +164,7 @@
   // each returns [label, (x) => python expression, result type]
   const SCALAR = [
     [/^square$|^raise to power of 2$/, () => ["squares", x => `${x} ** 2`, "num", e => B("*", e, e)]],
+    [/^multiply by itself$/, () => ["squares", x => `${x} * ${x}`, "num", e => B("*", e, e)]],
     [/^cube$/, () => ["cubes", x => `${x} ** 3`, "num", e => B("*", B("*", e, e), e)]],
     [/^(?:take |find |compute |get )?(?:square )?root$/, (m, f) => (f.need("math"), ["root", x => `math.sqrt(${x})`, "num", e => CALL("sqrt", e)])],
     [/^(?:take |find |get )?absolute value$/, () => ["magnitude", x => `abs(${x})`, "num", e => CALL("abs", e)]],
@@ -588,6 +589,13 @@
     const [safe, qs] = protect(raw);
     let c = restore(normalize(safe), qs);
     if (!c) return true;
+    // words defined in the sentence itself ("To normalize a vector: ...") take precedence
+    if (f.defs) {
+      const verb = Object.keys(f.defs).find(v => c === v || c.startsWith(v + " "));
+      if (verb && c === verb) return f.expand(verb), true;
+      const each = c.match(EACH);
+      if (verb && each && normalize(c.replace(EACH, " ")) === verb) return applyEach(f, verb, each[1] || "", raw), true;
+    }
     for (const [re, fn, irfn] of R) {
       const m = c.match(re);
       if (!m) continue;
@@ -640,7 +648,27 @@
     return true;
   }
 
+  function applyEach(f, verb, unit, raw) {
+    const parts = splitClauses(f.defs[verb].body).map(p => normalize(protect(p)[0]));
+    const ops = parts.map(p => scalar(f, p));
+    const bad = parts.find((p, i) => !ops[i]);
+    if (bad !== undefined) throw new EngError(`"${verb}" can't be applied to each element: "${bad}" works on a whole value`);
+    const make = x => ops.reduce((e, op) => op[1](e === x ? e : `(${e})`), x);
+    const irx = ops.every(op => op[3]) ? e => ops.reduce((acc, op) => op[3](acc), e) : null;
+    const type = ops[ops.length - 1][2];
+    let s = src(f), t = T(f);
+    if (t === "str" && /word/.test(unit)) { s = `${s}.split()`; t = "strs"; }
+    if (!isList(t)) throw new EngError(`"each" needs a list, but the value here is a ${t}`);
+    f.emit(verb.replace(/-/g, "_"), `[${make("x")} for x in ${s}]`, type === "str" ? "strs" : "list");
+    if (irx && t === "list") f.ir.push({ op: "map", out: f.cur.v, src: s, e: irx(X) }); else f.irBroken = f.irBroken || raw.trim();
+  }
+
   // ---------- splitting a sentence into clauses ----------
+  const SPLIT = /\s*(?:[.;]\s+|,\s*(?:and\s+)?(?:then\s+)?|\s+then\s+|\s+and then\s+)\s*/i;
+  function splitClauses(text) {
+    const [safe, quotes] = protect(text.trim().replace(/[.!]+$/, ""));
+    return safe.split(SPLIT).map(p => restore(p, quotes).trim()).filter(Boolean);
+  }
   function protect(text) {
     const quotes = [];
     const t = text.replace(/"[^"]*"|'[^']*'(?=[\s.,;]|$)/g, q => { quotes.push('"' + q.slice(1, -1) + '"'); return `\u0000${quotes.length - 1}\u0000`; });
@@ -649,9 +677,34 @@
   const restore = (s, quotes) => s.replace(/\u0000(\d+)\u0000/g, (_, i) => quotes[+i]);
 
   function compile(text) {
-    const [safe, quotes] = protect(text.trim());
-    const pieces = safe.split(/\s*(?:[.;]\s+|,\s*(?:and\s+)?(?:then\s+)?|\s+then\s+|\s+and then\s+)\s*/i).map(p => restore(p, quotes).trim()).filter(Boolean);
+    // definitions: sentences of the form "To <verb> a <noun>: <steps>."
+    const [whole, wq] = protect(text.trim());
+    const defs = {}, rest = [];
+    for (const sentence of whole.split(/(?<=[.!?])\s+|\n+/)) {
+      const d = restore(sentence, wq).trim().match(/^to ([a-z][a-z-]*) (?:an? |the |some )?([a-z][\w ]*?):\s*(.+)$/i);
+      if (d) defs[d[1].toLowerCase()] = { noun: d[2], body: d[3] };
+      else if (sentence.trim()) rest.push(sentence);
+    }
+    const [safe, quotes] = [rest.join(" "), wq];
+    const pieces = safe.split(SPLIT).map(p => restore(p, quotes).trim()).filter(Boolean);
+    if (!pieces.length) {
+      const names = Object.keys(defs);
+      return { ok: false, error: names.length ? `That defines ${names.map(n => `"${n}"`).join(", ")}. Now use it in a sentence, for example: Take a vector and ${names[0]} it.` : "Type a sentence.", steps: [], defs: names };
+    }
     const f = new Fn();
+    f.defs = Object.keys(defs).length ? defs : null;
+    let depth = 0;
+    let defError = null;
+    f.expand = verb => {
+      if (++depth > 20) throw new EngError(`"${verb}" refers to itself`);
+      const labelsBefore = f.labels.length;
+      f.stmt(`# ${verb}`);
+      for (const piece of splitClauses(defs[verb].body)) {
+        if (!tryClause(piece, false)) { depth--; defError = `In the definition of "${verb}", I don't know how to "${piece}".`; throw new EngError(defError); }
+      }
+      f.labels.splice(labelsBefore, f.labels.length - labelsBefore, verb.replace(/-/g, "_"));
+      depth--;
+    };
     const steps = [];
     let nameHint = null;
 
@@ -695,6 +748,7 @@
         got = tryClause(pieces[i] + ", " + pieces[i + 1], i === 0);
         if (got) i++;
       }
+      if (!got && defError) return { ok: false, error: defError, clause: pieces[i], steps, defs: Object.keys(defs) };
       if (!got) {
         let why = "";
         try { applyClause(f, pieces[i]); } catch (e) { why = e.message; }
@@ -716,10 +770,10 @@
     let ir = null, irWhy = f.irBroken;
     if (!irWhy && (!f.cur || f.cur.pair || f.cur.v === "None")) irWhy = "a result that isn't a single value";
     if (!irWhy) ir = { name, params: f.params.map(p => ({ name: p.name, t: p.type === "list" ? "vec" : "num" })), steps: f.ir, ret: f.cur.v };
-    return { ok: true, code, name, ir, irWhy, params: f.params, steps: steps.map(s => ({ clause: s.clause, lines: s.lines, input: !!s.input })), returns: f.cur && !f.cur.pair ? f.cur.v : null };
+    return { ok: true, code, name, ir, irWhy, defs: Object.keys(defs), params: f.params, steps: steps.map(s => ({ clause: s.clause, lines: s.lines, input: !!s.input })), returns: f.cur && !f.cur.pair ? f.cur.v : null };
   }
 
-  const Eng = { compile, version: "0.2" };
+  const Eng = { compile, splitClauses, version: "0.4" };
   if (typeof module !== "undefined" && module.exports) module.exports = Eng;
   else root.Eng = Eng;
 })(typeof window !== "undefined" ? window : globalThis);

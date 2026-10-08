@@ -1047,3 +1047,18 @@ def roll_die():
 
 assert len(F) == 100, len(F)
 assert len({f["name"] for f in F}) == 100
+
+# ------------------------------------------------------------------ sentences that define their own words
+# Each defines a verb ("To <verb> a <noun>: ...") and then uses it. Checked like the functions above.
+DEFINITIONS = [
+    {"name": "mean_of_normalized", "english": "To normalize a vector: subtract the minimum from each, and divide each by the range. Take a vector, normalize it, and find the mean.",
+     "reference": "def mean_of_normalized(v):\n    lo, hi = min(v), max(v)\n    return sum((x - lo) / (hi - lo) for x in v) / len(v)\n", "tests": [[[1, 2, 3, 4]], [[10, 0, 5]]]},
+    {"name": "sum_of_fourth_powers", "english": "To quad a number: multiply it by itself, and multiply that by itself again. Take some numbers, quad each, and add them up.",
+     "reference": "def sum_of_fourth_powers(v):\n    return sum((x * x) * (x * x) for x in v)\n", "tests": [[[1, 2, 3]], [[]]]},
+    {"name": "fahrenheit_spread", "english": "To warm a number: convert it to fahrenheit. Take some numbers, warm each, and find the range.",
+     "reference": "def fahrenheit_spread(v):\n    f = [x * 9 / 5 + 32 for x in v]\n    return max(f) - min(f)\n", "tests": [[[0, 100]], [[-40, 37, 20]]]},
+    {"name": "layered", "english": "To tidy a number: double it, and add 1. To finish a number: tidy it, and halve it. Take a number and finish it.",
+     "reference": "def layered(n):\n    return (n * 2 + 1) / 2\n", "tests": [[3], [0], [-2.5]]},
+    {"name": "rms_by_definition", "english": "To square-average a vector: square each element, and find the mean. Take a vector, square-average it, and take the square root.",
+     "reference": "import math\ndef rms_by_definition(v):\n    return math.sqrt(sum(x * x for x in v) / len(v))\n", "tests": [[[1, 2, 3, 4]], [[3]]]},
+]

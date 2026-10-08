@@ -14,7 +14,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from corpus import F  # noqa: E402
+from corpus import DEFINITIONS, F  # noqa: E402
 
 
 def compile_all(sentences):
@@ -107,6 +107,16 @@ def main():
         ok, detail = check(e, c)
         held_ok += ok
         t["heldout"] = {"english": held[e["name"]], "ok": ok, "detail": detail, "code": c.get("code")}
+    # sentences that define their own words, checked in Python and every other language
+    defined = []
+    for d, c in zip(DEFINITIONS, compile_all([d["english"] for d in DEFINITIONS])):
+        e = {**d, "kind": "definitions"}
+        ok, detail = check(e, c)
+        failures += not ok
+        row = {"english": d["english"], "ok": ok, "detail": detail, "code": c.get("code"), "steps": c.get("steps", [])}
+        defined.append({"name": d["name"], "kind": "definitions", "reference": d["reference"], "phrasings": [row], "verified": "run"})
+        compiled.append((e, row, c))
+    table.extend(defined)
     verify_targets(compiled)
     (HERE / "table.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n")
     write_mapping(table)
