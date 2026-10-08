@@ -118,6 +118,22 @@ def main():
         compiled.append((e, row, c))
     table.extend(defined)
     verify_targets(compiled)
+    # Python -> English: decompile each reference, then run the English against the reference's tests
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump([{"name": e["name"], "reference": e["reference"]} for e in F], f)
+    lifted = json.loads(subprocess.run(["node", str(HERE / "lift_report.js"), f.name], capture_output=True, text=True, check=True).stdout)
+    pathlib.Path(f.name).unlink()
+    lift_ok = lift_same = 0
+    recompiled = iter(compile_all([lifted[e["name"]]["english"] for e in F if "english" in lifted[e["name"]]]))
+    for e, t in zip(F, table):
+        got = lifted[e["name"]]
+        if "english" in got:
+            ok, detail = check(e, next(recompiled))
+            got.update(ok=ok, detail=detail)
+            lift_ok += ok
+            lift_same += ok and got["same"]
+            failures += not ok
+        t["lifted"] = got
     # are a function's phrasings provably one program?
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump(table, f)
@@ -131,6 +147,15 @@ def main():
     print(f"{total - failures}/{total} sentences verified across {len(F)} functions")
     if held:
         print(f"held out: {held_ok}/{len(held)} new sentences work unchanged")
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(table, f)
+    rt = json.loads(subprocess.run(["node", str(HERE / "roundtrip_report.js"), f.name], capture_output=True, text=True, check=True).stdout)
+    pathlib.Path(f.name).unlink()
+    print(f"  English -> code -> English: {rt['same']}/{rt['total']} sentences come back as a provably equal program")
+    failures += len(rt["failures"])
+    n_lifted = sum("english" in t.get("lifted", {}) for t in table)
+    print(f"  Python -> English: {n_lifted}/{len(F)} reference functions decompiled; {lift_ok} of those pass the reference's tests, "
+          f"{lift_same} provably the same program as the Python")
     verdicts = [t["equivalence"]["verdict"] for t in table if len(t["phrasings"]) > 1]
     print(f"  phrasings provably one program: {verdicts.count('proved')} functions; "
           f"agree on random inputs only: {verdicts.count('agree')}; different: {verdicts.count('different')}; not comparable: {verdicts.count('n/a')}")

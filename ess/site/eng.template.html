@@ -421,7 +421,8 @@ body { margin: 0; }
       d.querySelectorAll(".phr button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.j === j)));
       const eq = f.equivalence || {};
       const same = eq.verdict === "proved" ? ` · <b>Provably one program:</b> all ${f.phrasings.length} phrasings reduce to <code>${esc(eq.form)}</code>` : "";
-      d.querySelector(".verdict").innerHTML = `<b class="${p.ok ? "" : "bad"}">${p.ok ? "Verified" : "Failed"}</b> · ${esc(p.detail)}${same}`;
+      const lift = f.lifted && f.lifted.english && f.lifted.ok ? `<br><b>Recovered from the hand-written Python:</b> “${esc(f.lifted.english)}”${f.lifted.same ? " (provably the same program)" : ""}` : "";
+      d.querySelector(".verdict").innerHTML = `<b class="${p.ok ? "" : "bad"}">${p.ok ? "Verified" : "Failed"}</b> · ${esc(p.detail)}${same}${lift}`;
       // x86-64 counts as verified only if the program ran correctly and its bytes matched GNU as
       const T = { ...(p.targets || {}) }, tabs = d.querySelector(".row-langs");
       if (T.x86 === "ok" && T.x86bytes !== "ok") T.x86 = T.x86bytes || T.x86;

@@ -141,6 +141,12 @@
    "detail": "I don't know how to \"average those squares\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a vector, square each, find the mean, and take the square root of it.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sqrt((sum([(x * x) for x in vector]) / count(vector)))"
@@ -254,6 +260,12 @@
    "detail": "I don't know how to \"Take a list of numbers and return their total divided by how many there are.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list of numbers and find the mean.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "(sum(numbers) / count(numbers))"
@@ -358,6 +370,9 @@
    "ok": false,
    "detail": "I don't know how to \"sort it and return the middle value\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "proved",
@@ -470,6 +485,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of items\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't read \"{\""
   },
   "equivalence": {
    "verdict": "n/a"
@@ -589,6 +607,12 @@
    "ok": false,
    "detail": "I don't know how to \"return the average of the squared differences from that average.\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take a list of numbers and find the variance.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -724,6 +748,12 @@
    "detail": "I don't know how to \"average the squared distances from the mean\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list of numbers and find the standard deviation.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sqrt((sum([((((sum(numbers) / count(numbers)) * -1) + x) * (((sum(numbers) / count(numbers)) * -1) + x)) for x in numbers]) / count(numbers)))"
@@ -843,6 +873,12 @@
    "detail": "I don't know how to \"Take a list of numbers and add up the square of each one.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list of numbers, square each, and add them up.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sum([(x * x) for x in numbers])"
@@ -948,6 +984,12 @@
    "detail": "I don't know how to \"starting from 1.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list of numbers and multiply them together.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "prod(numbers)"
@@ -1052,6 +1094,12 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_spread(numbers):\n    spread = max(numbers) - min(numbers)\n    return spread\n"
+  },
+  "lifted": {
+   "english": "Take a list of numbers and find the range.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -1169,6 +1217,12 @@
    "detail": "I don't know how to \"rescale each one by subtracting the minimum and dividing by the difference between the maximum and minimum.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list of numbers and normalize them.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 2 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "[(((min(numbers) * -1) + x) / ((min(numbers) * -1) + max(numbers))) for x in numbers]"
@@ -1284,6 +1338,12 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of numbers and\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take a list of numbers and standardize them.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 2 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -1404,6 +1464,12 @@
    "detail": "I don't know how to \"multiply their matching elements pairwise and add up the products.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take two vectors, multiply them element by element, and add them up.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 2 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sum([(x * y) for x, y in u, v])"
@@ -1522,6 +1588,12 @@
    "ok": false,
    "detail": "I don't know how to \"Take a vector and return the square root of the sum of its squared components.\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take a vector and find the magnitude.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -1649,6 +1721,12 @@
    "detail": "I don't know how to \"subtract their coordinates pairwise\": \"coordinates pairwise\" is not a number or something I can measure",
    "code": null
   },
+  "lifted": {
+   "english": "Take two points and find the distance between them.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sqrt(sum([(((y * -1) + x) * ((y * -1) + x)) for x, y in p, q]))"
@@ -1754,6 +1832,9 @@
    "detail": "I don't know how to \"Take a list of numbers and return a list where each position holds the sum of everything up to and including that element.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "cumsum(numbers)"
@@ -1858,6 +1939,12 @@
    "ok": false,
    "detail": "I don't know how to \"Given a whole number n\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take a number and multiply all the numbers from 1 to it.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 4 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -1970,6 +2057,9 @@
    "detail": "I don't know how to \"counting from 0 for n = 0 and 1 for n = 1.\".",
    "code": null
   },
+  "lifted": {
+   "error": "a loop I can't put into words: a, b = b, a + b"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "fib(n)"
@@ -2074,6 +2164,9 @@
    "ok": false,
    "detail": "I don't know how to \"return False if it is below 2 or has any divisor between 2 and its square root\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't put this line into words: if n < 2:"
   },
   "equivalence": {
    "verdict": "proved",
@@ -2180,6 +2273,9 @@
    "detail": "I don't know how to \"Take two integers and return their greatest common divisor using Euclid's algorithm.\".",
    "code": null
   },
+  "lifted": {
+   "error": "I can't put this line into words: while b:"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "gcd(a, b)"
@@ -2284,6 +2380,9 @@
    "ok": false,
    "detail": "I don't know how to \"return their least common multiple by dividing their product by their greatest common divisor.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't put this line into words: while y:"
   },
   "equivalence": {
    "verdict": "proved",
@@ -2405,6 +2504,12 @@
    "detail": "I don't know how to \"Take the two short sides of a right triangle and return the square root of the sum of their squares.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take two numbers and find the hypotenuse.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sqrt(((a * a) + (b * b)))"
@@ -2523,6 +2628,12 @@
    "ok": true,
    "detail": "matches the reference on 4 inputs",
    "code": "def plus_ratio_product(celsius):\n    product = celsius * 9\n    ratio = product / 5\n    plus = ratio + 32\n    return plus\n"
+  },
+  "lifted": {
+   "english": "Take a temperature in celsius, multiply it by 9, divide it by 5, and add 32 to it.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 4 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -2643,6 +2754,12 @@
    "detail": "matches the reference on 4 inputs",
    "code": "def ratio_product_difference(fahrenheit):\n    difference = fahrenheit - 32\n    product = difference * 5\n    ratio = product / 9\n    return ratio\n"
   },
+  "lifted": {
+   "english": "Take a temperature in fahrenheit, subtract 32 from it, multiply it by 5, and divide it by 9.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 4 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "(((fahrenheit + -32) * 5) / 9)"
@@ -2748,6 +2865,9 @@
    "detail": "I don't know how to \"return 0 if it's negative\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "max(0, min(n, 100))"
@@ -2852,6 +2972,9 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_rounded(n):\n    rounded = round(n, 2)\n    return rounded\n"
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -2963,6 +3086,12 @@
    "ok": false,
    "detail": "I don't know how to \"Given two numbers a and b\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take two numbers, divide the first by the second, and multiply it by 100.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -3076,6 +3205,12 @@
    "detail": "matches the reference on 3 inputs",
    "code": "def halved_total(a, b):\n    total = a + b\n    halved = total / 2\n    return halved\n"
   },
+  "lifted": {
+   "english": "Take two numbers and find their average.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "((a + b) * 0.5)"
@@ -3180,6 +3315,12 @@
    "ok": false,
    "detail": "I don't know how to \"check whether dividing it by 2 leaves no remainder.\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take a number and check if it is even.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 4 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -3286,6 +3427,9 @@
    "detail": "I don't know how to \"Take a number and return 1 if it's positive\".",
    "code": null
   },
+  "lifted": {
+   "error": "I can't put this line into words: if n > 0:"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sign(n)"
@@ -3390,6 +3534,9 @@
    "ok": false,
    "detail": "I don't know how to \"return the sum of all whole numbers from 1 through n\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "proved",
@@ -3496,6 +3643,9 @@
    "detail": "I don't know how to \"keeping the first occurrence of each in the original order.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "dedupe(items)"
@@ -3601,6 +3751,9 @@
    "detail": "I don't know how to \"join all the inner lists end to end into one list.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -3704,6 +3857,12 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list and return a new list with the items in reverse order.\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take a list and reverse it.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -3809,6 +3968,12 @@
    "ok": false,
    "detail": "I don't know how to \"return them sorted from largest to smallest.\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take a list of numbers and sort them in descending order.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -3922,6 +4087,12 @@
    "detail": "I don't know how to \"return the first 3.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list of numbers, sort them in descending order, and take the first 3.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "take3(sortdesc(numbers))"
@@ -4027,6 +4198,9 @@
    "detail": "I don't know how to \"Given a list of items\".",
    "code": null
   },
+  "lifted": {
+   "error": "I can't read \"{\""
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -4130,6 +4304,9 @@
    "ok": false,
    "detail": "I don't know how to \"count how many elements are equal to that value.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "a step that works on an earlier value"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -4235,6 +4412,9 @@
    "detail": "I don't know how to \"split it into consecutive pieces of 3 items each\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -4339,6 +4519,9 @@
    "detail": "I don't know how to \"Take two lists and pair up their elements by position into tuples\".",
    "code": null
   },
+  "lifted": {
+   "error": "expected \")\""
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -4442,6 +4625,12 @@
    "ok": true,
    "detail": "matches the reference on 2 inputs",
    "code": "def get_last(items):\n    last = items[-1]\n    return last\n"
+  },
+  "lifted": {
+   "english": "Take a list and take the last one.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 2 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -4548,6 +4737,12 @@
    "detail": "I don't know how to \"Take a list and return the element at the front.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list and take the first one.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 2 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "first(items)"
@@ -4653,6 +4848,12 @@
    "detail": "I don't know how to \"keep only the ones that are divisible by 2.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list of numbers and keep the even ones.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "[x for x in numbers if ((x % 2) == 0)]"
@@ -4757,6 +4958,12 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_kept(numbers):\n    kept = [x for x in numbers if x > 0]\n    return kept\n"
+  },
+  "lifted": {
+   "english": "Take a list of numbers and keep the ones greater than 0.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
   },
   "equivalence": {
    "verdict": "proved",
@@ -4905,6 +5112,12 @@
    "detail": "I don't know how to \"pick out the even ones\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take a list of numbers, keep the even ones, square each, and add them up.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sum([(x * x) for x in [x for x in numbers if ((x % 2) == 0)]])"
@@ -5010,6 +5223,9 @@
    "detail": "I don't know how to \"Take a list of numbers and return the index of the largest value\".",
    "code": null
   },
+  "lifted": {
+   "error": "I can't put this line into words: for i, x in enumerate(numbers):"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "argmax(numbers)"
@@ -5114,6 +5330,9 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_rotated(items):\n    rotated = items[2:] + items[:2]\n    return rotated\n"
+  },
+  "lifted": {
+   "error": "a slice I can't put into words"
   },
   "equivalence": {
    "verdict": "proved",
@@ -5241,6 +5460,12 @@
    "detail": "I don't know how to \"return the combined list sorted in ascending order.\".",
    "code": null
   },
+  "lifted": {
+   "english": "Take two lists, combine them, and sort them.",
+   "same": true,
+   "ok": true,
+   "detail": "matches the reference on 2 inputs"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "sort(concat(xs, ys))"
@@ -5346,6 +5571,9 @@
    "detail": "I don't know how to \"keep the items of the first list that also appear in the second\".",
    "code": null
   },
+  "lifted": {
+   "error": "a condition I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -5449,6 +5677,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take two lists and return the items from the first one that do not appear in the second.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "expected \"]\""
   },
   "equivalence": {
    "verdict": "n/a"
@@ -5554,6 +5785,9 @@
    "detail": "I don't know how to \"return True if no item appears more than once\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "proved",
    "form": "unique(items)"
@@ -5658,6 +5892,12 @@
    "ok": false,
    "detail": "I don't know how to \"Take a string and return it spelled backwards.\".",
    "code": null
+  },
+  "lifted": {
+   "english": "Take a string and reverse it.",
+   "same": false,
+   "ok": true,
+   "detail": "matches the reference on 3 inputs"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -5792,6 +6032,9 @@
    "detail": "I don't know how to \"check whether it reads the same forwards and backwards.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -5895,6 +6138,9 @@
    "ok": false,
    "detail": "I don't know how to \"count how many of its characters are a\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -6006,6 +6252,9 @@
    "ok": false,
    "detail": "I don't know how to \"split it on whitespace and return how many words there are.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -6125,6 +6374,9 @@
    "detail": "I don't know how to \"capitalize the first letter of each word and lowercase the rest\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -6228,6 +6480,9 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_upper(text):\n    upper = \"\".join(c.upper() for c in text)\n    return upper\n"
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -6361,6 +6616,9 @@
    "detail": "I don't know how to \"replace every run of characters that aren't letters or digits with a single hyphen\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -6464,6 +6722,9 @@
    "ok": false,
    "detail": "I don't know how to \"remove the whitespace from its beginning and end.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -6575,6 +6836,9 @@
    "ok": false,
    "detail": "I don't know how to \"return the longest one\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -6715,6 +6979,9 @@
    "detail": "matches the reference on 2 inputs",
    "code": "def upper_joined_initial(phrase):\n    initial = [x[0] for x in phrase.split()]\n    joined = \"\".join(initial)\n    upper = joined.upper()\n    return upper\n"
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -6818,6 +7085,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a string and return a dictionary of how many times each character appears in it.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't read \"{\""
   },
   "equivalence": {
    "verdict": "n/a"
@@ -6931,6 +7201,9 @@
    "detail": "I don't know how to \"check whether sorting their characters gives the same result.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -7034,6 +7307,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take some text and swap every occurrence of \"cat\" with \"dog\".\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -7139,6 +7415,9 @@
    "detail": "I don't know how to \"check whether its first four characters are \"http\".\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -7242,6 +7521,9 @@
    "ok": false,
    "detail": "I don't know how to \"put an underscore before every capital letter except at the very start\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -7347,6 +7629,9 @@
    "detail": "I don't know how to \"return it unchanged if it is 10 characters or fewer\".",
    "code": null
   },
+  "lifted": {
+   "error": "a conditional result"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -7450,6 +7735,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take some text and shift every letter 3 places forward in the alphabet\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -7555,6 +7843,9 @@
    "detail": "I don't know how to \"find every run of digits in it and return them as a list of integers.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -7658,6 +7949,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take some text and return a list of all the email addresses found in it.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -7777,6 +8071,9 @@
    "detail": "I don't know how to \"join them back with single spaces.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -7881,6 +8178,9 @@
    "detail": "matches the reference on 2 inputs",
    "code": "def get_inverted(mapping):\n    inverted = {v: k for k, v in mapping.items()}\n    return inverted\n"
   },
+  "lifted": {
+   "error": "I can't read \"{\""
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -7984,6 +8284,9 @@
    "ok": false,
    "detail": "I don't know how to \"return a new dictionary with the same entries ordered by value from smallest to largest.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't read \":\""
   },
   "equivalence": {
    "verdict": "n/a"
@@ -8094,6 +8397,9 @@
    "detail": "I don't know how to \"Take two dictionaries and combine them into a new one\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -8198,6 +8504,9 @@
    "detail": "I don't know how to \"return a list of its keys.\".",
    "code": null
   },
+  "lifted": {
+   "error": "the function returns its input unchanged"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -8301,6 +8610,9 @@
    "ok": true,
    "detail": "matches the reference on 2 inputs",
    "code": "def get_kept(mapping):\n    kept = {k: v for k, v in mapping.items() if v > 10}\n    return kept\n"
+  },
+  "lifted": {
+   "error": "I can't read \"{\""
   },
   "equivalence": {
    "verdict": "n/a"
@@ -8412,6 +8724,9 @@
    "detail": "I don't know how to \"group them into a dictionary keyed by first letter\".",
    "code": null
   },
+  "lifted": {
+   "error": "I can't read \"{\""
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -8515,6 +8830,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of keys and a list of values and zip them together into a dictionary.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't read \"{\""
   },
   "equivalence": {
    "verdict": "n/a"
@@ -8620,6 +8938,9 @@
    "detail": "I don't know how to \"add up all of its values.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -8723,6 +9044,9 @@
    "ok": false,
    "detail": "I don't know how to \"open the file\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't put this line into words: with open(path) as f:"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -8834,6 +9158,9 @@
    "ok": false,
    "detail": "I don't know how to \"read the file and return its lines as a list\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't put this line into words: with open(path) as f:"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -8953,6 +9280,9 @@
    "detail": "I don't know how to \"Take a path to a text file and return how many lines it contains.\".",
    "code": null
   },
+  "lifted": {
+   "error": "I can't put this line into words: with open(path) as f:"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -9056,6 +9386,9 @@
    "ok": false,
    "detail": "I don't know how to \"replacing whatever was there.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't put this line into words: with open(path, \"w\") as f:"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -9163,6 +9496,9 @@
    "ok": false,
    "detail": "I don't know how to \"add the line plus a newline to the end of that file.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "I can't put this line into words: with open(path, \"a\") as f:"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -9275,6 +9611,9 @@
    "detail": "I don't know how to \"open the file and parse its contents as JSON.\".",
    "code": null
   },
+  "lifted": {
+   "error": "I can't put this line into words: with open(path) as f:"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -9378,6 +9717,9 @@
    "ok": true,
    "detail": "matches the reference on 1 input",
    "code": "import json\nimport pathlib\n\n\ndef write_file(data, path):\n    pathlib.Path(path).write_text(json.dumps(data))\n"
+  },
+  "lifted": {
+   "error": "I can't put this line into words: with open(path, \"w\") as f:"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -9490,6 +9832,9 @@
    "detail": "I don't know how to \"Given a path to a CSV file\".",
    "code": null
   },
+  "lifted": {
+   "error": "I can't put this line into words: with open(path, newline=\"\") as f:"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -9601,6 +9946,9 @@
    "detail": "I don't know how to \"Take a directory path and return the names of the entries inside it.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -9704,6 +10052,9 @@
    "ok": false,
    "detail": "I don't know how to \"return whether anything exists there.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -9809,6 +10160,9 @@
    "detail": "I don't know how to \"Take a file path and return the file's size in bytes.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -9897,6 +10251,9 @@
    "ok": false,
    "detail": "I don't know how to \"Map an anonymous 4096-byte block of memory and return it.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -10004,6 +10361,9 @@
    "ok": false,
    "detail": "I don't know how to \"Start a macOS app\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -10117,6 +10477,9 @@
    "detail": "I don't know how to \"Given a shell command string\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -10206,6 +10569,9 @@
    "detail": "I don't know how to \"Look up the \"HOME\" environment variable and return its value\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -10294,6 +10660,9 @@
    "ok": false,
    "detail": "I don't know how to \"Return the current local date and time.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -10399,6 +10768,9 @@
    "detail": "matches the reference on 2 inputs",
    "code": "import time\n\n\ndef wait(seconds):\n    time.sleep(seconds)\n"
   },
+  "lifted": {
+   "error": "I can't put this line into words: time.sleep(seconds)"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -10487,6 +10859,9 @@
    "ok": false,
    "detail": "I don't know how to \"Report how many CPUs this machine has.\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -10592,6 +10967,9 @@
    "detail": "I don't know how to \"download it and return the response body decoded as text.\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -10695,6 +11073,9 @@
    "ok": false,
    "detail": "I don't know how to \"encode it as bytes\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
@@ -10800,6 +11181,9 @@
    "detail": "I don't know how to \"encode it to bytes\".",
    "code": null
   },
+  "lifted": {
+   "error": "an expression I can't follow"
+  },
   "equivalence": {
    "verdict": "n/a"
   }
@@ -10888,6 +11272,9 @@
    "ok": false,
    "detail": "I don't know how to \"Pick a random whole number from 1 to 6\".",
    "code": null
+  },
+  "lifted": {
+   "error": "an expression I can't follow"
   },
   "equivalence": {
    "verdict": "n/a"
