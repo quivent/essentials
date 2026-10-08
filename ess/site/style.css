@@ -12,6 +12,7 @@
   --str: #0F766E;
   --hl: rgba(29, 78, 216, .09);
   --hl-strong: rgba(29, 78, 216, .16);
+  --lift: 0 1px 2px rgba(20, 26, 40, .04), 0 2px 8px rgba(20, 26, 40, .05);
 
   --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -29,6 +30,7 @@
     --bg: #0E1014; --surface: #151920; --code-bg: #11141A; --ink: #E6E8ED; --muted: #99A0AD; --line: #282D37;
     --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
     --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
+    --lift: 0 1px 0 rgba(255, 255, 255, .03) inset;
     color-scheme: dark;
   }
 }
@@ -36,6 +38,7 @@
   --bg: #0E1014; --surface: #151920; --code-bg: #11141A; --ink: #E6E8ED; --muted: #99A0AD; --line: #282D37;
   --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
   --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
+  --lift: 0 1px 0 rgba(255, 255, 255, .03) inset;
   color-scheme: dark;
 }
 
@@ -66,16 +69,17 @@ p code, li code, td code { font-size: .9em; background: var(--code-bg); border: 
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .brand { font: 700 var(--step-1)/1 var(--display); letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
 .brand span { color: var(--must); }
-.bar nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: var(--step--1); }
-.bar nav a { color: var(--muted); text-decoration: none; }
-.bar nav a:hover { color: var(--ink); }
+.bar nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: var(--step--1); }
+.bar nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-weight: 500; }
+.bar nav a:hover { color: var(--ink); background: var(--surface); }
+.bar nav a[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 
 /* hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 72px 56px; }
 .eyebrow { font: 500 var(--step--1)/1.2 var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 20px; }
 h1 { font: 700 var(--step-4)/.98 var(--display); font-variation-settings: "wdth" 82; letter-spacing: -.035em; margin: 0 0 28px; text-wrap: balance; }
 .sure { display: inline-block; white-space: nowrap; }
-.sure .glyph { display: inline-block; width: .55em; text-align: center; color: var(--must); transition: color .4s; }
+.sure .glyph { display: inline-block; width: .42em; text-align: center; color: var(--must); transition: color .4s; }
 .sure .word { text-decoration: underline solid var(--must) .07em; text-underline-offset: .12em; transition: text-decoration-color .4s; }
 .sure[data-m="rough"] .glyph { color: var(--rough); }
 .sure[data-m="rough"] .word { text-decoration: underline wavy var(--rough) .05em; }
@@ -86,10 +90,13 @@ h1 { font: 700 var(--step-4)/.98 var(--display); font-variation-settings: "wdth"
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--step--1)/1 var(--body); padding: 12px 18px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; }
 .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn { transition: border-color .15s, background .15s; box-shadow: var(--lift); }
 .btn:hover { border-color: var(--muted); }
 
 /* code panes */
-.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; box-shadow: var(--lift); }
+/* prose-like code (Ess, Eng) wraps with a hanging indent instead of running off the edge */
+.code.wrap .ln { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: calc(16px + 4ch); text-indent: -4ch; }
 .pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--muted); flex-wrap: wrap; }
 .code { margin: 0; padding: 14px 0; overflow-x: auto; background: var(--code-bg); font: 400 13px/1.7 var(--mono); tab-size: 4; }
 .code .ln { display: block; padding-inline: 16px; white-space: pre; min-height: 1.7em; transition: background .15s, opacity .2s; }

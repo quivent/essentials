@@ -15,7 +15,6 @@ body { margin: 0; }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
-.bar nav a[aria-current="page"] { color: var(--ink); }
 
 .intro { padding-block: 56px 36px; }
 .intro h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); margin-bottom: 16px; }
@@ -107,7 +106,7 @@ img { max-width: 100%; }
               <button class="chip note" data-lens="note" aria-pressed="false"><b>#</b>note</button>
             </div>
           </div>
-          <pre class="code tall" id="ess-code"></pre>
+          <pre class="code wrap tall" id="ess-code"></pre>
         </div>
         <div class="pane" id="out-pane">
           <div class="pane-head"><div class="files" role="tablist" id="files" aria-label="Lowered files"></div><span id="out-lang"></span></div>
