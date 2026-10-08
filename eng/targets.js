@@ -705,15 +705,157 @@
     const helpers = [...new Set(m.helpers.flatMap(h => (h === "lcm" ? ["gcd", "lcm"] : [h])))];
     for (const h of helpers) out.push("", ...X86_HELPERS[h]);
     if (consts.size) {
-      out.push("", ".section .rodata", ".align 16");
+      out.push("", "# constants, placed after the code so the machine code below is one self-contained image");
       for (const [k, l] of consts) {
-        if (k === "absmask") out.push(`${l}:`, "    .quad 0x7fffffffffffffff, 0");
-        else if (k === "signbit") out.push(`${l}:`, "    .quad 0x8000000000000000, 0");
+        if (k === "absmask") out.push(`${l}:`, "    .quad 0x7fffffffffffffff");
+        else if (k === "signbit") out.push(`${l}:`, "    .quad 0x8000000000000000");
         else { const bits = new DataView(new ArrayBuffer(8)); bits.setFloat64(0, +k, true); out.push(`${l}:`, `    .quad 0x${bits.getBigUint64(0, true).toString(16).padStart(16, "0")}   # ${k}`); }
       }
     }
     out.push("", '.section .note.GNU-stack,"",@progbits');
     return out.join("\n") + "\n";
+  }
+
+
+  // ---------- x86-64 machine code: an encoder for the instructions toX86 writes ----------
+  // Two passes: lay out every instruction with short jumps, widen any jump that doesn't reach, repeat.
+  const R64 = ["rax", "rcx", "rdx", "rbx", "rsp", "rbp", "rsi", "rdi", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15"];
+  const R32 = ["eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi", "r8d", "r9d", "r10d", "r11d", "r12d", "r13d", "r14d", "r15d"];
+  const R8 = ["al", "cl", "dl", "bl", "spl", "bpl", "sil", "dil", "r8b", "r9b", "r10b", "r11b", "r12b", "r13b", "r14b", "r15b"];
+  const CC = { o: 0, no: 1, b: 2, c: 2, nae: 2, ae: 3, nb: 3, nc: 3, e: 4, z: 4, ne: 5, nz: 5, be: 6, na: 6, a: 7, nbe: 7, s: 8, ns: 9, p: 10, np: 11, l: 12, nge: 12, ge: 13, nl: 13, le: 14, ng: 14, g: 15, nle: 15 };
+  const SSE = { movsd: ["f2", 0x10], addsd: ["f2", 0x58], mulsd: ["f2", 0x59], subsd: ["f2", 0x5c], minsd: ["f2", 0x5d], divsd: ["f2", 0x5e], maxsd: ["f2", 0x5f], sqrtsd: ["f2", 0x51], movapd: ["66", 0x28], andpd: ["66", 0x54], xorpd: ["66", 0x57], ucomisd: ["66", 0x2e] };
+  const ALU = { add: [0x01, 0x03, 0], or: [0x09, 0x0b, 1], and: [0x21, 0x23, 4], sub: [0x29, 0x2b, 5], xor: [0x31, 0x33, 6], cmp: [0x39, 0x3b, 7] };
+  const fits8 = v => v >= -128 && v <= 127;
+  const le32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+
+  function operand(t) {
+    t = t.trim().replace(/^(?:qword|dword|byte) ptr /, "");
+    let i;
+    if ((i = R64.indexOf(t)) >= 0) return { k: "r", r: i, w: 64 };
+    if ((i = R32.indexOf(t)) >= 0) return { k: "r", r: i, w: 32 };
+    if ((i = R8.indexOf(t)) >= 0) return { k: "r", r: i, w: 8 };
+    if (/^xmm\d+$/.test(t)) return { k: "x", r: +t.slice(3) };
+    if (/^-?(0x[0-9a-f]+|\d+)$/i.test(t)) return { k: "i", v: Number(t) };
+    const m = t.match(/^\[(.+)\]$/);
+    if (m) {
+      const mem = { k: "m", base: null, index: null, scale: 1, disp: 0, rip: null };
+      for (const part of m[1].replace(/\s*-\s*/g, " + -").split(/\s*\+\s*/)) {
+        if (part === "rip") mem.rip = true;
+        else if (/\*/.test(part)) { const [r, sc] = part.split("*"); mem.index = R64.indexOf(r.trim()); mem.scale = +sc; }
+        else if (R64.includes(part)) { if (mem.base === null) mem.base = R64.indexOf(part); else mem.index = R64.indexOf(part); }
+        else if (/^-?\d+$/.test(part)) mem.disp += +part;
+        else mem.label = part;
+      }
+      return mem;
+    }
+    return { k: "l", name: t };
+  }
+  // ModRM (+ SIB + displacement) for reg field `reg` and register-or-memory operand `rm`
+  function modrm(reg, rm, labelAt) {
+    if (rm.k === "r" || rm.k === "x") return { bytes: [0xc0 | ((reg & 7) << 3) | (rm.r & 7)], rexB: rm.r >> 3, rexX: 0 };
+    if (rm.rip) return { bytes: [((reg & 7) << 3) | 5, ...le32(0)], rexB: 0, rexX: 0, rip: rm.label };
+    const base = rm.base, needSib = rm.index !== null || (base & 7) === 4;
+    const mod = rm.disp === 0 && (base & 7) !== 5 ? 0 : fits8(rm.disp) ? 1 : 2;
+    const out = [(mod << 6) | ((reg & 7) << 3) | (needSib ? 4 : base & 7)];
+    if (needSib) out.push(({ 1: 0, 2: 1, 4: 2, 8: 3 }[rm.scale] << 6) | (((rm.index ?? 4) & 7) << 3) | (base & 7));
+    if (mod === 1) out.push(rm.disp & 255); else if (mod === 2) out.push(...le32(rm.disp));
+    return { bytes: out, rexB: base >> 3, rexX: rm.index !== null ? rm.index >> 3 : 0 };
+  }
+  const rex = (w, r, x, b, force) => (w || r || x || b || force ? [0x40 | (w << 3) | (r << 2) | (x << 1) | b] : []);
+  // one instruction -> { bytes, fix } where fix describes a pc-relative field to patch after layout
+  function encodeOne(mn, ops, long) {
+    const [a, b] = ops;
+    const enc = (prefix, w, reg, rm, opcode, force8) => {
+      const m = modrm(reg, rm);
+      const force = force8 && ((rm.k === "r" && rm.w === 8 && rm.r >= 4) || false);
+      const bytes = [...prefix, ...rex(w, reg >> 3, m.rexX, m.rexB, force), ...opcode, ...m.bytes];
+      return m.rip ? { bytes, fix: { at: bytes.length - 4, label: m.rip, rel: "rip" } } : { bytes };
+    };
+    if (SSE[mn]) {
+      const [pre, op] = SSE[mn];
+      const store = mn === "movsd" && a.k === "m";
+      const [reg, rm] = store ? [b.r, a] : [a.r, b];
+      return enc([parseInt(pre, 16)], 0, reg, rm, [0x0f, store ? 0x11 : op]);
+    }
+    if (mn === "cvtsi2sd") return enc([0xf2], 1, a.r, b, [0x0f, 0x2a]);
+    if (mn === "cvttsd2si") return enc([0xf2], 1, a.r, b, [0x0f, 0x2c]);
+    if (mn === "mov") {
+      if (a.k === "r" && b.k === "i") {
+        if (a.w === 32) return { bytes: [...rex(0, 0, 0, a.r >> 3), 0xb8 + (a.r & 7), ...le32(b.v)] };
+        return enc([], 1, 0, a, [0xc7]).bytes ? { bytes: [...enc([], 1, 0, a, [0xc7]).bytes, ...le32(b.v)] } : null;
+      }
+      if (a.k === "m" && b.k === "i") { const e = enc([], 1, 0, a, [0xc7]); return { bytes: [...e.bytes, ...le32(b.v)] }; }
+      if (b.k === "r") return enc([], a.w !== 32 ? 1 : 0, b.r, a, [0x89]);
+      return enc([], a.w !== 32 ? 1 : 0, a.r, b, [0x8b]);
+    }
+    if (ALU[mn]) {
+      const [toRm, toReg, ext] = ALU[mn];
+      const w = (a.w || 64) === 64 ? 1 : 0;
+      if (b.k === "i") { const e = enc([], w, ext, a, [fits8(b.v) ? 0x83 : 0x81]); return { bytes: [...e.bytes, ...(fits8(b.v) ? [b.v & 255] : le32(b.v))] }; }
+      if (b.k === "m") return enc([], w, a.r, b, [toReg]);
+      return enc([], w, b.r, a, [toRm]);
+    }
+    if (mn === "test") return enc([], a.w === 32 ? 0 : 1, b.r, a, [0x85]);
+    if (mn === "imul") return enc([], 1, a.r, b, [0x0f, 0xaf]);
+    if (mn === "lea") return enc([], 1, a.r, b, [0x8d]);
+    if (mn === "xchg") return enc([], 1, b.r, a, [0x87]);
+    if (mn === "movzx") return enc([], 1, a.r, b, [0x0f, 0xb6], true);
+    if (/^set/.test(mn)) return enc([], 0, 0, a, [0x0f, 0x90 | CC[mn.slice(3)]], true);
+    const unary = { idiv: [0xf7, 7], neg: [0xf7, 3], inc: [0xff, 0], dec: [0xff, 1] }[mn];
+    if (unary) return enc([], 1, unary[1], a, [unary[0]]);
+    if (mn === "push") return { bytes: [...rex(0, 0, 0, a.r >> 3), 0x50 + (a.r & 7)] };
+    if (mn === "pop") return { bytes: [...rex(0, 0, 0, a.r >> 3), 0x58 + (a.r & 7)] };
+    if (mn === "cqo") return { bytes: [0x48, 0x99] };
+    if (mn === "leave") return { bytes: [0xc9] };
+    if (mn === "ret") return { bytes: [0xc3] };
+    if (mn === "call") return { bytes: [0xe8, 0, 0, 0, 0], fix: { at: 1, label: a.name, rel: "rel32" } };
+    if (mn === "jmp") return long ? { bytes: [0xe9, 0, 0, 0, 0], fix: { at: 1, label: a.name, rel: "rel32" } } : { bytes: [0xeb, 0], fix: { at: 1, label: a.name, rel: "rel8" } };
+    if (mn[0] === "j" && CC[mn.slice(1)] !== undefined) {
+      const c = CC[mn.slice(1)];
+      return long ? { bytes: [0x0f, 0x80 | c, 0, 0, 0, 0], fix: { at: 2, label: a.name, rel: "rel32" } } : { bytes: [0x70 | c, 0], fix: { at: 1, label: a.name, rel: "rel8" } };
+    }
+    throw new Unsupported(`encoding ${mn}`);
+  }
+  function encodeX86(asm) {
+    const items = [];
+    for (const raw of asm.split("\n")) {
+      const line = raw.replace(/#.*/, "").trim();
+      if (!line) { items.push({ text: raw, kind: "blank" }); continue; }
+      if (/^\.section/.test(line)) break;
+      if (/^[\w.]+:$/.test(line)) { items.push({ text: raw, kind: "label", name: line.slice(0, -1) }); continue; }
+      if (/^\.quad /.test(line)) { const v = BigInt(line.split(/\s+/)[1]); const b = []; for (let k = 0n; k < 8n; k++) b.push(Number((v >> (8n * k)) & 255n)); items.push({ text: raw, kind: "data", bytes: b }); continue; }
+      if (/^\./.test(line)) { items.push({ text: raw, kind: "directive" }); continue; }
+      const sp = line.indexOf(" ");
+      const mn = sp < 0 ? line : line.slice(0, sp), args = sp < 0 ? [] : line.slice(sp + 1).split(/,(?![^\[]*\])/).map(operand);
+      items.push({ text: raw, kind: "ins", mn, args, long: false });
+    }
+    for (let pass = 0; pass < 20; pass++) {
+      let pc = 0; const labels = {};
+      for (const it of items) {
+        it.at = pc;
+        if (it.kind === "label") labels[it.name] = pc;
+        if (it.kind === "ins") { it.enc = encodeOne(it.mn, it.args, it.long); pc += it.enc.bytes.length; }
+        if (it.kind === "data") pc += 8;
+      }
+      let grew = false;
+      for (const it of items) {
+        if (it.kind !== "ins" || !it.enc.fix) continue;
+        const target = labels[it.enc.fix.label];
+        if (target === undefined) throw new Unsupported(`label ${it.enc.fix.label}`);
+        const rel = target - (it.at + it.enc.bytes.length);
+        if (it.enc.fix.rel === "rel8" && !fits8(rel)) { it.long = true; grew = true; continue; }
+        const at = it.enc.fix.at;
+        if (it.enc.fix.rel === "rel8") it.enc.bytes[at] = rel & 255;
+        else le32(rel).forEach((b, k) => (it.enc.bytes[at + k] = b));
+      }
+      if (!grew) {
+        const bytes = items.flatMap(it => (it.kind === "ins" ? it.enc.bytes : it.kind === "data" ? it.bytes : []));
+        const hex = b => b.map(x => x.toString(16).padStart(2, "0")).join(" ");
+        const listing = items.filter(it => it.kind !== "blank").map(it => ({ text: it.text, hex: it.kind === "ins" ? hex(it.enc.bytes) : it.kind === "data" ? hex(it.bytes) : "", at: it.at }));
+        return { listing, bytes: new Uint8Array(bytes) };
+      }
+    }
+    throw new Unsupported("jump layout");
   }
 
   // ---------- all targets for one IR ----------
@@ -723,6 +865,7 @@
     rust: { name: "Rust", make: toRust },
     go: { name: "Go", make: toGo },
     x86: { name: "x86-64", make: toX86 },
+    x86bytes: { name: "x86-64 machine code", make: ir => { const asm = toX86(ir); return { asm, ...encodeX86(asm) }; } },
     wasm: { name: "WebAssembly", make: ir => toWasm(ir) },
   };
   function generate(ir, which) {
@@ -732,7 +875,7 @@
     catch (e) { if (e instanceof Unsupported) return { ok: false, error: e.message }; throw e; }
   }
 
-  const Targets = { generate, TARGETS, infer, Unsupported };
+  const Targets = { generate, TARGETS, infer, Unsupported, encodeX86 };
   if (typeof module !== "undefined" && module.exports) module.exports = Targets;
   else root.EngTargets = Targets;
 })(typeof window !== "undefined" ? window : globalThis);

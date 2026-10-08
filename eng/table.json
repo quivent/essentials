@@ -43,6 +43,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -85,6 +86,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -127,6 +129,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -169,6 +172,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -197,6 +201,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -233,6 +238,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -275,6 +281,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: median (it needs the whole list in memory)",
+     "x86bytes": "unsupported: median (it needs the whole list in memory)",
      "wasm": "unsupported: median (it needs the whole list in memory)"
     }
    },
@@ -303,6 +310,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: median (it needs the whole list in memory)",
+     "x86bytes": "unsupported: median (it needs the whole list in memory)",
      "wasm": "unsupported: median (it needs the whole list in memory)"
     }
    },
@@ -331,6 +339,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: median (it needs the whole list in memory)",
+     "x86bytes": "unsupported: median (it needs the whole list in memory)",
      "wasm": "unsupported: median (it needs the whole list in memory)"
     }
    }
@@ -373,6 +382,7 @@
      "rust": "no neutral form: find the mode.",
      "go": "no neutral form: find the mode.",
      "x86": "no neutral form: find the mode.",
+     "x86bytes": "no neutral form: find the mode.",
      "wasm": "no neutral form: find the mode."
     }
    },
@@ -401,6 +411,7 @@
      "rust": "no neutral form: find the most common item.",
      "go": "no neutral form: find the most common item.",
      "x86": "no neutral form: find the most common item.",
+     "x86bytes": "no neutral form: find the most common item.",
      "wasm": "no neutral form: find the most common item."
     }
    },
@@ -436,6 +447,7 @@
      "rust": "no neutral form: count how many times each item appears",
      "go": "no neutral form: count how many times each item appears",
      "x86": "no neutral form: count how many times each item appears",
+     "x86bytes": "no neutral form: count how many times each item appears",
      "wasm": "no neutral form: count how many times each item appears"
     }
    }
@@ -478,6 +490,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -521,6 +534,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -549,6 +563,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -591,6 +606,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -626,6 +642,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -676,6 +693,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -725,6 +743,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -753,6 +772,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -788,6 +808,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -830,6 +851,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -858,6 +880,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -886,6 +909,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -928,6 +952,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -956,6 +981,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -984,6 +1010,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -1027,6 +1054,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    },
@@ -1056,6 +1084,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    },
@@ -1093,6 +1122,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    }
@@ -1136,6 +1166,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    },
@@ -1165,6 +1196,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    },
@@ -1202,6 +1234,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    }
@@ -1251,6 +1284,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1279,6 +1313,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1314,6 +1349,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -1356,6 +1392,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1398,6 +1435,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1426,6 +1464,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -1489,6 +1528,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1517,6 +1557,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1545,6 +1586,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -1587,6 +1629,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: cumsum (it needs the whole list in memory)",
+     "x86bytes": "unsupported: cumsum (it needs the whole list in memory)",
      "wasm": "unsupported: cumsum (it needs the whole list in memory)"
     }
    },
@@ -1615,6 +1658,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: cumsum (it needs the whole list in memory)",
+     "x86bytes": "unsupported: cumsum (it needs the whole list in memory)",
      "wasm": "unsupported: cumsum (it needs the whole list in memory)"
     }
    },
@@ -1643,6 +1687,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: cumsum (it needs the whole list in memory)",
+     "x86bytes": "unsupported: cumsum (it needs the whole list in memory)",
      "wasm": "unsupported: cumsum (it needs the whole list in memory)"
     }
    }
@@ -1685,6 +1730,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1713,6 +1759,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1741,6 +1788,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -1785,6 +1833,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1815,6 +1864,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1845,6 +1895,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -1887,6 +1938,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1915,6 +1967,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -1943,6 +1996,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -1985,6 +2039,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2013,6 +2068,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2041,6 +2097,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -2083,6 +2140,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2111,6 +2169,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2139,6 +2198,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -2196,6 +2256,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2224,6 +2285,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2252,6 +2314,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -2294,6 +2357,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2336,6 +2400,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2364,6 +2429,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -2406,6 +2472,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2448,6 +2515,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2476,6 +2544,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -2518,6 +2587,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2546,6 +2616,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2574,6 +2645,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -2616,6 +2688,7 @@
      "rust": "no neutral form: round it to 2 decimal places.",
      "go": "no neutral form: round it to 2 decimal places.",
      "x86": "no neutral form: round it to 2 decimal places.",
+     "x86bytes": "no neutral form: round it to 2 decimal places.",
      "wasm": "no neutral form: round it to 2 decimal places."
     }
    },
@@ -2644,6 +2717,7 @@
      "rust": "no neutral form: round to two decimals.",
      "go": "no neutral form: round to two decimals.",
      "x86": "no neutral form: round to two decimals.",
+     "x86bytes": "no neutral form: round to two decimals.",
      "wasm": "no neutral form: round to two decimals."
     }
    },
@@ -2672,6 +2746,7 @@
      "rust": "no neutral form: round it to 2 places.",
      "go": "no neutral form: round it to 2 places.",
      "x86": "no neutral form: round it to 2 places.",
+     "x86bytes": "no neutral form: round it to 2 places.",
      "wasm": "no neutral form: round it to 2 places."
     }
    }
@@ -2721,6 +2796,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2749,6 +2825,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2777,6 +2854,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -2819,6 +2897,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2854,6 +2933,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2882,6 +2962,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -2924,6 +3005,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2952,6 +3034,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -2980,6 +3063,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -3022,6 +3106,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sign",
+     "x86bytes": "unsupported: sign",
      "wasm": "unsupported: sign"
     }
    },
@@ -3050,6 +3135,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sign",
+     "x86bytes": "unsupported: sign",
      "wasm": "unsupported: sign"
     }
    },
@@ -3078,6 +3164,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sign",
+     "x86bytes": "unsupported: sign",
      "wasm": "unsupported: sign"
     }
    }
@@ -3120,6 +3207,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -3148,6 +3236,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    },
@@ -3176,6 +3265,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "ok",
+     "x86bytes": "ok",
      "wasm": "ok"
     }
    }
@@ -3218,6 +3308,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -3246,6 +3337,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -3274,6 +3366,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    }
@@ -3316,6 +3409,7 @@
      "rust": "no neutral form: the input \"lists\"",
      "go": "no neutral form: the input \"lists\"",
      "x86": "no neutral form: the input \"lists\"",
+     "x86bytes": "no neutral form: the input \"lists\"",
      "wasm": "no neutral form: the input \"lists\""
     }
    },
@@ -3344,6 +3438,7 @@
      "rust": "no neutral form: the input \"lists\"",
      "go": "no neutral form: the input \"lists\"",
      "x86": "no neutral form: the input \"lists\"",
+     "x86bytes": "no neutral form: the input \"lists\"",
      "wasm": "no neutral form: the input \"lists\""
     }
    },
@@ -3372,6 +3467,7 @@
      "rust": "no neutral form: the input \"lists\"",
      "go": "no neutral form: the input \"lists\"",
      "x86": "no neutral form: the input \"lists\"",
+     "x86bytes": "no neutral form: the input \"lists\"",
      "wasm": "no neutral form: the input \"lists\""
     }
    }
@@ -3414,6 +3510,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -3442,6 +3539,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -3470,6 +3568,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    }
@@ -3512,6 +3611,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "x86bytes": "unsupported: sortdesc (it needs the whole list in memory)",
      "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
     }
    },
@@ -3540,6 +3640,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "x86bytes": "unsupported: sortdesc (it needs the whole list in memory)",
      "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
     }
    },
@@ -3568,6 +3669,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "x86bytes": "unsupported: sortdesc (it needs the whole list in memory)",
      "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
     }
    }
@@ -3617,6 +3719,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "x86bytes": "unsupported: sortdesc (it needs the whole list in memory)",
      "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
     }
    },
@@ -3645,6 +3748,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "x86bytes": "unsupported: sortdesc (it needs the whole list in memory)",
      "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
     }
    },
@@ -3673,6 +3777,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: sortdesc (it needs the whole list in memory)",
+     "x86bytes": "unsupported: sortdesc (it needs the whole list in memory)",
      "wasm": "unsupported: sortdesc (it needs the whole list in memory)"
     }
    }
@@ -3715,6 +3820,7 @@
      "rust": "no neutral form: count how many times each item appears.",
      "go": "no neutral form: count how many times each item appears.",
      "x86": "no neutral form: count how many times each item appears.",
+     "x86bytes": "no neutral form: count how many times each item appears.",
      "wasm": "no neutral form: count how many times each item appears."
     }
    },
@@ -3743,6 +3849,7 @@
      "rust": "no neutral form: count the occurrences of each item.",
      "go": "no neutral form: count the occurrences of each item.",
      "x86": "no neutral form: count the occurrences of each item.",
+     "x86bytes": "no neutral form: count the occurrences of each item.",
      "wasm": "no neutral form: count the occurrences of each item."
     }
    },
@@ -3771,6 +3878,7 @@
      "rust": "no neutral form: tally its items.",
      "go": "no neutral form: tally its items.",
      "x86": "no neutral form: tally its items.",
+     "x86bytes": "no neutral form: tally its items.",
      "wasm": "no neutral form: tally its items."
     }
    }
@@ -3813,6 +3921,7 @@
      "rust": "no neutral form: the input \"value\"",
      "go": "no neutral form: the input \"value\"",
      "x86": "no neutral form: the input \"value\"",
+     "x86bytes": "no neutral form: the input \"value\"",
      "wasm": "no neutral form: the input \"value\""
     }
    },
@@ -3841,6 +3950,7 @@
      "rust": "no neutral form: the input \"value\"",
      "go": "no neutral form: the input \"value\"",
      "x86": "no neutral form: the input \"value\"",
+     "x86bytes": "no neutral form: the input \"value\"",
      "wasm": "no neutral form: the input \"value\""
     }
    },
@@ -3869,6 +3979,7 @@
      "rust": "no neutral form: the input \"value\"",
      "go": "no neutral form: the input \"value\"",
      "x86": "no neutral form: the input \"value\"",
+     "x86bytes": "no neutral form: the input \"value\"",
      "wasm": "no neutral form: the input \"value\""
     }
    }
@@ -3911,6 +4022,7 @@
      "rust": "no neutral form: split it into chunks of 3.",
      "go": "no neutral form: split it into chunks of 3.",
      "x86": "no neutral form: split it into chunks of 3.",
+     "x86bytes": "no neutral form: split it into chunks of 3.",
      "wasm": "no neutral form: split it into chunks of 3."
     }
    },
@@ -3939,6 +4051,7 @@
      "rust": "no neutral form: break it into groups of 3.",
      "go": "no neutral form: break it into groups of 3.",
      "x86": "no neutral form: break it into groups of 3.",
+     "x86bytes": "no neutral form: break it into groups of 3.",
      "wasm": "no neutral form: break it into groups of 3."
     }
    },
@@ -3967,6 +4080,7 @@
      "rust": "no neutral form: divide it into pieces of size 3.",
      "go": "no neutral form: divide it into pieces of size 3.",
      "x86": "no neutral form: divide it into pieces of size 3.",
+     "x86bytes": "no neutral form: divide it into pieces of size 3.",
      "wasm": "no neutral form: divide it into pieces of size 3."
     }
    }
@@ -4009,6 +4123,7 @@
      "rust": "no neutral form: pair them up.",
      "go": "no neutral form: pair them up.",
      "x86": "no neutral form: pair them up.",
+     "x86bytes": "no neutral form: pair them up.",
      "wasm": "no neutral form: pair them up."
     }
    },
@@ -4037,6 +4152,7 @@
      "rust": "no neutral form: zip them together.",
      "go": "no neutral form: zip them together.",
      "x86": "no neutral form: zip them together.",
+     "x86bytes": "no neutral form: zip them together.",
      "wasm": "no neutral form: zip them together."
     }
    },
@@ -4065,6 +4181,7 @@
      "rust": "no neutral form: match their items into pairs.",
      "go": "no neutral form: match their items into pairs.",
      "x86": "no neutral form: match their items into pairs.",
+     "x86bytes": "no neutral form: match their items into pairs.",
      "wasm": "no neutral form: match their items into pairs."
     }
    }
@@ -4107,6 +4224,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -4135,6 +4253,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -4163,6 +4282,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    }
@@ -4205,6 +4325,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -4233,6 +4354,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -4261,6 +4383,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    }
@@ -4303,6 +4426,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    },
@@ -4331,6 +4455,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    },
@@ -4359,6 +4484,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    }
@@ -4401,6 +4527,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    },
@@ -4429,6 +4556,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    },
@@ -4457,6 +4585,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: returning a list",
+     "x86bytes": "unsupported: returning a list",
      "wasm": "unsupported: returning a list"
     }
    }
@@ -4513,6 +4642,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: % on fractional numbers",
+     "x86bytes": "unsupported: % on fractional numbers",
      "wasm": "unsupported: % on fractional numbers"
     }
    },
@@ -4555,6 +4685,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: % on fractional numbers",
+     "x86bytes": "unsupported: % on fractional numbers",
      "wasm": "unsupported: % on fractional numbers"
     }
    },
@@ -4597,6 +4728,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: % on fractional numbers",
+     "x86bytes": "unsupported: % on fractional numbers",
      "wasm": "unsupported: % on fractional numbers"
     }
    }
@@ -4639,6 +4771,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: argmax (it needs the whole list in memory)",
+     "x86bytes": "unsupported: argmax (it needs the whole list in memory)",
      "wasm": "unsupported: argmax (it needs the whole list in memory)"
     }
    },
@@ -4667,6 +4800,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: argmax (it needs the whole list in memory)",
+     "x86bytes": "unsupported: argmax (it needs the whole list in memory)",
      "wasm": "unsupported: argmax (it needs the whole list in memory)"
     }
    },
@@ -4695,6 +4829,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: argmax (it needs the whole list in memory)",
+     "x86bytes": "unsupported: argmax (it needs the whole list in memory)",
      "wasm": "unsupported: argmax (it needs the whole list in memory)"
     }
    }
@@ -4737,6 +4872,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -4765,6 +4901,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    },
@@ -4793,6 +4930,7 @@
      "rust": "numbers only: this function's tests use text",
      "go": "numbers only: this function's tests use text",
      "x86": "numbers only: this function's tests use text",
+     "x86bytes": "numbers only: this function's tests use text",
      "wasm": "numbers only: this function's tests use text"
     }
    }
@@ -4842,6 +4980,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: zip",
+     "x86bytes": "unsupported: zip",
      "wasm": "unsupported: zip"
     }
    },
@@ -4877,6 +5016,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: zip",
+     "x86bytes": "unsupported: zip",
      "wasm": "unsupported: zip"
     }
    },
@@ -4912,6 +5052,7 @@
      "rust": "ok",
      "go": "ok",
      "x86": "unsupported: zip",
+     "x86bytes": "unsupported: zip",
      "wasm": "unsupported: zip"
     }
    }
@@ -4954,6 +5095,7 @@
      "rust": "no neutral form: find the items they have in common.",
      "go": "no neutral form: find the items they have in common.",
      "x86": "no neutral form: find the items they have in common.",
+     "x86bytes": "no neutral form: find the items they have in common.",
      "wasm": "no neutral form: find the items they have in common."
     }
    },
@@ -4982,6 +5124,7 @@
      "rust": "no neutral form: keep the items of the first that are also in the second.",
      "go": "no neutral form: keep the items of the first that are also in the second.",
      "x86": "no neutral form: keep the items of the first that are also in the second.",
+     "x86bytes": "no neutral form: keep the items of the first that are also in the second.",
      "wasm": "no neutral form: keep the items of the first that are also in the second."
     }
    },
@@ -5010,6 +5153,7 @@
      "rust": "no neutral form: find their intersection.",
      "go": "no neutral form: find their intersection.",
      "x86": "no neutral form: find their intersection.",
+     "x86bytes": "no neutral form: find their intersection.",
      "wasm": "no neutral form: find their intersection."
     }
    }
@@ -5052,6 +5196,7 @@
      "rust": "no neutral form: find the items in the first that are not in the second.",
      "go": "no neutral form: find the items in the first that are not in the second.",
      "x86": "no neutral form: find the items in the first that are not in the second.",
+     "x86bytes": "no neutral form: find the items in the first that are not in the second.",
      "wasm": "no neutral form: find the items in the first that are not in the second."
     }
    },
@@ -5080,6 +5225,7 @@
      "rust": "no neutral form: remove from the first anything that is in the second.",
      "go": "no neutral form: remove from the first anything that is in the second.",
      "x86": "no neutral form: remove from the first anything that is in the second.",
+     "x86bytes": "no neutral form: remove from the first anything that is in the second.",
      "wasm": "no neutral form: remove from the first anything that is in the second."
     }
    },
@@ -5108,6 +5254,7 @@
      "rust": "no neutral form: keep the items of the first that are missing from the second.",
      "go": "no neutral form: keep the items of the first that are missing from the second.",
      "x86": "no neutral form: keep the items of the first that are missing from the second.",
+     "x86bytes": "no neutral form: keep the items of the first that are missing from the second.",
      "wasm": "no neutral form: keep the items of the first that are missing from the second."
     }
    }
@@ -5150,6 +5297,7 @@
      "rust": "unsupported: Rust: unique",
      "go": "unsupported: Go: unique",
      "x86": "unsupported: unique (it needs the whole list in memory)",
+     "x86bytes": "unsupported: unique (it needs the whole list in memory)",
      "wasm": "unsupported: unique (it needs the whole list in memory)"
     }
    },
@@ -5178,6 +5326,7 @@
      "rust": "unsupported: Rust: unique",
      "go": "unsupported: Go: unique",
      "x86": "unsupported: unique (it needs the whole list in memory)",
+     "x86bytes": "unsupported: unique (it needs the whole list in memory)",
      "wasm": "unsupported: unique (it needs the whole list in memory)"
     }
    },
@@ -5206,6 +5355,7 @@
      "rust": "unsupported: Rust: unique",
      "go": "unsupported: Go: unique",
      "x86": "unsupported: unique (it needs the whole list in memory)",
+     "x86bytes": "unsupported: unique (it needs the whole list in memory)",
      "wasm": "unsupported: unique (it needs the whole list in memory)"
     }
    }
@@ -5248,6 +5398,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5276,6 +5427,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5304,6 +5456,7 @@
      "rust": "no neutral form: the input \"word\"",
      "go": "no neutral form: the input \"word\"",
      "x86": "no neutral form: the input \"word\"",
+     "x86bytes": "no neutral form: the input \"word\"",
      "wasm": "no neutral form: the input \"word\""
     }
    }
@@ -5360,6 +5513,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5389,6 +5543,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5431,6 +5586,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -5473,6 +5629,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5501,6 +5658,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5529,6 +5687,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -5571,6 +5730,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5606,6 +5766,7 @@
      "rust": "no neutral form: the input \"sentence\"",
      "go": "no neutral form: the input \"sentence\"",
      "x86": "no neutral form: the input \"sentence\"",
+     "x86bytes": "no neutral form: the input \"sentence\"",
      "wasm": "no neutral form: the input \"sentence\""
     }
    },
@@ -5634,6 +5795,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -5676,6 +5838,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5718,6 +5881,7 @@
      "rust": "no neutral form: the input \"sentence\"",
      "go": "no neutral form: the input \"sentence\"",
      "x86": "no neutral form: the input \"sentence\"",
+     "x86bytes": "no neutral form: the input \"sentence\"",
      "wasm": "no neutral form: the input \"sentence\""
     }
    },
@@ -5746,6 +5910,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -5788,6 +5953,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5816,6 +5982,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5844,6 +6011,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -5900,6 +6068,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -5928,6 +6097,7 @@
      "rust": "no neutral form: the input \"title\"",
      "go": "no neutral form: the input \"title\"",
      "x86": "no neutral form: the input \"title\"",
+     "x86bytes": "no neutral form: the input \"title\"",
      "wasm": "no neutral form: the input \"title\""
     }
    },
@@ -5970,6 +6140,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -6012,6 +6183,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6040,6 +6212,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6068,6 +6241,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -6117,6 +6291,7 @@
      "rust": "no neutral form: the input \"sentence\"",
      "go": "no neutral form: the input \"sentence\"",
      "x86": "no neutral form: the input \"sentence\"",
+     "x86bytes": "no neutral form: the input \"sentence\"",
      "wasm": "no neutral form: the input \"sentence\""
     }
    },
@@ -6145,6 +6320,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6173,6 +6349,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -6236,6 +6413,7 @@
      "rust": "no neutral form: the input \"phrase\"",
      "go": "no neutral form: the input \"phrase\"",
      "x86": "no neutral form: the input \"phrase\"",
+     "x86bytes": "no neutral form: the input \"phrase\"",
      "wasm": "no neutral form: the input \"phrase\""
     }
    },
@@ -6264,6 +6442,7 @@
      "rust": "no neutral form: the input \"phrase\"",
      "go": "no neutral form: the input \"phrase\"",
      "x86": "no neutral form: the input \"phrase\"",
+     "x86bytes": "no neutral form: the input \"phrase\"",
      "wasm": "no neutral form: the input \"phrase\""
     }
    },
@@ -6306,6 +6485,7 @@
      "rust": "no neutral form: the input \"phrase\"",
      "go": "no neutral form: the input \"phrase\"",
      "x86": "no neutral form: the input \"phrase\"",
+     "x86bytes": "no neutral form: the input \"phrase\"",
      "wasm": "no neutral form: the input \"phrase\""
     }
    }
@@ -6348,6 +6528,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6376,6 +6557,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6404,6 +6586,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -6454,6 +6637,7 @@
      "rust": "no neutral form: the input \"first\"",
      "go": "no neutral form: the input \"first\"",
      "x86": "no neutral form: the input \"first\"",
+     "x86bytes": "no neutral form: the input \"first\"",
      "wasm": "no neutral form: the input \"first\""
     }
    },
@@ -6482,6 +6666,7 @@
      "rust": "no neutral form: the input \"first\"",
      "go": "no neutral form: the input \"first\"",
      "x86": "no neutral form: the input \"first\"",
+     "x86bytes": "no neutral form: the input \"first\"",
      "wasm": "no neutral form: the input \"first\""
     }
    },
@@ -6510,6 +6695,7 @@
      "rust": "no neutral form: the input \"first\"",
      "go": "no neutral form: the input \"first\"",
      "x86": "no neutral form: the input \"first\"",
+     "x86bytes": "no neutral form: the input \"first\"",
      "wasm": "no neutral form: the input \"first\""
     }
    }
@@ -6552,6 +6738,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6580,6 +6767,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6608,6 +6796,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -6650,6 +6839,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6678,6 +6868,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6706,6 +6897,7 @@
      "rust": "no neutral form: the input \"url\"",
      "go": "no neutral form: the input \"url\"",
      "x86": "no neutral form: the input \"url\"",
+     "x86bytes": "no neutral form: the input \"url\"",
      "wasm": "no neutral form: the input \"url\""
     }
    }
@@ -6748,6 +6940,7 @@
      "rust": "no neutral form: the input \"name\"",
      "go": "no neutral form: the input \"name\"",
      "x86": "no neutral form: the input \"name\"",
+     "x86bytes": "no neutral form: the input \"name\"",
      "wasm": "no neutral form: the input \"name\""
     }
    },
@@ -6776,6 +6969,7 @@
      "rust": "no neutral form: the input \"name\"",
      "go": "no neutral form: the input \"name\"",
      "x86": "no neutral form: the input \"name\"",
+     "x86bytes": "no neutral form: the input \"name\"",
      "wasm": "no neutral form: the input \"name\""
     }
    },
@@ -6804,6 +6998,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -6846,6 +7041,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6874,6 +7070,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6902,6 +7099,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -6944,6 +7142,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -6972,6 +7171,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -7000,6 +7200,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -7042,6 +7243,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -7070,6 +7272,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -7098,6 +7301,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -7140,6 +7344,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -7168,6 +7373,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -7196,6 +7402,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -7252,6 +7459,7 @@
      "rust": "no neutral form: the input \"sentence\"",
      "go": "no neutral form: the input \"sentence\"",
      "x86": "no neutral form: the input \"sentence\"",
+     "x86bytes": "no neutral form: the input \"sentence\"",
      "wasm": "no neutral form: the input \"sentence\""
     }
    },
@@ -7280,6 +7488,7 @@
      "rust": "no neutral form: the input \"sentence\"",
      "go": "no neutral form: the input \"sentence\"",
      "x86": "no neutral form: the input \"sentence\"",
+     "x86bytes": "no neutral form: the input \"sentence\"",
      "wasm": "no neutral form: the input \"sentence\""
     }
    },
@@ -7308,6 +7517,7 @@
      "rust": "no neutral form: the input \"sentence\"",
      "go": "no neutral form: the input \"sentence\"",
      "x86": "no neutral form: the input \"sentence\"",
+     "x86bytes": "no neutral form: the input \"sentence\"",
      "wasm": "no neutral form: the input \"sentence\""
     }
    }
@@ -7350,6 +7560,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -7378,6 +7589,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -7406,6 +7618,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    }
@@ -7448,6 +7661,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -7476,6 +7690,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -7504,6 +7719,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    }
@@ -7546,6 +7762,7 @@
      "rust": "no neutral form: the input \"first\"",
      "go": "no neutral form: the input \"first\"",
      "x86": "no neutral form: the input \"first\"",
+     "x86bytes": "no neutral form: the input \"first\"",
      "wasm": "no neutral form: the input \"first\""
     }
    },
@@ -7579,6 +7796,7 @@
      "rust": "no neutral form: the input \"first\"",
      "go": "no neutral form: the input \"first\"",
      "x86": "no neutral form: the input \"first\"",
+     "x86bytes": "no neutral form: the input \"first\"",
      "wasm": "no neutral form: the input \"first\""
     }
    },
@@ -7607,6 +7825,7 @@
      "rust": "no neutral form: the input \"first\"",
      "go": "no neutral form: the input \"first\"",
      "x86": "no neutral form: the input \"first\"",
+     "x86bytes": "no neutral form: the input \"first\"",
      "wasm": "no neutral form: the input \"first\""
     }
    }
@@ -7649,6 +7868,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -7677,6 +7897,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -7705,6 +7926,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    }
@@ -7747,6 +7969,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -7775,6 +7998,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -7803,6 +8027,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    }
@@ -7847,6 +8072,7 @@
      "rust": "no neutral form: the input \"words\"",
      "go": "no neutral form: the input \"words\"",
      "x86": "no neutral form: the input \"words\"",
+     "x86bytes": "no neutral form: the input \"words\"",
      "wasm": "no neutral form: the input \"words\""
     }
    },
@@ -7877,6 +8103,7 @@
      "rust": "no neutral form: the input \"words\"",
      "go": "no neutral form: the input \"words\"",
      "x86": "no neutral form: the input \"words\"",
+     "x86bytes": "no neutral form: the input \"words\"",
      "wasm": "no neutral form: the input \"words\""
     }
    },
@@ -7907,6 +8134,7 @@
      "rust": "no neutral form: the input \"words\"",
      "go": "no neutral form: the input \"words\"",
      "x86": "no neutral form: the input \"words\"",
+     "x86bytes": "no neutral form: the input \"words\"",
      "wasm": "no neutral form: the input \"words\""
     }
    }
@@ -7949,6 +8177,7 @@
      "rust": "no neutral form: pair them up into a dictionary.",
      "go": "no neutral form: pair them up into a dictionary.",
      "x86": "no neutral form: pair them up into a dictionary.",
+     "x86bytes": "no neutral form: pair them up into a dictionary.",
      "wasm": "no neutral form: pair them up into a dictionary."
     }
    },
@@ -7977,6 +8206,7 @@
      "rust": "no neutral form: zip them into a dictionary.",
      "go": "no neutral form: zip them into a dictionary.",
      "x86": "no neutral form: zip them into a dictionary.",
+     "x86bytes": "no neutral form: zip them into a dictionary.",
      "wasm": "no neutral form: zip them into a dictionary."
     }
    },
@@ -8005,6 +8235,7 @@
      "rust": "no neutral form: turn them into a dictionary.",
      "go": "no neutral form: turn them into a dictionary.",
      "x86": "no neutral form: turn them into a dictionary.",
+     "x86bytes": "no neutral form: turn them into a dictionary.",
      "wasm": "no neutral form: turn them into a dictionary."
     }
    }
@@ -8047,6 +8278,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -8075,6 +8307,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -8103,6 +8336,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    }
@@ -8145,6 +8379,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8173,6 +8408,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8201,6 +8437,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    }
@@ -8243,6 +8480,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8278,6 +8516,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8306,6 +8545,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    }
@@ -8362,6 +8602,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8390,6 +8631,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8418,6 +8660,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    }
@@ -8460,6 +8703,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -8488,6 +8732,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -8516,6 +8761,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -8559,6 +8805,7 @@
      "rust": "no neutral form: the input \"line\"",
      "go": "no neutral form: the input \"line\"",
      "x86": "no neutral form: the input \"line\"",
+     "x86bytes": "no neutral form: the input \"line\"",
      "wasm": "no neutral form: the input \"line\""
     }
    },
@@ -8588,6 +8835,7 @@
      "rust": "no neutral form: the input \"line\"",
      "go": "no neutral form: the input \"line\"",
      "x86": "no neutral form: the input \"line\"",
+     "x86bytes": "no neutral form: the input \"line\"",
      "wasm": "no neutral form: the input \"line\""
     }
    },
@@ -8617,6 +8865,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -8666,6 +8915,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8694,6 +8944,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8722,6 +8973,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    }
@@ -8764,6 +9016,7 @@
      "rust": "no neutral form: the input \"data\"",
      "go": "no neutral form: the input \"data\"",
      "x86": "no neutral form: the input \"data\"",
+     "x86bytes": "no neutral form: the input \"data\"",
      "wasm": "no neutral form: the input \"data\""
     }
    },
@@ -8792,6 +9045,7 @@
      "rust": "no neutral form: the input \"mapping\"",
      "go": "no neutral form: the input \"mapping\"",
      "x86": "no neutral form: the input \"mapping\"",
+     "x86bytes": "no neutral form: the input \"mapping\"",
      "wasm": "no neutral form: the input \"mapping\""
     }
    },
@@ -8820,6 +9074,7 @@
      "rust": "no neutral form: the input \"value\"",
      "go": "no neutral form: the input \"value\"",
      "x86": "no neutral form: the input \"value\"",
+     "x86bytes": "no neutral form: the input \"value\"",
      "wasm": "no neutral form: the input \"value\""
     }
    }
@@ -8869,6 +9124,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8897,6 +9153,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -8925,6 +9182,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    }
@@ -8967,6 +9225,7 @@
      "rust": "no neutral form: the input \"directory\"",
      "go": "no neutral form: the input \"directory\"",
      "x86": "no neutral form: the input \"directory\"",
+     "x86bytes": "no neutral form: the input \"directory\"",
      "wasm": "no neutral form: the input \"directory\""
     }
    },
@@ -9002,6 +9261,7 @@
      "rust": "no neutral form: the input \"directory\"",
      "go": "no neutral form: the input \"directory\"",
      "x86": "no neutral form: the input \"directory\"",
+     "x86bytes": "no neutral form: the input \"directory\"",
      "wasm": "no neutral form: the input \"directory\""
     }
    },
@@ -9030,6 +9290,7 @@
      "rust": "no neutral form: the input \"directory\"",
      "go": "no neutral form: the input \"directory\"",
      "x86": "no neutral form: the input \"directory\"",
+     "x86bytes": "no neutral form: the input \"directory\"",
      "wasm": "no neutral form: the input \"directory\""
     }
    }
@@ -9072,6 +9333,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -9100,6 +9362,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -9128,6 +9391,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    }
@@ -9170,6 +9434,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -9198,6 +9463,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    },
@@ -9226,6 +9492,7 @@
      "rust": "no neutral form: the input \"path\"",
      "go": "no neutral form: the input \"path\"",
      "x86": "no neutral form: the input \"path\"",
+     "x86bytes": "no neutral form: the input \"path\"",
      "wasm": "no neutral form: the input \"path\""
     }
    }
@@ -9263,6 +9530,7 @@
      "rust": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
      "go": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
      "x86": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
+     "x86bytes": "no neutral form: Reserve 4096 bytes of memory from the kernel.",
      "wasm": "no neutral form: Reserve 4096 bytes of memory from the kernel."
     }
    },
@@ -9286,6 +9554,7 @@
      "rust": "no neutral form: Ask the operating system for 4096 bytes of memory.",
      "go": "no neutral form: Ask the operating system for 4096 bytes of memory.",
      "x86": "no neutral form: Ask the operating system for 4096 bytes of memory.",
+     "x86bytes": "no neutral form: Ask the operating system for 4096 bytes of memory.",
      "wasm": "no neutral form: Ask the operating system for 4096 bytes of memory."
     }
    },
@@ -9309,6 +9578,7 @@
      "rust": "no neutral form: Allocate 4096 bytes from the kernel.",
      "go": "no neutral form: Allocate 4096 bytes from the kernel.",
      "x86": "no neutral form: Allocate 4096 bytes from the kernel.",
+     "x86bytes": "no neutral form: Allocate 4096 bytes from the kernel.",
      "wasm": "no neutral form: Allocate 4096 bytes from the kernel."
     }
    }
@@ -9352,6 +9622,7 @@
      "rust": "no neutral form: Render an Apple native window.",
      "go": "no neutral form: Render an Apple native window.",
      "x86": "no neutral form: Render an Apple native window.",
+     "x86bytes": "no neutral form: Render an Apple native window.",
      "wasm": "no neutral form: Render an Apple native window."
     }
    },
@@ -9381,6 +9652,7 @@
      "rust": "no neutral form: Open a native macOS window titled \"Hello\".",
      "go": "no neutral form: Open a native macOS window titled \"Hello\".",
      "x86": "no neutral form: Open a native macOS window titled \"Hello\".",
+     "x86bytes": "no neutral form: Open a native macOS window titled \"Hello\".",
      "wasm": "no neutral form: Open a native macOS window titled \"Hello\"."
     }
    },
@@ -9410,6 +9682,7 @@
      "rust": "no neutral form: Show a Cocoa window that is 800 by 600.",
      "go": "no neutral form: Show a Cocoa window that is 800 by 600.",
      "x86": "no neutral form: Show a Cocoa window that is 800 by 600.",
+     "x86bytes": "no neutral form: Show a Cocoa window that is 800 by 600.",
      "wasm": "no neutral form: Show a Cocoa window that is 800 by 600."
     }
    }
@@ -9459,6 +9732,7 @@
      "rust": "no neutral form: the input \"command\"",
      "go": "no neutral form: the input \"command\"",
      "x86": "no neutral form: the input \"command\"",
+     "x86bytes": "no neutral form: the input \"command\"",
      "wasm": "no neutral form: the input \"command\""
     }
    },
@@ -9488,6 +9762,7 @@
      "rust": "no neutral form: the input \"command\"",
      "go": "no neutral form: the input \"command\"",
      "x86": "no neutral form: the input \"command\"",
+     "x86bytes": "no neutral form: the input \"command\"",
      "wasm": "no neutral form: the input \"command\""
     }
    },
@@ -9516,6 +9791,7 @@
      "rust": "no neutral form: the input \"command\"",
      "go": "no neutral form: the input \"command\"",
      "x86": "no neutral form: the input \"command\"",
+     "x86bytes": "no neutral form: the input \"command\"",
      "wasm": "no neutral form: the input \"command\""
     }
    }
@@ -9553,6 +9829,7 @@
      "rust": "no neutral form: Get the environment variable \"HOME\".",
      "go": "no neutral form: Get the environment variable \"HOME\".",
      "x86": "no neutral form: Get the environment variable \"HOME\".",
+     "x86bytes": "no neutral form: Get the environment variable \"HOME\".",
      "wasm": "no neutral form: Get the environment variable \"HOME\"."
     }
    },
@@ -9576,6 +9853,7 @@
      "rust": "no neutral form: Read the HOME environment variable.",
      "go": "no neutral form: Read the HOME environment variable.",
      "x86": "no neutral form: Read the HOME environment variable.",
+     "x86bytes": "no neutral form: Read the HOME environment variable.",
      "wasm": "no neutral form: Read the HOME environment variable."
     }
    },
@@ -9599,6 +9877,7 @@
      "rust": "no neutral form: Look up the value of the \"HOME\" environment variable.",
      "go": "no neutral form: Look up the value of the \"HOME\" environment variable.",
      "x86": "no neutral form: Look up the value of the \"HOME\" environment variable.",
+     "x86bytes": "no neutral form: Look up the value of the \"HOME\" environment variable.",
      "wasm": "no neutral form: Look up the value of the \"HOME\" environment variable."
     }
    }
@@ -9636,6 +9915,7 @@
      "rust": "no neutral form: Get the current time.",
      "go": "no neutral form: Get the current time.",
      "x86": "no neutral form: Get the current time.",
+     "x86bytes": "no neutral form: Get the current time.",
      "wasm": "no neutral form: Get the current time."
     }
    },
@@ -9659,6 +9939,7 @@
      "rust": "no neutral form: Find out what time it is now.",
      "go": "no neutral form: Find out what time it is now.",
      "x86": "no neutral form: Find out what time it is now.",
+     "x86bytes": "no neutral form: Find out what time it is now.",
      "wasm": "no neutral form: Find out what time it is now."
     }
    },
@@ -9682,6 +9963,7 @@
      "rust": "no neutral form: Return the current date and time.",
      "go": "no neutral form: Return the current date and time.",
      "x86": "no neutral form: Return the current date and time.",
+     "x86bytes": "no neutral form: Return the current date and time.",
      "wasm": "no neutral form: Return the current date and time."
     }
    }
@@ -9724,6 +10006,7 @@
      "rust": "no neutral form: wait that long.",
      "go": "no neutral form: wait that long.",
      "x86": "no neutral form: wait that long.",
+     "x86bytes": "no neutral form: wait that long.",
      "wasm": "no neutral form: wait that long."
     }
    },
@@ -9752,6 +10035,7 @@
      "rust": "no neutral form: sleep for that many seconds.",
      "go": "no neutral form: sleep for that many seconds.",
      "x86": "no neutral form: sleep for that many seconds.",
+     "x86bytes": "no neutral form: sleep for that many seconds.",
      "wasm": "no neutral form: sleep for that many seconds."
     }
    },
@@ -9780,6 +10064,7 @@
      "rust": "no neutral form: pause for it.",
      "go": "no neutral form: pause for it.",
      "x86": "no neutral form: pause for it.",
+     "x86bytes": "no neutral form: pause for it.",
      "wasm": "no neutral form: pause for it."
     }
    }
@@ -9817,6 +10102,7 @@
      "rust": "no neutral form: Count the cpu cores.",
      "go": "no neutral form: Count the cpu cores.",
      "x86": "no neutral form: Count the cpu cores.",
+     "x86bytes": "no neutral form: Count the cpu cores.",
      "wasm": "no neutral form: Count the cpu cores."
     }
    },
@@ -9840,6 +10126,7 @@
      "rust": "no neutral form: Find how many processors the machine has.",
      "go": "no neutral form: Find how many processors the machine has.",
      "x86": "no neutral form: Find how many processors the machine has.",
+     "x86bytes": "no neutral form: Find how many processors the machine has.",
      "wasm": "no neutral form: Find how many processors the machine has."
     }
    },
@@ -9863,6 +10150,7 @@
      "rust": "no neutral form: Get the number of cpus.",
      "go": "no neutral form: Get the number of cpus.",
      "x86": "no neutral form: Get the number of cpus.",
+     "x86bytes": "no neutral form: Get the number of cpus.",
      "wasm": "no neutral form: Get the number of cpus."
     }
    }
@@ -9905,6 +10193,7 @@
      "rust": "no neutral form: the input \"url\"",
      "go": "no neutral form: the input \"url\"",
      "x86": "no neutral form: the input \"url\"",
+     "x86bytes": "no neutral form: the input \"url\"",
      "wasm": "no neutral form: the input \"url\""
     }
    },
@@ -9933,6 +10222,7 @@
      "rust": "no neutral form: the input \"url\"",
      "go": "no neutral form: the input \"url\"",
      "x86": "no neutral form: the input \"url\"",
+     "x86bytes": "no neutral form: the input \"url\"",
      "wasm": "no neutral form: the input \"url\""
     }
    },
@@ -9961,6 +10251,7 @@
      "rust": "no neutral form: the input \"url\"",
      "go": "no neutral form: the input \"url\"",
      "x86": "no neutral form: the input \"url\"",
+     "x86bytes": "no neutral form: the input \"url\"",
      "wasm": "no neutral form: the input \"url\""
     }
    }
@@ -10003,6 +10294,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -10031,6 +10323,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -10059,6 +10352,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -10101,6 +10395,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -10129,6 +10424,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    },
@@ -10157,6 +10453,7 @@
      "rust": "no neutral form: the input \"text\"",
      "go": "no neutral form: the input \"text\"",
      "x86": "no neutral form: the input \"text\"",
+     "x86bytes": "no neutral form: the input \"text\"",
      "wasm": "no neutral form: the input \"text\""
     }
    }
@@ -10194,6 +10491,7 @@
      "rust": "no neutral form: Roll a six-sided die.",
      "go": "no neutral form: Roll a six-sided die.",
      "x86": "no neutral form: Roll a six-sided die.",
+     "x86bytes": "no neutral form: Roll a six-sided die.",
      "wasm": "no neutral form: Roll a six-sided die."
     }
    },
@@ -10217,6 +10515,7 @@
      "rust": "no neutral form: Pick a random number between 1 and 6.",
      "go": "no neutral form: Pick a random number between 1 and 6.",
      "x86": "no neutral form: Pick a random number between 1 and 6.",
+     "x86bytes": "no neutral form: Pick a random number between 1 and 6.",
      "wasm": "no neutral form: Pick a random number between 1 and 6."
     }
    },
@@ -10240,6 +10539,7 @@
      "rust": "no neutral form: Generate a random integer from 1 to 6.",
      "go": "no neutral form: Generate a random integer from 1 to 6.",
      "x86": "no neutral form: Generate a random integer from 1 to 6.",
+     "x86bytes": "no neutral form: Generate a random integer from 1 to 6.",
      "wasm": "no neutral form: Generate a random integer from 1 to 6."
     }
    }

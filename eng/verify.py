@@ -127,7 +127,7 @@ def main():
     sys.exit(1 if failures else 0)
 
 
-TARGETS = ["js", "c", "rust", "go", "x86", "wasm"]
+TARGETS = ["js", "c", "rust", "go", "x86", "x86bytes", "wasm"]
 
 
 def close(got, want):
@@ -166,8 +166,12 @@ def verify_targets(compiled):
         row["targets"] = {}
         for t in TARGETS:
             r = got[str(n)].get(t)
-            if isinstance(r, dict):
+            if r is None:
+                row["targets"][t] = "unsupported: " + str(got[str(n)].get("x86", {}).get("unsupported", "not available"))
+            elif isinstance(r, dict):
                 row["targets"][t] = ("unsupported: " + r["unsupported"]) if "unsupported" in r else "error: " + r["error"][:400]
+            elif t == "x86bytes":
+                row["targets"][t] = "ok" if r == "same bytes as GNU as" else f"wrong: {r!r}"
             elif close(r, refs[str(n)]):
                 row["targets"][t] = "ok"
             else:

@@ -85,7 +85,7 @@ When a phrase could mean two things, it gets one meaning here, and the other mea
 While writing Python, the translator also records each step in a neutral form: inputs (numbers or lists of numbers), *let* (an expression), *map*, *filter*, *zip*, *reduce* (sum, mean, variance, …) and list operations (sort, take, rotate, …). [`targets.js`](targets.js) turns that form into each language:
 
 - **JavaScript, C, Rust, Go:** one statement per step, with small helpers (`eng_sum`, `median_of`, …) where the language has no built-in.
-- **x86-64 and WebAssembly:** a shared stack machine. Maps and filters aren't stored; they are fused into the loop of the reduction that reads them, so *square each element and find the mean* is one pass over memory. WebAssembly is shown with each instruction's opcode bytes and runs in the browser.
+- **x86-64 and WebAssembly:** a shared stack machine. Maps and filters aren't stored; they are fused into the loop of the reduction that reads them, so *square each element and find the mean* is one pass over memory. WebAssembly is shown with each instruction's opcode bytes and runs in the browser. x86-64 is shown with its machine code, produced by an encoder in `targets.js` and checked byte-for-byte against the GNU assembler.
 
 A sentence that leaves the numeric core (text, files, system calls) compiles to Python only, and the page says which clause caused it.
 

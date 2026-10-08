@@ -103,6 +103,19 @@ runNative("c", (list, dir) => {
 });
 runNative("x86", (list, dir) => {
   list.forEach(c => fs.writeFileSync(path.join(dir, `f${c.id}.s`), rename(c.code, c.ir.name, `t_${c.id}`)));
+  // machine code: our encoder's bytes must equal what the GNU assembler produces for the same source
+  for (const c of list) {
+    const mine = Targets.generate(c.ir, "x86bytes");
+    if (!mine.ok) { results[c.id].x86bytes = { unsupported: mine.error }; continue; }
+    sh(`as -o f${c.id}.o f${c.id}.s && objcopy -O binary -j .text f${c.id}.o f${c.id}.bin`, dir);
+    const gnu = fs.readFileSync(path.join(dir, `f${c.id}.bin`));
+    const ours = Buffer.from(mine.out.bytes);
+    if (gnu.equals(ours)) results[c.id].x86bytes = "same bytes as GNU as";
+    else {
+      let k = 0; while (k < gnu.length && gnu[k] === ours[k]) k++;
+      results[c.id].x86bytes = { error: `differs from GNU as at byte ${k}: as ${gnu.subarray(k, k + 8).toString("hex")} vs ours ${ours.subarray(k, k + 8).toString("hex")}` };
+    }
+  }
   fs.writeFileSync(path.join(dir, "main.c"), cDriver(list, "x86"));
   sh(`gcc -O1 -w -o run main.c ${list.map(c => `f${c.id}.s`).join(" ")} -lm`, dir);
   return sh("./run", dir);
