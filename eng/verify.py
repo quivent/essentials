@@ -118,12 +118,23 @@ def main():
         compiled.append((e, row, c))
     table.extend(defined)
     verify_targets(compiled)
+    # are a function's phrasings provably one program?
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(table, f)
+    eq = json.loads(subprocess.run(["node", str(HERE / "equiv_report.js"), f.name], capture_output=True, text=True, check=True).stdout)
+    pathlib.Path(f.name).unlink()
+    for t in table:
+        t["equivalence"] = eq.get(t["name"], {"verdict": "n/a"})
     (HERE / "table.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n")
     write_mapping(table)
     total = len(sentences)
     print(f"{total - failures}/{total} sentences verified across {len(F)} functions")
     if held:
         print(f"held out: {held_ok}/{len(held)} new sentences work unchanged")
+    verdicts = [t["equivalence"]["verdict"] for t in table if len(t["phrasings"]) > 1]
+    print(f"  phrasings provably one program: {verdicts.count('proved')} functions; "
+          f"agree on random inputs only: {verdicts.count('agree')}; different: {verdicts.count('different')}; not comparable: {verdicts.count('n/a')}")
+    failures += verdicts.count("different")
     for t in TARGETS:
         states = [r["targets"].get(t, "") for x in table for r in x["phrasings"] if r.get("targets")]
         ok = sum(st == "ok" for st in states)

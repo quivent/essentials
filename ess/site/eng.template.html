@@ -109,6 +109,7 @@ body { margin: 0; }
 .phr button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); background: var(--surface); }
 .pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 .verdict { font-size: var(--step--1); color: var(--muted); margin: 0; }
+.verdict code { overflow-wrap: anywhere; }
 .verdict b { color: var(--ok); font-weight: 600; }
 .verdict b.bad { color: var(--bad); }
 .open-in { font: 500 12px/1 var(--body); }
@@ -418,7 +419,9 @@ body { margin: 0; }
     const pick = j => {
       const p = f.phrasings[j];
       d.querySelectorAll(".phr button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.j === j)));
-      d.querySelector(".verdict").innerHTML = `<b class="${p.ok ? "" : "bad"}">${p.ok ? "Verified" : "Failed"}</b> · ${esc(p.detail)}`;
+      const eq = f.equivalence || {};
+      const same = eq.verdict === "proved" ? ` · <b>Provably one program:</b> all ${f.phrasings.length} phrasings reduce to <code>${esc(eq.form)}</code>` : "";
+      d.querySelector(".verdict").innerHTML = `<b class="${p.ok ? "" : "bad"}">${p.ok ? "Verified" : "Failed"}</b> · ${esc(p.detail)}${same}`;
       // x86-64 counts as verified only if the program ran correctly and its bytes matched GNU as
       const T = { ...(p.targets || {}) }, tabs = d.querySelector(".row-langs");
       if (T.x86 === "ok" && T.x86bytes !== "ok") T.x86 = T.x86bytes || T.x86;

@@ -140,6 +140,10 @@
    "ok": false,
    "detail": "I don't know how to \"average those squares\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sqrt((sum([(x * x) for x in vector]) / count(vector)))"
   }
  },
  {
@@ -249,6 +253,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of numbers and return their total divided by how many there are.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "(sum(numbers) / count(numbers))"
   }
  },
  {
@@ -350,6 +358,10 @@
    "ok": false,
    "detail": "I don't know how to \"sort it and return the middle value\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "median(numbers)"
   }
  },
  {
@@ -458,6 +470,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of items\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -574,6 +589,10 @@
    "ok": false,
    "detail": "I don't know how to \"return the average of the squared differences from that average.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "(sum([((((sum(numbers) / count(numbers)) * -1) + x) * (((sum(numbers) / count(numbers)) * -1) + x)) for x in numbers]) / count(numbers))"
   }
  },
  {
@@ -704,6 +723,10 @@
    "ok": false,
    "detail": "I don't know how to \"average the squared distances from the mean\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sqrt((sum([((((sum(numbers) / count(numbers)) * -1) + x) * (((sum(numbers) / count(numbers)) * -1) + x)) for x in numbers]) / count(numbers)))"
   }
  },
  {
@@ -819,6 +842,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of numbers and add up the square of each one.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sum([(x * x) for x in numbers])"
   }
  },
  {
@@ -920,6 +947,10 @@
    "ok": false,
    "detail": "I don't know how to \"starting from 1.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "prod(numbers)"
   }
  },
  {
@@ -1021,6 +1052,10 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_spread(numbers):\n    spread = max(numbers) - min(numbers)\n    return spread\n"
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "((min(numbers) * -1) + max(numbers))"
   }
  },
  {
@@ -1133,6 +1168,10 @@
    "ok": false,
    "detail": "I don't know how to \"rescale each one by subtracting the minimum and dividing by the difference between the maximum and minimum.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "[(((min(numbers) * -1) + x) / ((min(numbers) * -1) + max(numbers))) for x in numbers]"
   }
  },
  {
@@ -1245,6 +1284,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of numbers and\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "[((((sum(numbers) / count(numbers)) * -1) + x) / sqrt((sum([((((sum(numbers) / count(numbers)) * -1) + x) * (((sum(numbers) / count(numbers)) * -1) + x)) for x in numbers]) / count(numbers)))) for x in numbers]"
   }
  },
  {
@@ -1360,6 +1403,10 @@
    "ok": false,
    "detail": "I don't know how to \"multiply their matching elements pairwise and add up the products.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sum([(x * y) for x, y in u, v])"
   }
  },
  {
@@ -1475,6 +1522,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a vector and return the square root of the sum of its squared components.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sqrt(sum([(x * x) for x in vector]))"
   }
  },
  {
@@ -1597,6 +1648,10 @@
    "ok": false,
    "detail": "I don't know how to \"subtract their coordinates pairwise\": \"coordinates pairwise\" is not a number or something I can measure",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sqrt(sum([(((y * -1) + x) * ((y * -1) + x)) for x, y in p, q]))"
   }
  },
  {
@@ -1698,6 +1753,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of numbers and return a list where each position holds the sum of everything up to and including that element.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "cumsum(numbers)"
   }
  },
  {
@@ -1799,6 +1858,10 @@
    "ok": false,
    "detail": "I don't know how to \"Given a whole number n\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "prodto(1, n)"
   }
  },
  {
@@ -1906,6 +1969,10 @@
    "ok": false,
    "detail": "I don't know how to \"counting from 0 for n = 0 and 1 for n = 1.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "fib(n)"
   }
  },
  {
@@ -2007,6 +2074,10 @@
    "ok": false,
    "detail": "I don't know how to \"return False if it is below 2 or has any divisor between 2 and its square root\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "isprime(n)"
   }
  },
  {
@@ -2108,6 +2179,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take two integers and return their greatest common divisor using Euclid's algorithm.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "gcd(a, b)"
   }
  },
  {
@@ -2209,6 +2284,10 @@
    "ok": false,
    "detail": "I don't know how to \"return their least common multiple by dividing their product by their greatest common divisor.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "lcm(a, b)"
   }
  },
  {
@@ -2325,6 +2404,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take the two short sides of a right triangle and return the square root of the sum of their squares.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sqrt(((a * a) + (b * b)))"
   }
  },
  {
@@ -2440,6 +2523,10 @@
    "ok": true,
    "detail": "matches the reference on 4 inputs",
    "code": "def plus_ratio_product(celsius):\n    product = celsius * 9\n    ratio = product / 5\n    plus = ratio + 32\n    return plus\n"
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "(((celsius * 9) / 5) + 32)"
   }
  },
  {
@@ -2555,6 +2642,10 @@
    "ok": true,
    "detail": "matches the reference on 4 inputs",
    "code": "def ratio_product_difference(fahrenheit):\n    difference = fahrenheit - 32\n    product = difference * 5\n    ratio = product / 9\n    return ratio\n"
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "(((fahrenheit + -32) * 5) / 9)"
   }
  },
  {
@@ -2656,6 +2747,10 @@
    "ok": false,
    "detail": "I don't know how to \"return 0 if it's negative\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "max(0, min(n, 100))"
   }
  },
  {
@@ -2757,6 +2852,9 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_rounded(n):\n    rounded = round(n, 2)\n    return rounded\n"
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -2865,6 +2963,10 @@
    "ok": false,
    "detail": "I don't know how to \"Given two numbers a and b\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "((a / b) * 100)"
   }
  },
  {
@@ -2973,6 +3075,10 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def halved_total(a, b):\n    total = a + b\n    halved = total / 2\n    return halved\n"
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "((a + b) * 0.5)"
   }
  },
  {
@@ -3074,6 +3180,10 @@
    "ok": false,
    "detail": "I don't know how to \"check whether dividing it by 2 leaves no remainder.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "((n % 2) == 0)"
   }
  },
  {
@@ -3175,6 +3285,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a number and return 1 if it's positive\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sign(n)"
   }
  },
  {
@@ -3276,6 +3390,10 @@
    "ok": false,
    "detail": "I don't know how to \"return the sum of all whole numbers from 1 through n\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sumto(1, n)"
   }
  },
  {
@@ -3377,6 +3495,10 @@
    "ok": false,
    "detail": "I don't know how to \"keeping the first occurrence of each in the original order.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "dedupe(items)"
   }
  },
  {
@@ -3478,6 +3600,9 @@
    "ok": false,
    "detail": "I don't know how to \"join all the inner lists end to end into one list.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -3579,6 +3704,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list and return a new list with the items in reverse order.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "reverse(items)"
   }
  },
  {
@@ -3680,6 +3809,10 @@
    "ok": false,
    "detail": "I don't know how to \"return them sorted from largest to smallest.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sortdesc(numbers)"
   }
  },
  {
@@ -3788,6 +3921,10 @@
    "ok": false,
    "detail": "I don't know how to \"return the first 3.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "take3(sortdesc(numbers))"
   }
  },
  {
@@ -3889,6 +4026,9 @@
    "ok": false,
    "detail": "I don't know how to \"Given a list of items\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -3990,6 +4130,9 @@
    "ok": false,
    "detail": "I don't know how to \"count how many elements are equal to that value.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -4091,6 +4234,9 @@
    "ok": false,
    "detail": "I don't know how to \"split it into consecutive pieces of 3 items each\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -4192,6 +4338,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take two lists and pair up their elements by position into tuples\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -4293,6 +4442,10 @@
    "ok": true,
    "detail": "matches the reference on 2 inputs",
    "code": "def get_last(items):\n    last = items[-1]\n    return last\n"
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "last(items)"
   }
  },
  {
@@ -4394,6 +4547,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list and return the element at the front.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "first(items)"
   }
  },
  {
@@ -4495,6 +4652,10 @@
    "ok": false,
    "detail": "I don't know how to \"keep only the ones that are divisible by 2.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "[x for x in numbers if ((x % 2) == 0)]"
   }
  },
  {
@@ -4596,6 +4757,10 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_kept(numbers):\n    kept = [x for x in numbers if x > 0]\n    return kept\n"
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "[x for x in numbers if (x > 0)]"
   }
  },
  {
@@ -4739,6 +4904,10 @@
    "ok": false,
    "detail": "I don't know how to \"pick out the even ones\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sum([(x * x) for x in [x for x in numbers if ((x % 2) == 0)]])"
   }
  },
  {
@@ -4840,6 +5009,10 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of numbers and return the index of the largest value\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "argmax(numbers)"
   }
  },
  {
@@ -4941,6 +5114,10 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_rotated(items):\n    rotated = items[2:] + items[:2]\n    return rotated\n"
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "rotate2(items)"
   }
  },
  {
@@ -5063,6 +5240,10 @@
    "ok": false,
    "detail": "I don't know how to \"return the combined list sorted in ascending order.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "sort(concat(xs, ys))"
   }
  },
  {
@@ -5164,6 +5345,9 @@
    "ok": false,
    "detail": "I don't know how to \"keep the items of the first list that also appear in the second\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -5265,6 +5449,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take two lists and return the items from the first one that do not appear in the second.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -5366,6 +5553,10 @@
    "ok": false,
    "detail": "I don't know how to \"return True if no item appears more than once\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "proved",
+   "form": "unique(items)"
   }
  },
  {
@@ -5467,6 +5658,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a string and return it spelled backwards.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -5597,6 +5791,9 @@
    "ok": false,
    "detail": "I don't know how to \"check whether it reads the same forwards and backwards.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -5698,6 +5895,9 @@
    "ok": false,
    "detail": "I don't know how to \"count how many of its characters are a\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -5806,6 +6006,9 @@
    "ok": false,
    "detail": "I don't know how to \"split it on whitespace and return how many words there are.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -5921,6 +6124,9 @@
    "ok": false,
    "detail": "I don't know how to \"capitalize the first letter of each word and lowercase the rest\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6022,6 +6228,9 @@
    "ok": true,
    "detail": "matches the reference on 3 inputs",
    "code": "def get_upper(text):\n    upper = \"\".join(c.upper() for c in text)\n    return upper\n"
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6151,6 +6360,9 @@
    "ok": false,
    "detail": "I don't know how to \"replace every run of characters that aren't letters or digits with a single hyphen\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6252,6 +6464,9 @@
    "ok": false,
    "detail": "I don't know how to \"remove the whitespace from its beginning and end.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6360,6 +6575,9 @@
    "ok": false,
    "detail": "I don't know how to \"return the longest one\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6496,6 +6714,9 @@
    "ok": true,
    "detail": "matches the reference on 2 inputs",
    "code": "def upper_joined_initial(phrase):\n    initial = [x[0] for x in phrase.split()]\n    joined = \"\".join(initial)\n    upper = joined.upper()\n    return upper\n"
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6597,6 +6818,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a string and return a dictionary of how many times each character appears in it.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6706,6 +6930,9 @@
    "ok": false,
    "detail": "I don't know how to \"check whether sorting their characters gives the same result.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6807,6 +7034,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take some text and swap every occurrence of \"cat\" with \"dog\".\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -6908,6 +7138,9 @@
    "ok": false,
    "detail": "I don't know how to \"check whether its first four characters are \"http\".\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7009,6 +7242,9 @@
    "ok": false,
    "detail": "I don't know how to \"put an underscore before every capital letter except at the very start\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7110,6 +7346,9 @@
    "ok": false,
    "detail": "I don't know how to \"return it unchanged if it is 10 characters or fewer\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7211,6 +7450,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take some text and shift every letter 3 places forward in the alphabet\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7312,6 +7554,9 @@
    "ok": false,
    "detail": "I don't know how to \"find every run of digits in it and return them as a list of integers.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7413,6 +7658,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take some text and return a list of all the email addresses found in it.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7528,6 +7776,9 @@
    "ok": false,
    "detail": "I don't know how to \"join them back with single spaces.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7629,6 +7880,9 @@
    "ok": true,
    "detail": "matches the reference on 2 inputs",
    "code": "def get_inverted(mapping):\n    inverted = {v: k for k, v in mapping.items()}\n    return inverted\n"
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7730,6 +7984,9 @@
    "ok": false,
    "detail": "I don't know how to \"return a new dictionary with the same entries ordered by value from smallest to largest.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7836,6 +8093,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take two dictionaries and combine them into a new one\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -7937,6 +8197,9 @@
    "ok": false,
    "detail": "I don't know how to \"return a list of its keys.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8038,6 +8301,9 @@
    "ok": true,
    "detail": "matches the reference on 2 inputs",
    "code": "def get_kept(mapping):\n    kept = {k: v for k, v in mapping.items() if v > 10}\n    return kept\n"
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8145,6 +8411,9 @@
    "ok": false,
    "detail": "I don't know how to \"group them into a dictionary keyed by first letter\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8246,6 +8515,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a list of keys and a list of values and zip them together into a dictionary.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8347,6 +8619,9 @@
    "ok": false,
    "detail": "I don't know how to \"add up all of its values.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8448,6 +8723,9 @@
    "ok": false,
    "detail": "I don't know how to \"open the file\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8556,6 +8834,9 @@
    "ok": false,
    "detail": "I don't know how to \"read the file and return its lines as a list\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8671,6 +8952,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a path to a text file and return how many lines it contains.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8772,6 +9056,9 @@
    "ok": false,
    "detail": "I don't know how to \"replacing whatever was there.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8876,6 +9163,9 @@
    "ok": false,
    "detail": "I don't know how to \"add the line plus a newline to the end of that file.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -8984,6 +9274,9 @@
    "ok": false,
    "detail": "I don't know how to \"open the file and parse its contents as JSON.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9085,6 +9378,9 @@
    "ok": true,
    "detail": "matches the reference on 1 input",
    "code": "import json\nimport pathlib\n\n\ndef write_file(data, path):\n    pathlib.Path(path).write_text(json.dumps(data))\n"
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9193,6 +9489,9 @@
    "ok": false,
    "detail": "I don't know how to \"Given a path to a CSV file\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9301,6 +9600,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a directory path and return the names of the entries inside it.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9402,6 +9704,9 @@
    "ok": false,
    "detail": "I don't know how to \"return whether anything exists there.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9503,6 +9808,9 @@
    "ok": false,
    "detail": "I don't know how to \"Take a file path and return the file's size in bytes.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9589,6 +9897,9 @@
    "ok": false,
    "detail": "I don't know how to \"Map an anonymous 4096-byte block of memory and return it.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9693,6 +10004,9 @@
    "ok": false,
    "detail": "I don't know how to \"Start a macOS app\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9802,6 +10116,9 @@
    "ok": false,
    "detail": "I don't know how to \"Given a shell command string\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9888,6 +10205,9 @@
    "ok": false,
    "detail": "I don't know how to \"Look up the \"HOME\" environment variable and return its value\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -9974,6 +10294,9 @@
    "ok": false,
    "detail": "I don't know how to \"Return the current local date and time.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -10075,6 +10398,9 @@
    "ok": true,
    "detail": "matches the reference on 2 inputs",
    "code": "import time\n\n\ndef wait(seconds):\n    time.sleep(seconds)\n"
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -10161,6 +10487,9 @@
    "ok": false,
    "detail": "I don't know how to \"Report how many CPUs this machine has.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -10262,6 +10591,9 @@
    "ok": false,
    "detail": "I don't know how to \"download it and return the response body decoded as text.\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -10363,6 +10695,9 @@
    "ok": false,
    "detail": "I don't know how to \"encode it as bytes\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -10464,6 +10799,9 @@
    "ok": false,
    "detail": "I don't know how to \"encode it to bytes\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -10550,6 +10888,9 @@
    "ok": false,
    "detail": "I don't know how to \"Pick a random whole number from 1 to 6\".",
    "code": null
+  },
+  "equivalence": {
+   "verdict": "n/a"
   }
  },
  {
@@ -10598,7 +10939,11 @@
     }
    }
   ],
-  "verified": "run"
+  "verified": "run",
+  "equivalence": {
+   "verdict": "single",
+   "form": "(sum([(((min(vector) * -1) + x) / ((min(vector) * -1) + max(vector))) for x in vector]) / count(vector))"
+  }
  },
  {
   "name": "sum_of_fourth_powers",
@@ -10642,7 +10987,11 @@
     }
    }
   ],
-  "verified": "run"
+  "verified": "run",
+  "equivalence": {
+   "verdict": "single",
+   "form": "sum([(((x * x) * x) * x) for x in numbers])"
+  }
  },
  {
   "name": "fahrenheit_spread",
@@ -10686,7 +11035,11 @@
     }
    }
   ],
-  "verified": "run"
+  "verified": "run",
+  "equivalence": {
+   "verdict": "single",
+   "form": "((((min([((x * 9) / 5) for x in numbers]) + 32) * -1) + max([((x * 9) / 5) for x in numbers])) + 32)"
+  }
  },
  {
   "name": "layered",
@@ -10727,7 +11080,11 @@
     }
    }
   ],
-  "verified": "run"
+  "verified": "run",
+  "equivalence": {
+   "verdict": "single",
+   "form": "(((n * 2) + 1) * 0.5)"
+  }
  },
  {
   "name": "rms_by_definition",
@@ -10773,6 +11130,10 @@
     }
    }
   ],
-  "verified": "run"
+  "verified": "run",
+  "equivalence": {
+   "verdict": "single",
+   "form": "sqrt((sum([(x * x) for x in vector]) / count(vector)))"
+  }
  }
 ]
