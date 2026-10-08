@@ -23,6 +23,11 @@
   --hl: rgba(29, 78, 216, .09);
   --hl-strong: rgba(29, 78, 216, .16);
   --lift: 0 1px 2px rgba(20, 26, 40, .04), 0 2px 8px rgba(20, 26, 40, .05);
+  --raise: 0 0 0 1px rgba(20, 26, 40, .02), 0 1px 1px rgba(20, 26, 40, .03), 0 4px 10px -4px rgba(20, 26, 40, .06), 0 18px 36px -18px rgba(20, 26, 40, .14);
+  --line-soft: #E6E8ED;
+  --bar-bg: rgba(241, 242, 244, .82);
+  --select: rgba(29, 78, 216, .16);
+  --ease: cubic-bezier(.2, .7, .2, 1);
 
   --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -41,6 +46,8 @@
     --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
     --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
     --lift: 0 1px 0 rgba(255, 255, 255, .03) inset;
+    --raise: 0 0 0 1px rgba(0, 0, 0, .2), 0 1px 0 rgba(255, 255, 255, .04) inset, 0 18px 40px -20px rgba(0, 0, 0, .7);
+    --line-soft: #1F232B; --bar-bg: rgba(14, 16, 20, .78); --select: rgba(125, 162, 255, .28);
     color-scheme: dark;
   }
 }
@@ -49,11 +56,19 @@
   --must: #7DA2FF; --rough: #E0A84E; --open: #B794FF; --str: #4CC7A8;
   --hl: rgba(125, 162, 255, .10); --hl-strong: rgba(125, 162, 255, .20);
   --lift: 0 1px 0 rgba(255, 255, 255, .03) inset;
+  --raise: 0 0 0 1px rgba(0, 0, 0, .2), 0 1px 0 rgba(255, 255, 255, .04) inset, 0 18px 40px -20px rgba(0, 0, 0, .7);
+  --line-soft: #1F232B; --bar-bg: rgba(14, 16, 20, .78); --select: rgba(125, 162, 255, .28);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+::selection { background: var(--select); }
 body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga";
   background: var(--bg);
   color: var(--ink);
   font: 400 var(--step-0)/1.6 var(--body);
@@ -64,7 +79,9 @@ body {
 .col { max-width: 68ch; }
 a { color: var(--must); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--must); outline-offset: 2px; border-radius: 3px; }
-code, pre, kbd { font-family: var(--mono); }
+code, pre, kbd { font-family: var(--mono); font-feature-settings: "liga" 0, "calt" 0; }
+.code, .langs, .files, .tall { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+h1, h2, h3 { color: var(--ink); }
 p code, li code, td code { font-size: .9em; background: var(--code-bg); border: 1px solid var(--line); padding: 0 .3em; border-radius: 4px; }
 
 /* marks */
@@ -76,13 +93,13 @@ p code, li code, td code { font-size: .9em; background: var(--code-bg); border: 
 .mk.must { color: var(--must); } .mk.rough { color: var(--rough); } .mk.open { color: var(--open); } .mk.note { color: var(--muted); }
 
 /* top bar */
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.brand { font: 700 var(--step-1)/1 var(--display); letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; background: var(--bar-bg); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); }
+.brand { font: 750 1.3rem/1 var(--display); font-variation-settings: "wdth" 85; letter-spacing: -.03em; text-decoration: none; color: var(--ink); display: inline-flex; align-items: baseline; }
 .brand span { color: var(--must); }
-.bar nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: var(--step--1); }
-.bar nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-weight: 500; }
-.bar nav a:hover { color: var(--ink); background: var(--surface); }
-.bar nav a[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.bar nav { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--step--1); }
+.bar nav a { color: var(--muted); text-decoration: none; padding: 6px 13px; border-radius: 8px; font-weight: 500; letter-spacing: -.005em; transition: color .15s, background .15s; }
+.bar nav a:hover { color: var(--ink); }
+.bar nav a[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(20, 26, 40, .06); }
 
 /* hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 72px 56px; }
@@ -95,21 +112,22 @@ h1 { font: 700 var(--step-4)/.98 var(--display); font-variation-settings: "wdth"
 .sure[data-m="rough"] .word { text-decoration: underline wavy var(--rough) .05em; }
 .sure[data-m="open"] .glyph { color: var(--open); }
 .sure[data-m="open"] .word { text-decoration: underline dashed var(--open) .06em; }
-.lede { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
+.lede { font-size: var(--step-1); line-height: 1.5; text-wrap: pretty; color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
 .lede strong { color: var(--ink); font-weight: 500; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--step--1)/1 var(--body); padding: 12px 18px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; }
-.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn { transition: border-color .15s, background .15s; box-shadow: var(--lift); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 var(--step--1)/1 var(--body); letter-spacing: -.005em; padding: 12px 18px; border-radius: 9px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s, transform .15s var(--ease), box-shadow .15s; box-shadow: var(--lift); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 6px 16px -8px rgba(20, 26, 40, .5); }
 .btn:hover { border-color: var(--muted); }
+.btn.primary:hover { border-color: var(--ink); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
 
 /* code panes */
-.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; box-shadow: var(--lift); }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; box-shadow: var(--raise); }
 /* prose-like code (Ess, Eng) wraps with a hanging indent instead of running off the edge */
-.code.wrap .ln { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: calc(16px + 4ch); text-indent: -4ch; }
-.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--muted); flex-wrap: wrap; }
-.code { margin: 0; padding: 14px 0; overflow-x: auto; background: var(--code-bg); font: 400 13px/1.7 var(--mono); tab-size: 4; }
-.code .ln { display: block; padding-inline: 16px; white-space: pre; min-height: 1.7em; transition: background .15s, opacity .2s; }
+.code.wrap .ln { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: calc(18px + 4ch); text-indent: -4ch; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 12px 8px 16px; border-bottom: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--muted); flex-wrap: wrap; }
+.code { margin: 0; padding: 16px 0; overflow-x: auto; background: var(--code-bg); font: 400 13px/1.7 var(--mono); tab-size: 4; }
+.code .ln { display: block; padding-inline: 18px; white-space: pre; min-height: 1.7em; transition: background .15s, opacity .2s; }
 .code .ln.hl { background: var(--hl-strong); box-shadow: inset 3px 0 0 var(--must); }
 .code .ln.src { background: var(--hl); }
 .code .ln[data-map] { cursor: pointer; }
@@ -120,9 +138,10 @@ h1 { font: 700 var(--step-4)/.98 var(--display); font-variation-settings: "wdth"
 
 /* lens */
 .lens { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.chip { font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.chip:hover { color: var(--ink); border-color: var(--muted); }
 .chip b { font-weight: 700; margin-right: 4px; }
-.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); background: var(--surface); }
 .chip.must b { color: var(--must); } .chip.rough b { color: var(--rough); } .chip.open b { color: var(--open); } .chip.note b { color: var(--muted); }
 [data-lens] .seg { transition: opacity .2s; }
 [data-lens="must"] .seg:not(.s-must),
@@ -132,10 +151,10 @@ h1 { font: 700 var(--step-4)/.98 var(--display); font-variation-settings: "wdth"
 [data-lens="note"] .seg:not(.s-note) { opacity: .22; }
 
 /* sections */
-section { padding-block: 72px; border-top: 1px solid var(--line); }
+section { padding-block: 88px; border-top: 1px solid var(--line); }
 h2 { font: 700 var(--step-3)/1.05 var(--display); font-variation-settings: "wdth" 88; letter-spacing: -.025em; margin: 0 0 16px; text-wrap: balance; }
 h3 { font: 600 var(--step-1)/1.25 var(--display); margin: 0 0 8px; }
-.sub { color: var(--muted); font-size: var(--step-1); line-height: 1.5; margin: 0 0 40px; max-width: 60ch; }
+.sub { color: var(--muted); font-size: 1.125rem; line-height: 1.6; margin: 0 0 40px; max-width: 58ch; text-wrap: pretty; }
 
 /* spectrum */
 .spectrum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .8fr); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
@@ -164,7 +183,8 @@ h3 { font: 600 var(--step-1)/1.25 var(--display); margin: 0 0 8px; }
 
 /* bench */
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; flex-wrap: wrap; }
-.tab { font: 500 var(--step--1)/1 var(--body); padding: 12px 14px; border: 0; background: none; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab { font: 500 var(--step--1)/1 var(--body); padding: 12px 14px; border: 0; background: none; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
+.tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .tab small { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
 .bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
@@ -212,7 +232,7 @@ h3 { font: 600 var(--step-1)/1.25 var(--display); margin: 0 0 8px; }
 .ref-grid dt { font-weight: 600; }
 .ref-grid dd { margin: 0; color: var(--muted); font-family: var(--body); font-size: var(--step--1); line-height: 1.9; }
 
-footer { border-top: 1px solid var(--line); padding-top: 28px; color: var(--muted); font-size: var(--step--1); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 8px; color: var(--muted); font-size: var(--step--1); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
   .hero, .bench, .alt, .run { grid-template-columns: minmax(0, 1fr); }
@@ -230,7 +250,8 @@ footer { border-top: 1px solid var(--line); padding-top: 28px; color: var(--mute
   body { padding-inline: 16px; }
   .spectrum { grid-template-columns: minmax(0, 1fr); }
   .spec { border-right: 0; }
-  .bar nav { gap: 14px; }
+  .bar nav a { padding: 6px 11px; }
+  section { padding-block: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -245,70 +266,80 @@ body { margin: 0; }
 :root[data-theme="dark"] { --bad: #FF8A7A; }
 [hidden] { display: none !important; }
 
-.top { padding-block: 48px 24px; display: grid; gap: 12px; }
-.top h1 { font: 700 clamp(2.4rem, 6vw, 4.25rem)/1.04 var(--display); font-variation-settings: "wdth" 82; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
-.top h1 em { font-family: var(--prose); font-weight: 400; letter-spacing: -.01em; }
-.top p:not(.eyebrow) { margin: 0; color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 62ch; }
+.top { padding-block: 64px 36px; display: grid; gap: 14px; }
+.top h1 { font: 700 clamp(2.5rem, 6.4vw, 4.75rem)/1.02 var(--display); font-variation-settings: "wdth" 82; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.top h1 em { font-family: var(--prose); font-weight: 400; letter-spacing: -.025em; color: var(--muted); }
+.top p:not(.eyebrow) { margin: 6px 0 0; color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 52ch; text-wrap: pretty; }
+.top p strong { color: var(--ink); font-weight: 500; }
 .top .eyebrow { margin: 0 0 4px; }
 
 /* interpreter */
 .play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
-.input { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
-.input label { font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-#sentence { width: 100%; min-height: 128px; resize: vertical; font: 400 19px/1.55 var(--prose); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-#sentence:focus { outline: none; border-color: var(--must); box-shadow: 0 0 0 3px var(--hl); }
+.input { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.in-pane { transition: border-color .15s, box-shadow .15s; }
+.in-pane:focus-within { border-color: var(--must); box-shadow: var(--raise), 0 0 0 4px var(--hl); }
+.in-pane .pane-head label { font: inherit; color: var(--ink); }
+.in-pane .pane-head .kbd { font: 400 12px/1 var(--body); color: var(--muted); }
+#sentence { display: block; width: 100%; min-height: 156px; resize: vertical; font: 400 20px/1.55 var(--prose); letter-spacing: -.005em; color: var(--ink); background: transparent; border: 0; padding: 18px 20px; }
+#sentence:focus { outline: none; }
 .tries { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.tries::before { content: "Try"; font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 4px; }
-.try { font: 400 13px/1.3 var(--prose); padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tries::before { content: "Try"; font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 6px; }
+.try { font: 500 12.5px/1 var(--body); padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s, color .15s; }
 .try:hover { border-color: var(--muted); }
-.try.shuffle { font: 500 12px/1.3 var(--body); color: var(--must); background: transparent; border-style: dashed; }
-.clauses { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.clauses li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 7px 10px; border-radius: 8px; font: 400 15px/1.4 var(--prose); cursor: default; }
-.clauses li .n { font: 600 11px/1 var(--mono); color: var(--muted); text-align: right; }
+.try[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 .5px var(--ink); }
+.try.shuffle { color: var(--must); background: transparent; border-style: dashed; }
+.clauses { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; position: relative; }
+.clauses:not(:empty)::before { content: ""; position: absolute; left: 21px; top: 16px; bottom: 16px; width: 1px; background: var(--line); }
+.clauses li { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 7px 10px; border-radius: 9px; font: 400 15.5px/1.45 var(--prose); cursor: default; transition: background .12s; }
+.clauses li .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font: 600 10.5px/1 var(--mono); color: var(--muted); transform: translateY(5px); align-self: start; margin-top: -5px; }
 .clauses li.input { color: var(--muted); }
+.clauses li.input small { font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; color: var(--muted); }
 .clauses li:hover, .clauses li.on { background: var(--hl); }
-.status { font: 500 13px/1.4 var(--body); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
-.status.err { border-color: var(--bad); color: var(--bad); }
+.clauses li:hover .n, .clauses li.on .n { background: var(--must); color: var(--surface); box-shadow: none; }
+.status { font: 500 13px/1.45 var(--body); padding: 11px 20px; border-top: 1px solid var(--line); background: var(--code-bg); color: var(--muted); }
+.status.err { color: var(--bad); }
 .status.ok { color: var(--muted); }
 .status b { font-weight: 600; color: var(--ink); }
+.status code { font-size: 12.5px; color: var(--ink); }
 .ideas { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
 .ideas span { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 2px; }
-.idea { font: 400 14px/1.3 var(--prose); padding: 6px 10px; border-radius: 99px; border: 1px solid var(--must); background: var(--surface); color: var(--must); cursor: pointer; }
+.idea { font: 400 14px/1.3 var(--prose); padding: 6px 11px; border-radius: 99px; border: 1px solid var(--must); background: var(--surface); color: var(--must); cursor: pointer; transition: background .15s; }
 .idea:hover { background: var(--hl); }
-.output .code { min-height: 220px; }
+.output .code { min-height: 286px; }
 .langs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-width: 0; }
-.lang { font: 500 12px/1 var(--mono); padding: 7px 9px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.lang { font: 500 12px/1 var(--mono); padding: 8px 10px; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; transition: color .15s, background .15s; }
+.lang:hover { color: var(--ink); }
 .lang[aria-selected="true"] { background: var(--code-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .lang[data-off="1"] { opacity: .45; }
 .output .pane-head { flex-wrap: nowrap; }
-.note { padding: 10px 16px; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
+.note { padding: 11px 18px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; color: var(--muted); background: var(--surface); }
 .note:empty { display: none; }
 .wasm .ln { display: grid; grid-template-columns: 24ch minmax(0, 1fr); gap: 12px; white-space: pre; }
 .wasm .hex { white-space: normal; overflow-wrap: anywhere; }
 .wasm .hex { color: var(--rough); }
-.runner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid var(--line); font-size: var(--step--1); }
+.runner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 18px; border-top: 1px solid var(--line); font-size: var(--step--1); }
 .runner input { font: 400 13px/1.3 var(--mono); padding: 7px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 140px; }
 .runner output { font: 600 13px/1.3 var(--mono); }
 .lang .mark { margin-right: 4px; color: var(--ok); }
 .lang .mark.bad { color: var(--bad); }
 .row-langs { flex-wrap: wrap; gap: 6px; }
-.row-langs .lang { border: 1px solid var(--line); padding: 8px 11px; font-size: 13px; }
+.row-langs .lang { border: 1px solid var(--line); padding: 8px 12px; font-size: 12.5px; border-radius: 99px; }
 .row-langs .lang[aria-selected="true"] { border-color: var(--ink); background: var(--surface); box-shadow: none; }
 .gen-pane .note { border-top: 1px solid var(--line); }
 .code .ln.on { background: var(--hl-strong); box-shadow: inset 3px 0 0 var(--must); }
 
 /* stats */
-.facts { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; margin-block: 40px 56px; box-shadow: var(--lift); }
+.facts { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; margin-block: 56px 72px; }
 .facts-main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.fact { padding: 20px 22px; border-right: 1px solid var(--line); min-width: 0; }
+.fact { padding: 24px 24px 22px; border-right: 1px solid var(--line); min-width: 0; }
 .fact:last-child { border-right: 0; }
 .facts-langs { display: grid; grid-template-columns: auto repeat(6, minmax(0, 1fr)); align-items: center; gap: 0; border-top: 1px solid var(--line); background: var(--code-bg); }
-.facts-langs > span { padding: 12px 16px; font: 500 12px/1.3 var(--body); color: var(--muted); border-right: 1px solid var(--line); }
+.facts-langs > span { padding: 14px 18px; font: 500 12px/1.3 var(--body); color: var(--muted); border-right: 1px solid var(--line); }
 .facts-langs > span:last-child { border-right: 0; }
 .facts-langs > span:first-child { font: 600 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 .facts-langs b { display: block; font: 700 1.15rem/1.1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 2px; }
-.fact b { display: block; font: 700 2rem/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
-.fact span { font-size: var(--step--1); color: var(--muted); }
+.fact b { display: block; font: 700 2.4rem/1 var(--display); font-variation-settings: "wdth" 85; letter-spacing: -.035em; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+.fact span { font-size: 13.5px; line-height: 1.45; color: var(--muted); display: block; max-width: 24ch; }
 
 /* rules */
 .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
@@ -318,15 +349,23 @@ body { margin: 0; }
 
 /* table */
 .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-#search { flex: 1 1 260px; min-width: 0; font: 400 15px/1.3 var(--body); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+#search { flex: 1 1 100%; min-width: 0; font: 400 15px/1.3 var(--body); padding: 12px 14px 12px 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+#search:focus { outline: none; border-color: var(--must); box-shadow: 0 0 0 4px var(--hl); }
+.search { position: relative; flex: 1 1 100%; display: flex; }
+.search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
 .kinds { display: flex; gap: 6px; flex-wrap: wrap; }
-.kinds button { font: 500 12px/1 var(--mono); padding: 7px 9px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
-.kinds button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
-.count { font: 500 12px/1 var(--mono); color: var(--muted); }
+.kinds button { font: 500 12px/1 var(--mono); padding: 7px 10px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: color .15s, border-color .15s; }
+.kinds button:hover { color: var(--ink); border-color: var(--muted); }
+.kinds button[aria-pressed="true"] { color: var(--surface); border-color: var(--ink); background: var(--ink); }
+.count { font: 500 12px/1 var(--mono); color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
 .rows { border-top: 1px solid var(--line); }
-.row { border-bottom: 1px solid var(--line); }
-.row > button { width: 100%; display: grid; grid-template-columns: 3ch minmax(10ch, 14ch) minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 14px 4px; background: none; border: 0; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
-.row > button:hover { background: var(--surface); }
+.row { border-bottom: 1px solid var(--line-soft); padding-block: 2px; }
+.row > button { width: 100%; display: grid; grid-template-columns: 3ch minmax(10ch, 14ch) minmax(0, 1fr) auto 14px; gap: 18px; align-items: baseline; padding: 16px 12px; background: none; border: 0; border-radius: 10px; color: var(--ink); text-align: left; cursor: pointer; font: inherit; transition: background .12s; }
+.row > button:hover, .row > button[aria-expanded="true"] { background: var(--surface); }
+.chev { width: 8px; height: 8px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(-45deg); transition: transform .2s var(--ease); align-self: center; }
+.row > button[aria-expanded="true"] .chev { transform: rotate(45deg); }
+.row > button[aria-expanded="true"] { border-radius: 10px 10px 0 0; }
+.row .detail { padding: 6px 12px 28px; background: var(--surface); border-radius: 0 0 10px 10px; margin-bottom: 10px; }
 .row .i { font: 500 12px/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .row .fn { font: 600 14px/1.3 var(--mono); overflow-wrap: anywhere; }
 .row .fn small { display: block; font: 400 12px/1.3 var(--body); color: var(--muted); margin-top: 3px; }
@@ -335,20 +374,20 @@ body { margin: 0; }
 .row .eng span:first-child { color: var(--ink); font-size: 15px; }
 .row .mark { font: 600 12px/1 var(--mono); color: var(--ok); white-space: nowrap; }
 .row .mark.bad { color: var(--bad); }
-.detail { padding: 4px 0 24px; display: grid; gap: 14px; }
+.detail { display: grid; gap: 16px; }
 .phr { display: flex; gap: 6px; flex-wrap: wrap; }
-.phr button { font: 400 13px/1.35 var(--prose); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; text-align: left; max-width: 100%; }
-.phr button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); background: var(--surface); }
+.phr button { font: 400 14px/1.35 var(--prose); padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; text-align: left; max-width: 100%; }
+.phr button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); background: var(--bg); }
 .pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; align-items: start; }
-.verdict { font-size: var(--step--1); color: var(--muted); margin: 0; }
+.verdict { font-size: var(--step--1); line-height: 1.6; color: var(--muted); margin: 0; max-width: 90ch; }
 .verdict code { overflow-wrap: anywhere; }
 .verdict b { color: var(--ok); font-weight: 600; }
 .verdict b.bad { color: var(--bad); }
 .open-in { font: 500 12px/1 var(--body); }
 
 .fixed { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
-.fixed li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
-.fixed li b { display: block; font: 500 15px/1.4 var(--prose); color: var(--ink); margin-bottom: 2px; }
+.fixed li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
+.fixed li b { display: block; font: 500 17px/1.4 var(--prose); color: var(--ink); margin-bottom: 2px; }
 
 @media (max-width: 900px) {
   .play, .pair, .rules, .fixed { grid-template-columns: minmax(0, 1fr); }
@@ -359,9 +398,13 @@ body { margin: 0; }
   .facts-langs > span:first-child { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); }
   .facts-langs > span:nth-child(3n + 1) { border-right: 0; }
   .facts-langs > span:nth-child(n + 2) { border-bottom: 1px solid var(--line); }
-  .row > button { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .row > button { grid-template-columns: minmax(0, 1fr) auto 14px; gap: 8px 12px; padding-inline: 8px; }
   .row .i { display: none; }
   .row .eng { grid-column: 1 / -1; grid-row: 2; }
+  .row .detail { padding-inline: 8px; }
+  .kinds { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .kinds button { flex: none; }
+  .fact b { font-size: 2rem; }
 }
 </style>
 </head>
@@ -377,17 +420,19 @@ body { margin: 0; }
   </header>
 
   <div class="top">
-    <p class="eyebrow">Eng 0.3 · English that compiles to seven languages</p>
+    <p class="eyebrow">Eng 0.4 · English that compiles to seven languages</p>
     <h1>Say it in English. <em>Get the same code every time.</em></h1>
-    <p>Each clause of a sentence is one step, applied to the result of the step before. There's no model guessing here: the translator follows fixed rules, and a clause it can't read is an error that names it. The same sentence compiles to Python, JavaScript, C, Rust, Go, x86-64 assembly and WebAssembly bytecode.</p>
+    <p>Each clause is one step, applied to the result of the one before. Fixed rules, no model: <strong>a clause it can't read is an error that names it.</strong> One sentence becomes Python, JavaScript, C, Rust, Go, x86-64 machine code and WebAssembly.</p>
   </div>
 
   <div class="play" id="play">
     <div class="input">
-      <label for="sentence">Your sentence</label>
-      <textarea id="sentence" spellcheck="false">Take a vector, square each element, find the mean, and take the square root of that.</textarea>
+      <div class="pane in-pane">
+        <div class="pane-head"><label for="sentence">English</label><span class="kbd">Compiles as you type</span></div>
+        <textarea id="sentence" spellcheck="false">Take a vector, square each element, find the mean, and take the square root of that.</textarea>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
       <div class="tries" id="tries" aria-label="Examples to try"></div>
-      <div class="status" id="status" aria-live="polite"></div>
       <ol class="clauses" id="clauses" aria-label="Clauses"></ol>
     </div>
     <div class="pane output">
@@ -418,7 +463,7 @@ body { margin: 0; }
       <p class="sub">100 functions, each written three ways. Every sentence was compiled and run against a hand-written Python reference on the same inputs. Where a sentence also compiles to other languages, that code was built and run too: C with gcc, the assembly with the GNU assembler, Rust with rustc, Go with go build, and JavaScript and WebAssembly in Node. Open a row to see which languages passed.</p>
     </div>
     <div class="tools">
-      <input id="search" type="search" placeholder="Search functions or wording" aria-label="Search the mapping">
+      <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Search 100 functions and 300 sentences" aria-label="Search the mapping"></div>
       <div class="kinds" id="kinds" role="group" aria-label="Filter by kind"></div>
       <span class="count" id="count"></span>
     </div>
@@ -442,7 +487,7 @@ body { margin: 0; }
     </ul>
   </section>
 
-  <footer style="margin-top:48px">
+  <footer style="margin-top:56px">
     <span>Eng is part of <strong>essentials</strong>, a protocol for recursive source reduction.</span>
     <span>Translator, corpus and verifier live in <code>eng/</code></span>
   </footer>
@@ -2037,7 +2082,20 @@ return { esc, essLine, engLine, codeLine, render };
   }
 
   // ---------- x86-64 (System V, Intel syntax): the same stack machine, held in registers ----------
-  function toX86(ir) {
+  const X86_HELPERS = {
+    factorial: ["eng_factorial:", "    mov rax, 1", ".Lfact:", "    cmp rdi, 1", "    jle .Lfact_done", "    imul rax, rdi", "    dec rdi", "    jmp .Lfact", ".Lfact_done:", "    ret"],
+    fib: ["eng_fib:", "    xor eax, eax", "    mov rdx, 1", ".Lfib:", "    test rdi, rdi", "    jz .Lfib_done", "    lea rcx, [rax + rdx]", "    mov rax, rdx", "    mov rdx, rcx", "    dec rdi", "    jmp .Lfib", ".Lfib_done:", "    ret"],
+    gcd: ["eng_gcd:", "    mov rax, rdi", ".Lgcd:", "    test rsi, rsi", "    jz .Lgcd_done", "    cqo", "    idiv rsi", "    mov rax, rsi", "    mov rsi, rdx", "    jmp .Lgcd", ".Lgcd_done:", "    ret"],
+    lcm: ["eng_lcm:", "    push rdi", "    push rsi", "    call eng_gcd", "    mov rcx, rax", "    pop rsi", "    pop rax", "    cqo", "    idiv rcx", "    imul rax, rsi", "    ret"],
+    isprime: ["eng_isprime:", "    xor eax, eax", "    cmp rdi, 2", "    jl .Lprime_done", "    mov rcx, 2", ".Lprime:", "    mov rax, rcx", "    imul rax, rcx", "    cmp rax, rdi", "    jg .Lprime_yes", "    mov rax, rdi", "    cqo", "    idiv rcx", "    test rdx, rdx", "    jz .Lprime_no", "    inc rcx", "    jmp .Lprime", ".Lprime_yes:", "    mov eax, 1", "    ret", ".Lprime_no:", "    xor eax, eax", ".Lprime_done:", "    ret"],
+    sumto: ["eng_sumto:", "    xor eax, eax", ".Lsum:", "    cmp rdi, rsi", "    jg .Lsum_done", "    add rax, rdi", "    inc rdi", "    jmp .Lsum", ".Lsum_done:", "    ret"],
+    prodto: ["eng_prodto:", "    mov rax, 1", ".Lprod:", "    cmp rdi, rsi", "    jg .Lprod_done", "    imul rax, rdi", "    inc rdi", "    jmp .Lprod", ".Lprod_done:", "    ret"],
+  };
+  const helperClosure = hs => [...new Set(hs.flatMap(h => (h === "lcm" ? ["gcd", "lcm"] : [h])))];
+
+  // toX86(ir) is a complete assembly file. toX86(ir, { prefix }) returns its parts instead, with local
+  // labels prefixed, so several functions can share one program (see metal.js).
+  function toX86(ir, opts) {
     const m = lower(ir);
     const lines = [], slot = new Map();
     let frame = 0;
@@ -2110,25 +2168,23 @@ return { esc, essLine, engLine, codeLine, render };
     const size = Math.ceil(frame / 16) * 16;
     const fn = ir.name;
     const out = [".intel_syntax noprefix", ".text", `.globl ${fn}`, `${fn}:`, "    push rbp", "    mov rbp, rsp", ...(size ? [`    sub rsp, ${size}`] : []), ...entry.map(s => "    " + s), ...lines, "    leave", "    ret"];
-    const X86_HELPERS = {
-      factorial: ["eng_factorial:", "    mov rax, 1", ".Lfact:", "    cmp rdi, 1", "    jle .Lfact_done", "    imul rax, rdi", "    dec rdi", "    jmp .Lfact", ".Lfact_done:", "    ret"],
-      fib: ["eng_fib:", "    xor eax, eax", "    mov rdx, 1", ".Lfib:", "    test rdi, rdi", "    jz .Lfib_done", "    lea rcx, [rax + rdx]", "    mov rax, rdx", "    mov rdx, rcx", "    dec rdi", "    jmp .Lfib", ".Lfib_done:", "    ret"],
-      gcd: ["eng_gcd:", "    mov rax, rdi", ".Lgcd:", "    test rsi, rsi", "    jz .Lgcd_done", "    cqo", "    idiv rsi", "    mov rax, rsi", "    mov rsi, rdx", "    jmp .Lgcd", ".Lgcd_done:", "    ret"],
-      lcm: ["eng_lcm:", "    push rdi", "    push rsi", "    call eng_gcd", "    mov rcx, rax", "    pop rsi", "    pop rax", "    cqo", "    idiv rcx", "    imul rax, rsi", "    ret"],
-      isprime: ["eng_isprime:", "    xor eax, eax", "    cmp rdi, 2", "    jl .Lprime_done", "    mov rcx, 2", ".Lprime:", "    mov rax, rcx", "    imul rax, rcx", "    cmp rax, rdi", "    jg .Lprime_yes", "    mov rax, rdi", "    cqo", "    idiv rcx", "    test rdx, rdx", "    jz .Lprime_no", "    inc rcx", "    jmp .Lprime", ".Lprime_yes:", "    mov eax, 1", "    ret", ".Lprime_no:", "    xor eax, eax", ".Lprime_done:", "    ret"],
-      sumto: ["eng_sumto:", "    xor eax, eax", ".Lsum:", "    cmp rdi, rsi", "    jg .Lsum_done", "    add rax, rdi", "    inc rdi", "    jmp .Lsum", ".Lsum_done:", "    ret"],
-      prodto: ["eng_prodto:", "    mov rax, 1", ".Lprod:", "    cmp rdi, rsi", "    jg .Lprod_done", "    imul rax, rdi", "    inc rdi", "    jmp .Lprod", ".Lprod_done:", "    ret"],
-    };
-    const helpers = [...new Set(m.helpers.flatMap(h => (h === "lcm" ? ["gcd", "lcm"] : [h])))];
-    for (const h of helpers) out.push("", ...X86_HELPERS[h]);
+
+    const helpers = helperClosure(m.helpers);
+    const constLines = [];
     if (consts.size) {
-      out.push("", "# constants, placed after the code so the machine code below is one self-contained image");
+      constLines.push("", "# constants, placed after the code so the machine code below is one self-contained image");
       for (const [k, l] of consts) {
-        if (k === "absmask") out.push(`${l}:`, "    .quad 0x7fffffffffffffff");
-        else if (k === "signbit") out.push(`${l}:`, "    .quad 0x8000000000000000");
-        else { const bits = new DataView(new ArrayBuffer(8)); bits.setFloat64(0, +k, true); out.push(`${l}:`, `    .quad 0x${bits.getBigUint64(0, true).toString(16).padStart(16, "0")}   # ${k}`); }
+        if (k === "absmask") constLines.push(`${l}:`, "    .quad 0x7fffffffffffffff");
+        else if (k === "signbit") constLines.push(`${l}:`, "    .quad 0x8000000000000000");
+        else { const bits = new DataView(new ArrayBuffer(8)); bits.setFloat64(0, +k, true); constLines.push(`${l}:`, `    .quad 0x${bits.getBigUint64(0, true).toString(16).padStart(16, "0")}   # ${k}`); }
       }
     }
+    if (opts && opts.prefix) {
+      const body = [...out.slice(2).filter(l => !l.startsWith(".globl")), ...constLines].map(l => l.replace(/\.L(?=[A-Za-z])/g, `.L${opts.prefix}`));
+      return { body, helpers, params: m.params, result: m.result };
+    }
+    for (const h of helpers) out.push("", ...X86_HELPERS[h]);
+    out.push(...constLines);
     out.push("", '.section .note.GNU-stack,"",@progbits');
     return out.join("\n") + "\n";
   }
@@ -2184,7 +2240,7 @@ return { esc, essLine, engLine, codeLine, render };
     const [a, b] = ops;
     const enc = (prefix, w, reg, rm, opcode, force8) => {
       const m = modrm(reg, rm);
-      const force = force8 && ((rm.k === "r" && rm.w === 8 && rm.r >= 4) || false);
+      const force = force8 && ((rm.k === "r" && rm.w === 8 && rm.r >= 4) || (reg >= 4 && reg < 8 && force8 === "reg8"));
       const bytes = [...prefix, ...rex(w, reg >> 3, m.rexX, m.rexB, force), ...opcode, ...m.bytes];
       return m.rip ? { bytes, fix: { at: bytes.length - 4, label: m.rip, rel: "rip" } } : { bytes };
     };
@@ -2196,12 +2252,15 @@ return { esc, essLine, engLine, codeLine, render };
     }
     if (mn === "cvtsi2sd") return enc([0xf2], 1, a.r, b, [0x0f, 0x2a]);
     if (mn === "cvttsd2si") return enc([0xf2], 1, a.r, b, [0x0f, 0x2c]);
+    if (mn === "cvtsd2si") return enc([0xf2], 1, a.r, b, [0x0f, 0x2d]);
+    if (mn === "syscall") return { bytes: [0x0f, 0x05] };
     if (mn === "mov") {
       if (a.k === "r" && b.k === "i") {
         if (a.w === 32) return { bytes: [...rex(0, 0, 0, a.r >> 3), 0xb8 + (a.r & 7), ...le32(b.v)] };
         return enc([], 1, 0, a, [0xc7]).bytes ? { bytes: [...enc([], 1, 0, a, [0xc7]).bytes, ...le32(b.v)] } : null;
       }
       if (a.k === "m" && b.k === "i") { const e = enc([], 1, 0, a, [0xc7]); return { bytes: [...e.bytes, ...le32(b.v)] }; }
+      if (b.k === "r" && b.w === 8) return enc([], 0, b.r, a, [0x88], b.r >= 4 && b.r < 8 ? "reg8" : false);
       if (b.k === "r") return enc([], a.w !== 32 ? 1 : 0, b.r, a, [0x89]);
       return enc([], a.w !== 32 ? 1 : 0, a.r, b, [0x8b]);
     }
@@ -2218,7 +2277,7 @@ return { esc, essLine, engLine, codeLine, render };
     if (mn === "xchg") return enc([], 1, b.r, a, [0x87]);
     if (mn === "movzx") return enc([], 1, a.r, b, [0x0f, 0xb6], true);
     if (/^set/.test(mn)) return enc([], 0, 0, a, [0x0f, 0x90 | CC[mn.slice(3)]], true);
-    const unary = { idiv: [0xf7, 7], neg: [0xf7, 3], inc: [0xff, 0], dec: [0xff, 1] }[mn];
+    const unary = { idiv: [0xf7, 7], div: [0xf7, 6], neg: [0xf7, 3], inc: [0xff, 0], dec: [0xff, 1] }[mn];
     if (unary) return enc([], 1, unary[1], a, [unary[0]]);
     if (mn === "push") return { bytes: [...rex(0, 0, 0, a.r >> 3), 0x50 + (a.r & 7)] };
     if (mn === "pop") return { bytes: [...rex(0, 0, 0, a.r >> 3), 0x58 + (a.r & 7)] };
@@ -2240,6 +2299,11 @@ return { esc, essLine, engLine, codeLine, render };
       if (!line) { items.push({ text: raw, kind: "blank" }); continue; }
       if (/^\.section/.test(line)) break;
       if (/^[\w.]+:$/.test(line)) { items.push({ text: raw, kind: "label", name: line.slice(0, -1) }); continue; }
+      if (/^\.ascii /.test(line)) {
+        const str = JSON.parse(line.slice(7).trim());
+        items.push({ text: raw, kind: "data", bytes: [...new TextEncoder().encode(str)] });
+        continue;
+      }
       if (/^\.quad /.test(line)) { const v = BigInt(line.split(/\s+/)[1]); const b = []; for (let k = 0n; k < 8n; k++) b.push(Number((v >> (8n * k)) & 255n)); items.push({ text: raw, kind: "data", bytes: b }); continue; }
       if (/^\./.test(line)) { items.push({ text: raw, kind: "directive" }); continue; }
       const sp = line.indexOf(" ");
@@ -2252,7 +2316,7 @@ return { esc, essLine, engLine, codeLine, render };
         it.at = pc;
         if (it.kind === "label") labels[it.name] = pc;
         if (it.kind === "ins") { it.enc = encodeOne(it.mn, it.args, it.long); pc += it.enc.bytes.length; }
-        if (it.kind === "data") pc += 8;
+        if (it.kind === "data") pc += it.bytes.length;
       }
       let grew = false;
       for (const it of items) {
@@ -2292,7 +2356,7 @@ return { esc, essLine, engLine, codeLine, render };
     catch (e) { if (e instanceof Unsupported) return { ok: false, error: e.message }; throw e; }
   }
 
-  const Targets = { generate, TARGETS, infer, Unsupported, encodeX86 };
+  const Targets = { generate, TARGETS, infer, Unsupported, encodeX86, toX86, X86_HELPERS, helperClosure };
   if (typeof module !== "undefined" && module.exports) module.exports = Targets;
   else root.EngTargets = Targets;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -2954,7 +3018,8 @@ return { esc, essLine, engLine, codeLine, render };
     show();
     const ranges = lineMap(r);
     status.className = "status ok";
-    status.innerHTML = `<b>${r.steps.filter(s => !s.input).length} steps</b> → <code>${esc(r.name)}(${r.params.map(p => esc(p.name)).join(", ")})</code>`;
+    const nSteps = r.steps.filter(s => !s.input).length;
+    status.innerHTML = `<b>${nSteps} step${nSteps === 1 ? "" : "s"}</b> &nbsp;→&nbsp; <code>${esc(r.name)}(${r.params.map(p => esc(p.name)).join(", ")})</code>`;
     clauses.innerHTML = r.steps.map((s, i) => `<li class="${s.input ? "input" : ""}" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(s.clause)}${s.input ? " <small>(inputs)</small>" : ""}</span></li>`).join("");
     clauses.querySelectorAll("li").forEach(li => {
       const i = +li.dataset.i;
@@ -3017,19 +3082,22 @@ return { esc, essLine, engLine, codeLine, render };
   box.addEventListener("input", () => { clearTimeout(t); t = setTimeout(compileNow, 120); });
 
   const TRIES = [
-    "Take a vector, square each element, find the mean, and take the square root of that.",
-    "To normalize a vector: subtract the minimum from each, and divide each by the range. Take a vector, normalize it, and find the mean.",
-    "Render an Apple native window.",
-    "Reserve 4096 bytes of memory from the kernel.",
-    "Take a list of numbers, keep the even ones, square each, and sum them.",
-    "Take a sentence, split it into words, reverse them, and join them with spaces.",
+    ["Root mean square", "Take a vector, square each element, find the mean, and take the square root of that."],
+    ["A word you define", "To normalize a vector: subtract the minimum from each, and divide each by the range. Take a vector, normalize it, and find the mean."],
+    ["Even squares", "Take a list of numbers, keep the even ones, square each, and sum them."],
+    ["Primes", "Take a number, check if it is prime."],
+    ["Reverse the words", "Take a sentence, split it into words, reverse them, and join them with spaces."],
+    ["A native window", "Render an Apple native window."],
+    ["Kernel memory", "Reserve 4096 bytes of memory from the kernel."],
   ];
   const all = TABLE.flatMap(f => f.phrasings.map(p => p.english));
   // every clause the language is known to understand, for "did you mean"
   const PHRASES = [...TABLE.flatMap(f => f.phrasings.flatMap(p => (p.steps || []).filter(s => !s.input).map(s => s.clause))), ...EngDecompile.VOCAB];
-  $("tries").innerHTML = TRIES.map(s => `<button class="try" type="button">${esc(s)}</button>`).join("") + `<button class="try shuffle" type="button" id="shuffle">↻ Random from the table</button>`;
-  $("tries").querySelectorAll(".try:not(.shuffle)").forEach(b => b.addEventListener("click", () => { box.value = b.textContent; compileNow(); }));
-  $("shuffle").addEventListener("click", () => { box.value = all[Math.floor(Math.random() * all.length)]; compileNow(); });
+  $("tries").innerHTML = TRIES.map(([label, s], k) => `<button class="try" type="button" data-k="${k}" title="${esc(s)}" aria-pressed="${k === 0}">${esc(label)}</button>`).join("") + `<button class="try shuffle" type="button" id="shuffle">↻ Random</button>`;
+  const pressTry = k => $("tries").querySelectorAll(".try:not(.shuffle)").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.k === k)));
+  $("tries").querySelectorAll(".try:not(.shuffle)").forEach(b => b.addEventListener("click", () => { box.value = TRIES[+b.dataset.k][1]; pressTry(+b.dataset.k); compileNow(); }));
+  box.addEventListener("input", () => pressTry(-1));
+  $("shuffle").addEventListener("click", () => { box.value = all[Math.floor(Math.random() * all.length)]; pressTry(-1); compileNow(); });
   $("copy").addEventListener("click", () => {
     const b = $("copy"), done = s => { b.textContent = s; setTimeout(() => (b.textContent = "Copy"), 1500); };
     try { navigator.clipboard.writeText(lastCode).then(() => done("Copied"), () => done("Select the code to copy")); } catch (e) { done("Select the code to copy"); }
@@ -3096,6 +3164,7 @@ return { esc, essLine, engLine, codeLine, render };
         <span class="fn">${esc(f.name)}<small>${esc(f.kind)}</small></span>
         <span class="eng">${f.phrasings.map(p => `<span>${esc(p.english)}</span>`).join("")}</span>
         <span class="mark${ok === f.phrasings.length ? "" : " bad"}">${ok === f.phrasings.length ? "✓" : "✗"} ${ok}/${f.phrasings.length}</span>
+        <span class="chev" aria-hidden="true"></span>
       </button><div class="detail" hidden></div></div>`;
     }).join("");
     rows.querySelectorAll(".row > button").forEach(b => b.addEventListener("click", () => toggle(b)));
